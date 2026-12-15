@@ -15,6 +15,7 @@
 #include "rosidl_runtime_cpp/bounded_vector.hpp"
 #include "rosidl_runtime_cpp/message_initialization.hpp"
 
+
 // Include directives for member types
 // Member 'info'
 #include "aspn23_ros_interfaces/msg/detail/type_metadataheader__struct.hpp"
@@ -22,27 +23,30 @@
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__struct.hpp"
 
 #ifndef _WIN32
-#define DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters   \
-  __attribute__((deprecated))
+# define DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters __attribute__((deprecated))
 #else
-#define DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters   \
-  __declspec(deprecated)
+# define DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters __declspec(deprecated)
 #endif
 
-namespace aspn23_ros_interfaces {
+namespace aspn23_ros_interfaces
+{
 
-namespace msg {
+namespace msg
+{
 
 // message struct
-template <class ContainerAllocator> struct MetadataGpsIonoUtcParameters_ {
+template<class ContainerAllocator>
+struct MetadataGpsIonoUtcParameters_
+{
   using Type = MetadataGpsIonoUtcParameters_<ContainerAllocator>;
 
-  explicit MetadataGpsIonoUtcParameters_(
-      rosidl_runtime_cpp::MessageInitialization _init =
-          rosidl_runtime_cpp::MessageInitialization::ALL)
-      : info(_init), time_of_validity(_init) {
+  explicit MetadataGpsIonoUtcParameters_(rosidl_runtime_cpp::MessageInitialization _init = rosidl_runtime_cpp::MessageInitialization::ALL)
+  : info(_init),
+    time_of_validity(_init)
+  {
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
-        rosidl_runtime_cpp::MessageInitialization::ZERO == _init) {
+      rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
+    {
       this->a_0 = 0.0;
       this->a_1 = 0.0;
       this->delta_t_ls = 0;
@@ -62,13 +66,13 @@ template <class ContainerAllocator> struct MetadataGpsIonoUtcParameters_ {
     }
   }
 
-  explicit MetadataGpsIonoUtcParameters_(
-      const ContainerAllocator &_alloc,
-      rosidl_runtime_cpp::MessageInitialization _init =
-          rosidl_runtime_cpp::MessageInitialization::ALL)
-      : info(_alloc, _init), time_of_validity(_alloc, _init) {
+  explicit MetadataGpsIonoUtcParameters_(const ContainerAllocator & _alloc, rosidl_runtime_cpp::MessageInitialization _init = rosidl_runtime_cpp::MessageInitialization::ALL)
+  : info(_alloc, _init),
+    time_of_validity(_alloc, _init)
+  {
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
-        rosidl_runtime_cpp::MessageInitialization::ZERO == _init) {
+      rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
+    {
       this->a_0 = 0.0;
       this->a_1 = 0.0;
       this->delta_t_ls = 0;
@@ -90,118 +94,166 @@ template <class ContainerAllocator> struct MetadataGpsIonoUtcParameters_ {
 
   // field types and members
   using _info_type =
-      aspn23_ros_interfaces::msg::TypeMetadataheader_<ContainerAllocator>;
+    aspn23_ros_interfaces::msg::TypeMetadataheader_<ContainerAllocator>;
   _info_type info;
   using _time_of_validity_type =
-      aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>;
+    aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>;
   _time_of_validity_type time_of_validity;
-  using _a_0_type = double;
+  using _a_0_type =
+    double;
   _a_0_type a_0;
-  using _a_1_type = double;
+  using _a_1_type =
+    double;
   _a_1_type a_1;
-  using _delta_t_ls_type = int8_t;
+  using _delta_t_ls_type =
+    int8_t;
   _delta_t_ls_type delta_t_ls;
-  using _tot_type = uint32_t;
+  using _tot_type =
+    uint32_t;
   _tot_type tot;
-  using _wn_t_type = uint8_t;
+  using _wn_t_type =
+    uint8_t;
   _wn_t_type wn_t;
-  using _wn_lsf_type = uint8_t;
+  using _wn_lsf_type =
+    uint8_t;
   _wn_lsf_type wn_lsf;
-  using _dn_type = uint8_t;
+  using _dn_type =
+    uint8_t;
   _dn_type dn;
-  using _delta_t_lsf_type = int8_t;
+  using _delta_t_lsf_type =
+    int8_t;
   _delta_t_lsf_type delta_t_lsf;
-  using _alpha_0_type = double;
+  using _alpha_0_type =
+    double;
   _alpha_0_type alpha_0;
-  using _alpha_1_type = double;
+  using _alpha_1_type =
+    double;
   _alpha_1_type alpha_1;
-  using _alpha_2_type = double;
+  using _alpha_2_type =
+    double;
   _alpha_2_type alpha_2;
-  using _alpha_3_type = double;
+  using _alpha_3_type =
+    double;
   _alpha_3_type alpha_3;
-  using _beta_0_type = double;
+  using _beta_0_type =
+    double;
   _beta_0_type beta_0;
-  using _beta_1_type = double;
+  using _beta_1_type =
+    double;
   _beta_1_type beta_1;
-  using _beta_2_type = double;
+  using _beta_2_type =
+    double;
   _beta_2_type beta_2;
-  using _beta_3_type = double;
+  using _beta_3_type =
+    double;
   _beta_3_type beta_3;
 
   // setters for named parameter idiom
-  Type &set__info(
-      const aspn23_ros_interfaces::msg::TypeMetadataheader_<ContainerAllocator>
-          &_arg) {
+  Type & set__info(
+    const aspn23_ros_interfaces::msg::TypeMetadataheader_<ContainerAllocator> & _arg)
+  {
     this->info = _arg;
     return *this;
   }
-  Type &set__time_of_validity(
-      const aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>
-          &_arg) {
+  Type & set__time_of_validity(
+    const aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator> & _arg)
+  {
     this->time_of_validity = _arg;
     return *this;
   }
-  Type &set__a_0(const double &_arg) {
+  Type & set__a_0(
+    const double & _arg)
+  {
     this->a_0 = _arg;
     return *this;
   }
-  Type &set__a_1(const double &_arg) {
+  Type & set__a_1(
+    const double & _arg)
+  {
     this->a_1 = _arg;
     return *this;
   }
-  Type &set__delta_t_ls(const int8_t &_arg) {
+  Type & set__delta_t_ls(
+    const int8_t & _arg)
+  {
     this->delta_t_ls = _arg;
     return *this;
   }
-  Type &set__tot(const uint32_t &_arg) {
+  Type & set__tot(
+    const uint32_t & _arg)
+  {
     this->tot = _arg;
     return *this;
   }
-  Type &set__wn_t(const uint8_t &_arg) {
+  Type & set__wn_t(
+    const uint8_t & _arg)
+  {
     this->wn_t = _arg;
     return *this;
   }
-  Type &set__wn_lsf(const uint8_t &_arg) {
+  Type & set__wn_lsf(
+    const uint8_t & _arg)
+  {
     this->wn_lsf = _arg;
     return *this;
   }
-  Type &set__dn(const uint8_t &_arg) {
+  Type & set__dn(
+    const uint8_t & _arg)
+  {
     this->dn = _arg;
     return *this;
   }
-  Type &set__delta_t_lsf(const int8_t &_arg) {
+  Type & set__delta_t_lsf(
+    const int8_t & _arg)
+  {
     this->delta_t_lsf = _arg;
     return *this;
   }
-  Type &set__alpha_0(const double &_arg) {
+  Type & set__alpha_0(
+    const double & _arg)
+  {
     this->alpha_0 = _arg;
     return *this;
   }
-  Type &set__alpha_1(const double &_arg) {
+  Type & set__alpha_1(
+    const double & _arg)
+  {
     this->alpha_1 = _arg;
     return *this;
   }
-  Type &set__alpha_2(const double &_arg) {
+  Type & set__alpha_2(
+    const double & _arg)
+  {
     this->alpha_2 = _arg;
     return *this;
   }
-  Type &set__alpha_3(const double &_arg) {
+  Type & set__alpha_3(
+    const double & _arg)
+  {
     this->alpha_3 = _arg;
     return *this;
   }
-  Type &set__beta_0(const double &_arg) {
+  Type & set__beta_0(
+    const double & _arg)
+  {
     this->beta_0 = _arg;
     return *this;
   }
-  Type &set__beta_1(const double &_arg) {
+  Type & set__beta_1(
+    const double & _arg)
+  {
     this->beta_1 = _arg;
     return *this;
   }
-  Type &set__beta_2(const double &_arg) {
+  Type & set__beta_2(
+    const double & _arg)
+  {
     this->beta_2 = _arg;
     return *this;
   }
-  Type &set__beta_3(const double &_arg) {
+  Type & set__beta_3(
+    const double & _arg)
+  {
     this->beta_3 = _arg;
     return *this;
   }
@@ -209,58 +261,45 @@ template <class ContainerAllocator> struct MetadataGpsIonoUtcParameters_ {
   // constant declarations
 
   // pointer types
-  using RawPtr = aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-      ContainerAllocator> *;
+  using RawPtr =
+    aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> *;
   using ConstRawPtr =
-      const aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator> *;
+    const aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> *;
   using SharedPtr =
-      std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator>>;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>>;
   using ConstSharedPtr =
-      std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator> const>;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> const>;
 
-  template <typename Deleter = std::default_delete<
-                aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-                    ContainerAllocator>>>
+  template<typename Deleter = std::default_delete<
+      aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>>>
   using UniquePtrWithDeleter =
-      std::unique_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-                          ContainerAllocator>,
-                      Deleter>;
+    std::unique_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>, Deleter>;
 
   using UniquePtr = UniquePtrWithDeleter<>;
 
-  template <typename Deleter = std::default_delete<
-                aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-                    ContainerAllocator>>>
+  template<typename Deleter = std::default_delete<
+      aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>>>
   using ConstUniquePtrWithDeleter =
-      std::unique_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-                          ContainerAllocator> const,
-                      Deleter>;
+    std::unique_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> const, Deleter>;
   using ConstUniquePtr = ConstUniquePtrWithDeleter<>;
 
   using WeakPtr =
-      std::weak_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator>>;
+    std::weak_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>>;
   using ConstWeakPtr =
-      std::weak_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator> const>;
+    std::weak_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> const>;
 
   // pointer types similar to ROS 1, use SharedPtr / ConstSharedPtr instead
-  // NOTE: Can't use 'using' here because GNU C++ can't parse attributes
-  // properly
+  // NOTE: Can't use 'using' here because GNU C++ can't parse attributes properly
   typedef DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters
-      std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator>>
-          Ptr;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator>>
+    Ptr;
   typedef DEPRECATED__aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters
-      std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-          ContainerAllocator> const>
-          ConstPtr;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<ContainerAllocator> const>
+    ConstPtr;
 
   // comparison operators
-  bool operator==(const MetadataGpsIonoUtcParameters_ &other) const {
+  bool operator==(const MetadataGpsIonoUtcParameters_ & other) const
+  {
     if (this->info != other.info) {
       return false;
     }
@@ -317,20 +356,20 @@ template <class ContainerAllocator> struct MetadataGpsIonoUtcParameters_ {
     }
     return true;
   }
-  bool operator!=(const MetadataGpsIonoUtcParameters_ &other) const {
+  bool operator!=(const MetadataGpsIonoUtcParameters_ & other) const
+  {
     return !this->operator==(other);
   }
-}; // struct MetadataGpsIonoUtcParameters_
+};  // struct MetadataGpsIonoUtcParameters_
 
 // alias to use template instance with default allocator
 using MetadataGpsIonoUtcParameters =
-    aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<
-        std::allocator<void>>;
+  aspn23_ros_interfaces::msg::MetadataGpsIonoUtcParameters_<std::allocator<void>>;
 
 // constant definitions
 
-} // namespace msg
+}  // namespace msg
 
-} // namespace aspn23_ros_interfaces
+}  // namespace aspn23_ros_interfaces
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__METADATA_GPS_IONO_UTC_PARAMETERS__STRUCT_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__METADATA_GPS_IONO_UTC_PARAMETERS__STRUCT_HPP_

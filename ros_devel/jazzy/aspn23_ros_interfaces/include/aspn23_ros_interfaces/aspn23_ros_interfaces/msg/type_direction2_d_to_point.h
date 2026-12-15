@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION2_D_TO_POINT_H_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION2_D_TO_POINT_H_
 
-#include "aspn23_ros_interfaces/msg/detail/type_direction2_d_to_point__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_direction2_d_to_point__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_direction2_d_to_point__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_direction2_d_to_point__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION2_D_TO_POINT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION2_D_TO_POINT_H_

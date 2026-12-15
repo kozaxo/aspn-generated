@@ -10,8 +10,10 @@
 
 #include "rcutils/allocator.h"
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__init(
-    aspn23_ros_interfaces__msg__TypeSatnavClock *msg) {
+
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__init(aspn23_ros_interfaces__msg__TypeSatnavClock * msg)
+{
   if (!msg) {
     return false;
   }
@@ -22,8 +24,9 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeSatnavClock__fini(
-    aspn23_ros_interfaces__msg__TypeSatnavClock *msg) {
+void
+aspn23_ros_interfaces__msg__TypeSatnavClock__fini(aspn23_ros_interfaces__msg__TypeSatnavClock * msg)
+{
   if (!msg) {
     return;
   }
@@ -33,9 +36,9 @@ void aspn23_ros_interfaces__msg__TypeSatnavClock__fini(
   // af_2
 }
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__are_equal(
-    const aspn23_ros_interfaces__msg__TypeSatnavClock *lhs,
-    const aspn23_ros_interfaces__msg__TypeSatnavClock *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__are_equal(const aspn23_ros_interfaces__msg__TypeSatnavClock * lhs, const aspn23_ros_interfaces__msg__TypeSatnavClock * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -58,9 +61,11 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__are_equal(
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__copy(
-    const aspn23_ros_interfaces__msg__TypeSatnavClock *input,
-    aspn23_ros_interfaces__msg__TypeSatnavClock *output) {
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__copy(
+  const aspn23_ros_interfaces__msg__TypeSatnavClock * input,
+  aspn23_ros_interfaces__msg__TypeSatnavClock * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -76,11 +81,10 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__copy(
 }
 
 aspn23_ros_interfaces__msg__TypeSatnavClock *
-aspn23_ros_interfaces__msg__TypeSatnavClock__create(void) {
+aspn23_ros_interfaces__msg__TypeSatnavClock__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeSatnavClock *msg =
-      (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock), allocator.state);
+  aspn23_ros_interfaces__msg__TypeSatnavClock * msg = (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -93,8 +97,9 @@ aspn23_ros_interfaces__msg__TypeSatnavClock__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeSatnavClock__destroy(
-    aspn23_ros_interfaces__msg__TypeSatnavClock *msg) {
+void
+aspn23_ros_interfaces__msg__TypeSatnavClock__destroy(aspn23_ros_interfaces__msg__TypeSatnavClock * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeSatnavClock__fini(msg);
@@ -102,34 +107,34 @@ void aspn23_ros_interfaces__msg__TypeSatnavClock__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *array, size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__init(aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeSatnavClock *data = NULL;
+  aspn23_ros_interfaces__msg__TypeSatnavClock * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.zero_allocate(
-            size, sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock),
-            allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__TypeSatnavClock__init(&data[i]);
+      bool success = aspn23_ros_interfaces__msg__TypeSatnavClock__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeSatnavClock__fini(&data[i - 1]);
       }
@@ -143,8 +148,9 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__fini(aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -169,18 +175,14 @@ void aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *
-aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * array = (aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -188,8 +190,9 @@ aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__destroy(aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__fini(array);
@@ -197,9 +200,9 @@ void aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -207,27 +210,31 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeSatnavClock__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeSatnavClock__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeSatnavClock);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeSatnavClock *data =
-        (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeSatnavClock * data =
+      (aspn23_ros_interfaces__msg__TypeSatnavClock *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -235,12 +242,11 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__TypeSatnavClock__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__TypeSatnavClock__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeSatnavClock__fini(&output->data[i]);
         }
         return false;
@@ -251,7 +257,8 @@ bool aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__TypeSatnavClock__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

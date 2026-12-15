@@ -74,6 +74,54 @@ class type_satnav_satellite_system
         // static data member then re-run lcm-gen with '--cpp-std=c++11'
         // to generate code that is compliant with C++11
         static const int8_t   SATELLITE_SYSTEM_SYS_IRNSS = 6;
+        /// Iridium (Iridium NEXT).
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_IRIDIUM = 7;
+        /// ORBCOMM.
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_ORBCOMM = 8;
+        /// Globalstar.
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_GLOBALSTAR = 9;
+        /// OneWeb.
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_ONEWEB = 10;
+        /// Starlink.
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_STARLINK = 11;
+        /// Amazon Kuiper.
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_KUIPER = 12;
+        /// Qianfan (Thousand Sails).
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_QIANFAN = 13;
+        /// Eutelsat (non-OneWeb).
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SATELLITE_SYSTEM_SYS_EUTELSAT = 14;
 
     public:
         /**

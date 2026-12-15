@@ -65,6 +65,38 @@ public final class type_satnav_satellite_system implements lcm.lcm.LCMEncodable
      * IRNSS.
      */
     public static final byte SATELLITE_SYSTEM_SYS_IRNSS = (byte) 6;
+    /**
+     * Iridium (Iridium NEXT).
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_IRIDIUM = (byte) 7;
+    /**
+     * ORBCOMM.
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_ORBCOMM = (byte) 8;
+    /**
+     * Globalstar.
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_GLOBALSTAR = (byte) 9;
+    /**
+     * OneWeb.
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_ONEWEB = (byte) 10;
+    /**
+     * Starlink.
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_STARLINK = (byte) 11;
+    /**
+     * Amazon Kuiper.
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_KUIPER = (byte) 12;
+    /**
+     * Qianfan (Thousand Sails).
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_QIANFAN = (byte) 13;
+    /**
+     * Eutelsat (non-OneWeb).
+     */
+    public static final byte SATELLITE_SYSTEM_SYS_EUTELSAT = (byte) 14;
 
     static {
         LCM_FINGERPRINT = _hashRecursive(new ArrayList<Class<?>>());

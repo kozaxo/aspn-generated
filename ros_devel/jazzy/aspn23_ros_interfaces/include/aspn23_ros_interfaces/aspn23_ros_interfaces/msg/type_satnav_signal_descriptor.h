@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SIGNAL_DESCRIPTOR_H_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SIGNAL_DESCRIPTOR_H_
 
-#include "aspn23_ros_interfaces/msg/detail/type_satnav_signal_descriptor__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_signal_descriptor__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_satnav_signal_descriptor__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_signal_descriptor__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SIGNAL_DESCRIPTOR_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SIGNAL_DESCRIPTOR_H_

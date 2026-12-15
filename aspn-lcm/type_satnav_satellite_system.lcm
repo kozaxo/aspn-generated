@@ -34,5 +34,29 @@ struct type_satnav_satellite_system {
     // IRNSS.
     const int8_t SATELLITE_SYSTEM_SYS_IRNSS = 6;
 
+    // Iridium (Iridium NEXT).
+    const int8_t SATELLITE_SYSTEM_SYS_IRIDIUM = 7;
+
+    // ORBCOMM.
+    const int8_t SATELLITE_SYSTEM_SYS_ORBCOMM = 8;
+
+    // Globalstar.
+    const int8_t SATELLITE_SYSTEM_SYS_GLOBALSTAR = 9;
+
+    // OneWeb.
+    const int8_t SATELLITE_SYSTEM_SYS_ONEWEB = 10;
+
+    // Starlink.
+    const int8_t SATELLITE_SYSTEM_SYS_STARLINK = 11;
+
+    // Amazon Kuiper.
+    const int8_t SATELLITE_SYSTEM_SYS_KUIPER = 12;
+
+    // Qianfan (Thousand Sails).
+    const int8_t SATELLITE_SYSTEM_SYS_QIANFAN = 13;
+
+    // Eutelsat (non-OneWeb).
+    const int8_t SATELLITE_SYSTEM_SYS_EUTELSAT = 14;
+
 
 }

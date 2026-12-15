@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_SPECIFIC_FORCE1_D_H_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_SPECIFIC_FORCE1_D_H_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_specific_force1_d__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_specific_force1_d__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_specific_force1_d__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_specific_force1_d__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_SPECIFIC_FORCE1_D_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_SPECIFIC_FORCE1_D_H_

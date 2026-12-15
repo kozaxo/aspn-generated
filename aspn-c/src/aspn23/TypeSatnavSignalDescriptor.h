@@ -13,8 +13,9 @@ extern "C" {
 
 /**
  * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
- * (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
- * Satellite system to determine a unique identifier
+ * (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+ * systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite
+ * system to determine a unique identifier
  */
 
 enum Aspn23TypeSatnavSignalDescriptorSignalDescriptor {
@@ -413,19 +414,45 @@ enum Aspn23TypeSatnavSignalDescriptorSignalDescriptor {
 	 * See RINEX 3.05 Table A23
 	 */
 
-	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M
+	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M,
+
+	/**
+	 * LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+	 */
+
+	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_UHF,
+
+	/**
+	 * LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+	 */
+
+	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_L,
+
+	/**
+	 * LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+	 */
+
+	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_S,
+
+	/**
+	 * LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+	 */
+
+	ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_KU
 };
 
 /**
- * Satellite signal descriptor as defined in RINEX 3.05
+ * Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+ * systems
  */
 
 typedef struct Aspn23TypeSatnavSignalDescriptor {
 
 	/**
 	 * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05
-	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code
-	 * must be paired with Satellite system to determine a unique identifier
+	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band
+	 * for LEO satellite systems, which have no RINEX Observation Code. The descriptor must be
+	 * paired with Satellite system to determine a unique identifier
 	 */
 
 	enum Aspn23TypeSatnavSignalDescriptorSignalDescriptor signal_descriptor;

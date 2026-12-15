@@ -8,12 +8,12 @@
   "category": "type",
   "controlled": false,
   "distribution": "A",
-  "experimental": false,
-  "description": "Satellite signal descriptor as defined in RINEX 3.05",
+  "experimental": true,
+  "description": "Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite systems",
   "type": "object",
   "properties": {
     "signalDescriptor": {
-      "description": "signal_descriptor (enum): Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with Satellite system to determine a unique identifier",
+      "description": "signal_descriptor (enum): Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system to determine a unique identifier",
       "type": "integer",
       "oneOf": [
         {
@@ -279,6 +279,22 @@
         {
           "const": 65,
           "description": "L2M: See RINEX 3.05 Table A23"
+        },
+        {
+          "const": 66,
+          "description": "LEO_UHF: LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)"
+        },
+        {
+          "const": 67,
+          "description": "LEO_L: LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)"
+        },
+        {
+          "const": 68,
+          "description": "LEO_S: LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)"
+        },
+        {
+          "const": 69,
+          "description": "LEO_KU: LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)"
         }
       ]
     }

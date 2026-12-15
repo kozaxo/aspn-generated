@@ -10,6 +10,7 @@
 
 #include "rcutils/allocator.h"
 
+
 // Include directives for member types
 // Member `header`
 #include "aspn23_ros_interfaces/msg/detail/type_header__functions.h"
@@ -20,8 +21,9 @@
 // Member `integrity`
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__init(
-    aspn23_ros_interfaces__msg__MeasurementAltitude *msg) {
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__init(aspn23_ros_interfaces__msg__MeasurementAltitude * msg)
+{
   if (!msg) {
     return false;
   }
@@ -31,8 +33,7 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__init(
     return false;
   }
   // time_of_validity
-  if (!aspn23_ros_interfaces__msg__TypeTimestamp__init(
-          &msg->time_of_validity)) {
+  if (!aspn23_ros_interfaces__msg__TypeTimestamp__init(&msg->time_of_validity)) {
     aspn23_ros_interfaces__msg__MeasurementAltitude__fini(msg);
     return false;
   }
@@ -48,16 +49,16 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__init(
   }
   // num_integrity
   // integrity
-  if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(
-          &msg->integrity, 0)) {
+  if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(&msg->integrity, 0)) {
     aspn23_ros_interfaces__msg__MeasurementAltitude__fini(msg);
     return false;
   }
   return true;
 }
 
-void aspn23_ros_interfaces__msg__MeasurementAltitude__fini(
-    aspn23_ros_interfaces__msg__MeasurementAltitude *msg) {
+void
+aspn23_ros_interfaces__msg__MeasurementAltitude__fini(aspn23_ros_interfaces__msg__MeasurementAltitude * msg)
+{
   if (!msg) {
     return;
   }
@@ -77,20 +78,22 @@ void aspn23_ros_interfaces__msg__MeasurementAltitude__fini(
   aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(&msg->integrity);
 }
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementAltitude *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementAltitude *rhs) {
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(const aspn23_ros_interfaces__msg__MeasurementAltitude * lhs, const aspn23_ros_interfaces__msg__MeasurementAltitude * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
   // header
-  if (!aspn23_ros_interfaces__msg__TypeHeader__are_equal(&(lhs->header),
-                                                         &(rhs->header))) {
+  if (!aspn23_ros_interfaces__msg__TypeHeader__are_equal(
+      &(lhs->header), &(rhs->header)))
+  {
     return false;
   }
   // time_of_validity
   if (!aspn23_ros_interfaces__msg__TypeTimestamp__are_equal(
-          &(lhs->time_of_validity), &(rhs->time_of_validity))) {
+      &(lhs->time_of_validity), &(rhs->time_of_validity)))
+  {
     return false;
   }
   // reference
@@ -115,7 +118,8 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(
   }
   // error_model_params
   if (!rosidl_runtime_c__double__Sequence__are_equal(
-          &(lhs->error_model_params), &(rhs->error_model_params))) {
+      &(lhs->error_model_params), &(rhs->error_model_params)))
+  {
     return false;
   }
   // num_integrity
@@ -124,26 +128,31 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(
   }
   // integrity
   if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__are_equal(
-          &(lhs->integrity), &(rhs->integrity))) {
+      &(lhs->integrity), &(rhs->integrity)))
+  {
     return false;
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__copy(
-    const aspn23_ros_interfaces__msg__MeasurementAltitude *input,
-    aspn23_ros_interfaces__msg__MeasurementAltitude *output) {
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__copy(
+  const aspn23_ros_interfaces__msg__MeasurementAltitude * input,
+  aspn23_ros_interfaces__msg__MeasurementAltitude * output)
+{
   if (!input || !output) {
     return false;
   }
   // header
-  if (!aspn23_ros_interfaces__msg__TypeHeader__copy(&(input->header),
-                                                    &(output->header))) {
+  if (!aspn23_ros_interfaces__msg__TypeHeader__copy(
+      &(input->header), &(output->header)))
+  {
     return false;
   }
   // time_of_validity
   if (!aspn23_ros_interfaces__msg__TypeTimestamp__copy(
-          &(input->time_of_validity), &(output->time_of_validity))) {
+      &(input->time_of_validity), &(output->time_of_validity)))
+  {
     return false;
   }
   // reference
@@ -158,26 +167,26 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__copy(
   output->num_error_model_params = input->num_error_model_params;
   // error_model_params
   if (!rosidl_runtime_c__double__Sequence__copy(
-          &(input->error_model_params), &(output->error_model_params))) {
+      &(input->error_model_params), &(output->error_model_params)))
+  {
     return false;
   }
   // num_integrity
   output->num_integrity = input->num_integrity;
   // integrity
   if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__copy(
-          &(input->integrity), &(output->integrity))) {
+      &(input->integrity), &(output->integrity)))
+  {
     return false;
   }
   return true;
 }
 
 aspn23_ros_interfaces__msg__MeasurementAltitude *
-aspn23_ros_interfaces__msg__MeasurementAltitude__create(void) {
+aspn23_ros_interfaces__msg__MeasurementAltitude__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MeasurementAltitude *msg =
-      (aspn23_ros_interfaces__msg__MeasurementAltitude *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude),
-          allocator.state);
+  aspn23_ros_interfaces__msg__MeasurementAltitude * msg = (aspn23_ros_interfaces__msg__MeasurementAltitude *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -190,8 +199,9 @@ aspn23_ros_interfaces__msg__MeasurementAltitude__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__MeasurementAltitude__destroy(
-    aspn23_ros_interfaces__msg__MeasurementAltitude *msg) {
+void
+aspn23_ros_interfaces__msg__MeasurementAltitude__destroy(aspn23_ros_interfaces__msg__MeasurementAltitude * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__MeasurementAltitude__fini(msg);
@@ -199,36 +209,34 @@ void aspn23_ros_interfaces__msg__MeasurementAltitude__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__init(
-    aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *array,
-    size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__init(aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MeasurementAltitude *data = NULL;
+  aspn23_ros_interfaces__msg__MeasurementAltitude * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__MeasurementAltitude *)
-            allocator.zero_allocate(
-                size, sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude),
-                allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__MeasurementAltitude *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__MeasurementAltitude__init(&data[i]);
+      bool success = aspn23_ros_interfaces__msg__MeasurementAltitude__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__MeasurementAltitude__fini(&data[i - 1]);
       }
@@ -242,8 +250,9 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__fini(
-    aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__fini(aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -268,19 +277,14 @@ void aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *
-aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *array =
-      (aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * array = (aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__init(array,
-                                                                      size);
+  bool success = aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -288,8 +292,9 @@ aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__destroy(
-    aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__destroy(aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__fini(array);
@@ -297,9 +302,9 @@ void aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__are_equal(const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * lhs, const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -307,27 +312,31 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__MeasurementAltitude__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__copy(
-    const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *input,
-    aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__copy(
+  const aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * input,
+  aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude);
+      input->size * sizeof(aspn23_ros_interfaces__msg__MeasurementAltitude);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__MeasurementAltitude *data =
-        (aspn23_ros_interfaces__msg__MeasurementAltitude *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__MeasurementAltitude * data =
+      (aspn23_ros_interfaces__msg__MeasurementAltitude *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -335,14 +344,12 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__MeasurementAltitude__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__MeasurementAltitude__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
-          aspn23_ros_interfaces__msg__MeasurementAltitude__fini(
-              &output->data[i]);
+        for (; i-- > output->capacity; ) {
+          aspn23_ros_interfaces__msg__MeasurementAltitude__fini(&output->data[i]);
         }
         return false;
       }
@@ -352,7 +359,8 @@ bool aspn23_ros_interfaces__msg__MeasurementAltitude__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__MeasurementAltitude__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

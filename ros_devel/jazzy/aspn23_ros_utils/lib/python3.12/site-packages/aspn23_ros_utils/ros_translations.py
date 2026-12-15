@@ -340,6 +340,42 @@ from aspn23_ros_interfaces.msg import TypeSatnavTime as RosTypeSatnavTime
 from aspn23_ros_interfaces.msg import TypeTimestamp as RosTypeTimestamp
 
 
+def type_satnav_satellite_system_to_ros(
+    old: TypeSatnavSatelliteSystem,
+) -> RosTypeSatnavSatelliteSystem:
+    msg = RosTypeSatnavSatelliteSystem()
+    msg.satellite_system = old.satellite_system.value
+
+    return msg
+
+
+def ros_to_type_satnav_satellite_system(
+    old: RosTypeSatnavSatelliteSystem,
+) -> TypeSatnavSatelliteSystem:
+    return TypeSatnavSatelliteSystem(
+        satellite_system=TypeSatnavSatelliteSystemSatelliteSystem(old.satellite_system)
+    )
+
+
+def type_satnav_signal_descriptor_to_ros(
+    old: TypeSatnavSignalDescriptor,
+) -> RosTypeSatnavSignalDescriptor:
+    msg = RosTypeSatnavSignalDescriptor()
+    msg.signal_descriptor = old.signal_descriptor.value
+
+    return msg
+
+
+def ros_to_type_satnav_signal_descriptor(
+    old: RosTypeSatnavSignalDescriptor,
+) -> TypeSatnavSignalDescriptor:
+    return TypeSatnavSignalDescriptor(
+        signal_descriptor=TypeSatnavSignalDescriptorSignalDescriptor(
+            old.signal_descriptor
+        )
+    )
+
+
 def type_direction_2d_to_point_to_ros(
     old: TypeDirection2DToPoint,
 ) -> RosTypeDirection2DToPoint:
@@ -674,42 +710,6 @@ def ros_to_type_satnav_obs(old: RosTypeSatnavObs) -> TypeSatnavObs:
         tropo_correction_applied=old.tropo_correction_applied,
         signal_bias_correction_applied=old.signal_bias_correction_applied,
         integrity=[ros_to_type_integrity(x) for x in old.integrity],
-    )
-
-
-def type_satnav_satellite_system_to_ros(
-    old: TypeSatnavSatelliteSystem,
-) -> RosTypeSatnavSatelliteSystem:
-    msg = RosTypeSatnavSatelliteSystem()
-    msg.satellite_system = old.satellite_system.value
-
-    return msg
-
-
-def ros_to_type_satnav_satellite_system(
-    old: RosTypeSatnavSatelliteSystem,
-) -> TypeSatnavSatelliteSystem:
-    return TypeSatnavSatelliteSystem(
-        satellite_system=TypeSatnavSatelliteSystemSatelliteSystem(old.satellite_system)
-    )
-
-
-def type_satnav_signal_descriptor_to_ros(
-    old: TypeSatnavSignalDescriptor,
-) -> RosTypeSatnavSignalDescriptor:
-    msg = RosTypeSatnavSignalDescriptor()
-    msg.signal_descriptor = old.signal_descriptor.value
-
-    return msg
-
-
-def ros_to_type_satnav_signal_descriptor(
-    old: RosTypeSatnavSignalDescriptor,
-) -> TypeSatnavSignalDescriptor:
-    return TypeSatnavSignalDescriptor(
-        signal_descriptor=TypeSatnavSignalDescriptorSignalDescriptor(
-            old.signal_descriptor
-        )
     )
 
 

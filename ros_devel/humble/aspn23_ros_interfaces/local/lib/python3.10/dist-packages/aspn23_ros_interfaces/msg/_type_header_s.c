@@ -5,36 +5,36 @@
 #include <Python.h>
 #include <stdbool.h>
 #ifndef _WIN32
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 #include "numpy/ndarrayobject.h"
 #ifndef _WIN32
-#pragma GCC diagnostic pop
+# pragma GCC diagnostic pop
 #endif
-#include "aspn23_ros_interfaces/msg/detail/type_header__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/type_header__struct.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/detail/type_header__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_header__functions.h"
+
 
 ROSIDL_GENERATOR_C_EXPORT
-bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
-    PyObject *_pymsg, void *_ros_message) {
+bool aspn23_ros_interfaces__msg__type_header__convert_from_py(PyObject * _pymsg, void * _ros_message)
+{
   // check that the passed message is of the expected Python class
   {
     char full_classname_dest[50];
     {
-      char *class_name = NULL;
-      char *module_name = NULL;
+      char * class_name = NULL;
+      char * module_name = NULL;
       {
-        PyObject *class_attr = PyObject_GetAttrString(_pymsg, "__class__");
+        PyObject * class_attr = PyObject_GetAttrString(_pymsg, "__class__");
         if (class_attr) {
-          PyObject *name_attr = PyObject_GetAttrString(class_attr, "__name__");
+          PyObject * name_attr = PyObject_GetAttrString(class_attr, "__name__");
           if (name_attr) {
             class_name = (char *)PyUnicode_1BYTE_DATA(name_attr);
             Py_DECREF(name_attr);
           }
-          PyObject *module_attr =
-              PyObject_GetAttrString(class_attr, "__module__");
+          PyObject * module_attr = PyObject_GetAttrString(class_attr, "__module__");
           if (module_attr) {
             module_name = (char *)PyUnicode_1BYTE_DATA(module_attr);
             Py_DECREF(module_attr);
@@ -45,15 +45,13 @@ bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
       if (!class_name || !module_name) {
         return false;
       }
-      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s",
-               module_name, class_name);
+      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s", module_name, class_name);
     }
-    assert(strncmp("aspn23_ros_interfaces.msg._type_header.TypeHeader",
-                   full_classname_dest, 49) == 0);
+    assert(strncmp("aspn23_ros_interfaces.msg._type_header.TypeHeader", full_classname_dest, 49) == 0);
   }
-  aspn23_ros_interfaces__msg__TypeHeader *ros_message = _ros_message;
-  { // vendor_id
-    PyObject *field = PyObject_GetAttrString(_pymsg, "vendor_id");
+  aspn23_ros_interfaces__msg__TypeHeader * ros_message = _ros_message;
+  {  // vendor_id
+    PyObject * field = PyObject_GetAttrString(_pymsg, "vendor_id");
     if (!field) {
       return false;
     }
@@ -61,8 +59,8 @@ bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
     ros_message->vendor_id = PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // device_id
-    PyObject *field = PyObject_GetAttrString(_pymsg, "device_id");
+  {  // device_id
+    PyObject * field = PyObject_GetAttrString(_pymsg, "device_id");
     if (!field) {
       return false;
     }
@@ -70,8 +68,8 @@ bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
     ros_message->device_id = PyLong_AsUnsignedLongLong(field);
     Py_DECREF(field);
   }
-  { // context_id
-    PyObject *field = PyObject_GetAttrString(_pymsg, "context_id");
+  {  // context_id
+    PyObject * field = PyObject_GetAttrString(_pymsg, "context_id");
     if (!field) {
       return false;
     }
@@ -79,8 +77,8 @@ bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
     ros_message->context_id = PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // sequence_id
-    PyObject *field = PyObject_GetAttrString(_pymsg, "sequence_id");
+  {  // sequence_id
+    PyObject * field = PyObject_GetAttrString(_pymsg, "sequence_id");
     if (!field) {
       return false;
     }
@@ -93,16 +91,14 @@ bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
 }
 
 ROSIDL_GENERATOR_C_EXPORT
-PyObject *
-aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message) {
+PyObject * aspn23_ros_interfaces__msg__type_header__convert_to_py(void * raw_ros_message)
+{
   /* NOTE(esteve): Call constructor of TypeHeader */
-  PyObject *_pymessage = NULL;
+  PyObject * _pymessage = NULL;
   {
-    PyObject *pymessage_module =
-        PyImport_ImportModule("aspn23_ros_interfaces.msg._type_header");
+    PyObject * pymessage_module = PyImport_ImportModule("aspn23_ros_interfaces.msg._type_header");
     assert(pymessage_module);
-    PyObject *pymessage_class =
-        PyObject_GetAttrString(pymessage_module, "TypeHeader");
+    PyObject * pymessage_class = PyObject_GetAttrString(pymessage_module, "TypeHeader");
     assert(pymessage_class);
     Py_DECREF(pymessage_module);
     _pymessage = PyObject_CallObject(pymessage_class, NULL);
@@ -111,10 +107,9 @@ aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message) {
       return NULL;
     }
   }
-  aspn23_ros_interfaces__msg__TypeHeader *ros_message =
-      (aspn23_ros_interfaces__msg__TypeHeader *)raw_ros_message;
-  { // vendor_id
-    PyObject *field = NULL;
+  aspn23_ros_interfaces__msg__TypeHeader * ros_message = (aspn23_ros_interfaces__msg__TypeHeader *)raw_ros_message;
+  {  // vendor_id
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->vendor_id);
     {
       int rc = PyObject_SetAttrString(_pymessage, "vendor_id", field);
@@ -124,8 +119,8 @@ aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message) {
       }
     }
   }
-  { // device_id
-    PyObject *field = NULL;
+  {  // device_id
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLongLong(ros_message->device_id);
     {
       int rc = PyObject_SetAttrString(_pymessage, "device_id", field);
@@ -135,8 +130,8 @@ aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message) {
       }
     }
   }
-  { // context_id
-    PyObject *field = NULL;
+  {  // context_id
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->context_id);
     {
       int rc = PyObject_SetAttrString(_pymessage, "context_id", field);
@@ -146,8 +141,8 @@ aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message) {
       }
     }
   }
-  { // sequence_id
-    PyObject *field = NULL;
+  {  // sequence_id
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->sequence_id);
     {
       int rc = PyObject_SetAttrString(_pymessage, "sequence_id", field);

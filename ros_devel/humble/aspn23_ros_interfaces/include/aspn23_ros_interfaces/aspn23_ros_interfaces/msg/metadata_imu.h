@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__METADATA_IMU_H_
 #define ASPN23_ROS_INTERFACES__MSG__METADATA_IMU_H_
 
-#include "aspn23_ros_interfaces/msg/detail/metadata_imu__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/metadata_imu__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/metadata_imu__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/metadata_imu__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__METADATA_IMU_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__METADATA_IMU_H_

@@ -363,6 +363,42 @@ from aspn23_lcm.type_satnav_time import type_satnav_time as LcmTypeSatnavTime
 from aspn23_lcm.type_timestamp import type_timestamp as LcmTypeTimestamp
 
 
+def type_satnav_satellite_system_to_lcm(
+    old: TypeSatnavSatelliteSystem,
+) -> LcmTypeSatnavSatelliteSystem:
+    msg = LcmTypeSatnavSatelliteSystem()
+    msg.satellite_system = old.satellite_system.value
+
+    return msg
+
+
+def lcm_to_type_satnav_satellite_system(
+    old: LcmTypeSatnavSatelliteSystem,
+) -> TypeSatnavSatelliteSystem:
+    return TypeSatnavSatelliteSystem(
+        satellite_system=TypeSatnavSatelliteSystemSatelliteSystem(old.satellite_system)
+    )
+
+
+def type_satnav_signal_descriptor_to_lcm(
+    old: TypeSatnavSignalDescriptor,
+) -> LcmTypeSatnavSignalDescriptor:
+    msg = LcmTypeSatnavSignalDescriptor()
+    msg.signal_descriptor = old.signal_descriptor.value
+
+    return msg
+
+
+def lcm_to_type_satnav_signal_descriptor(
+    old: LcmTypeSatnavSignalDescriptor,
+) -> TypeSatnavSignalDescriptor:
+    return TypeSatnavSignalDescriptor(
+        signal_descriptor=TypeSatnavSignalDescriptorSignalDescriptor(
+            old.signal_descriptor
+        )
+    )
+
+
 def type_direction_2d_to_point_to_lcm(
     old: TypeDirection2DToPoint,
 ) -> LcmTypeDirection2DToPoint:
@@ -703,42 +739,6 @@ def lcm_to_type_satnav_obs(old: LcmTypeSatnavObs) -> TypeSatnavObs:
         tropo_correction_applied=old.tropo_correction_applied,
         signal_bias_correction_applied=old.signal_bias_correction_applied,
         integrity=[lcm_to_type_integrity(x) for x in old.integrity],
-    )
-
-
-def type_satnav_satellite_system_to_lcm(
-    old: TypeSatnavSatelliteSystem,
-) -> LcmTypeSatnavSatelliteSystem:
-    msg = LcmTypeSatnavSatelliteSystem()
-    msg.satellite_system = old.satellite_system.value
-
-    return msg
-
-
-def lcm_to_type_satnav_satellite_system(
-    old: LcmTypeSatnavSatelliteSystem,
-) -> TypeSatnavSatelliteSystem:
-    return TypeSatnavSatelliteSystem(
-        satellite_system=TypeSatnavSatelliteSystemSatelliteSystem(old.satellite_system)
-    )
-
-
-def type_satnav_signal_descriptor_to_lcm(
-    old: TypeSatnavSignalDescriptor,
-) -> LcmTypeSatnavSignalDescriptor:
-    msg = LcmTypeSatnavSignalDescriptor()
-    msg.signal_descriptor = old.signal_descriptor.value
-
-    return msg
-
-
-def lcm_to_type_satnav_signal_descriptor(
-    old: LcmTypeSatnavSignalDescriptor,
-) -> TypeSatnavSignalDescriptor:
-    return TypeSatnavSignalDescriptor(
-        signal_descriptor=TypeSatnavSignalDescriptorSignalDescriptor(
-            old.signal_descriptor
-        )
     )
 
 

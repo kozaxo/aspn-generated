@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SATELLITE_SYSTEM_H_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SATELLITE_SYSTEM_H_
 
-#include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SATELLITE_SYSTEM_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_SATNAV_SATELLITE_SYSTEM_H_

@@ -5,16 +5,16 @@
 #include <Python.h>
 #include <stdbool.h>
 #ifndef _WIN32
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 #include "numpy/ndarrayobject.h"
 #ifndef _WIN32
-#pragma GCC diagnostic pop
+# pragma GCC diagnostic pop
 #endif
-#include "aspn23_ros_interfaces/msg/detail/measurement_image__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/measurement_image__struct.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_image__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_image__functions.h"
 
 #include "rosidl_runtime_c/primitives_sequence.h"
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
@@ -22,38 +22,31 @@
 // Nested array functions includes
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
 // end nested array functions include
-bool aspn23_ros_interfaces__msg__type_header__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *
-aspn23_ros_interfaces__msg__type_header__convert_to_py(void *raw_ros_message);
-bool aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(
-    void *raw_ros_message);
-bool aspn23_ros_interfaces__msg__type_integrity__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *aspn23_ros_interfaces__msg__type_integrity__convert_to_py(
-    void *raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_header__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_header__convert_to_py(void * raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(void * raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_integrity__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_integrity__convert_to_py(void * raw_ros_message);
 
 ROSIDL_GENERATOR_C_EXPORT
-bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
-    PyObject *_pymsg, void *_ros_message) {
+bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(PyObject * _pymsg, void * _ros_message)
+{
   // check that the passed message is of the expected Python class
   {
     char full_classname_dest[62];
     {
-      char *class_name = NULL;
-      char *module_name = NULL;
+      char * class_name = NULL;
+      char * module_name = NULL;
       {
-        PyObject *class_attr = PyObject_GetAttrString(_pymsg, "__class__");
+        PyObject * class_attr = PyObject_GetAttrString(_pymsg, "__class__");
         if (class_attr) {
-          PyObject *name_attr = PyObject_GetAttrString(class_attr, "__name__");
+          PyObject * name_attr = PyObject_GetAttrString(class_attr, "__name__");
           if (name_attr) {
             class_name = (char *)PyUnicode_1BYTE_DATA(name_attr);
             Py_DECREF(name_attr);
           }
-          PyObject *module_attr =
-              PyObject_GetAttrString(class_attr, "__module__");
+          PyObject * module_attr = PyObject_GetAttrString(class_attr, "__module__");
           if (module_attr) {
             module_name = (char *)PyUnicode_1BYTE_DATA(module_attr);
             Py_DECREF(module_attr);
@@ -64,40 +57,35 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
       if (!class_name || !module_name) {
         return false;
       }
-      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s",
-               module_name, class_name);
+      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s", module_name, class_name);
     }
-    assert(
-        strncmp("aspn23_ros_interfaces.msg._measurement_image.MeasurementImage",
-                full_classname_dest, 61) == 0);
+    assert(strncmp("aspn23_ros_interfaces.msg._measurement_image.MeasurementImage", full_classname_dest, 61) == 0);
   }
-  aspn23_ros_interfaces__msg__MeasurementImage *ros_message = _ros_message;
-  { // header
-    PyObject *field = PyObject_GetAttrString(_pymsg, "header");
+  aspn23_ros_interfaces__msg__MeasurementImage * ros_message = _ros_message;
+  {  // header
+    PyObject * field = PyObject_GetAttrString(_pymsg, "header");
     if (!field) {
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__type_header__convert_from_py(
-            field, &ros_message->header)) {
+    if (!aspn23_ros_interfaces__msg__type_header__convert_from_py(field, &ros_message->header)) {
       Py_DECREF(field);
       return false;
     }
     Py_DECREF(field);
   }
-  { // time_of_validity
-    PyObject *field = PyObject_GetAttrString(_pymsg, "time_of_validity");
+  {  // time_of_validity
+    PyObject * field = PyObject_GetAttrString(_pymsg, "time_of_validity");
     if (!field) {
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(
-            field, &ros_message->time_of_validity)) {
+    if (!aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(field, &ros_message->time_of_validity)) {
       Py_DECREF(field);
       return false;
     }
     Py_DECREF(field);
   }
-  { // height
-    PyObject *field = PyObject_GetAttrString(_pymsg, "height");
+  {  // height
+    PyObject * field = PyObject_GetAttrString(_pymsg, "height");
     if (!field) {
       return false;
     }
@@ -105,8 +93,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->height = PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // width
-    PyObject *field = PyObject_GetAttrString(_pymsg, "width");
+  {  // width
+    PyObject * field = PyObject_GetAttrString(_pymsg, "width");
     if (!field) {
       return false;
     }
@@ -114,8 +102,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->width = PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // is_bigendian
-    PyObject *field = PyObject_GetAttrString(_pymsg, "is_bigendian");
+  {  // is_bigendian
+    PyObject * field = PyObject_GetAttrString(_pymsg, "is_bigendian");
     if (!field) {
       return false;
     }
@@ -123,8 +111,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->is_bigendian = (Py_True == field);
     Py_DECREF(field);
   }
-  { // image_type
-    PyObject *field = PyObject_GetAttrString(_pymsg, "image_type");
+  {  // image_type
+    PyObject * field = PyObject_GetAttrString(_pymsg, "image_type");
     if (!field) {
       return false;
     }
@@ -132,8 +120,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->image_type = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // image_data_length
-    PyObject *field = PyObject_GetAttrString(_pymsg, "image_data_length");
+  {  // image_data_length
+    PyObject * field = PyObject_GetAttrString(_pymsg, "image_data_length");
     if (!field) {
       return false;
     }
@@ -141,8 +129,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->image_data_length = PyLong_AsUnsignedLongLong(field);
     Py_DECREF(field);
   }
-  { // image_data
-    PyObject *field = PyObject_GetAttrString(_pymsg, "image_data");
+  {  // image_data
+    PyObject * field = PyObject_GetAttrString(_pymsg, "image_data");
     if (!field) {
       return false;
     }
@@ -155,15 +143,13 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
         return false;
       }
       Py_ssize_t size = view.len / sizeof(uint8_t);
-      if (!rosidl_runtime_c__uint8__Sequence__init(&(ros_message->image_data),
-                                                   size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create uint8__Sequence ros_message");
+      if (!rosidl_runtime_c__uint8__Sequence__init(&(ros_message->image_data), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create uint8__Sequence ros_message");
         PyBuffer_Release(&view);
         Py_DECREF(field);
         return false;
       }
-      uint8_t *dest = ros_message->image_data.data;
+      uint8_t * dest = ros_message->image_data.data;
       rc = PyBuffer_ToContiguous(dest, &view, view.len, 'C');
       if (rc < 0) {
         PyBuffer_Release(&view);
@@ -172,8 +158,7 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
       }
       PyBuffer_Release(&view);
     } else {
-      PyObject *seq_field =
-          PySequence_Fast(field, "expected a sequence in 'image_data'");
+      PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'image_data'");
       if (!seq_field) {
         Py_DECREF(field);
         return false;
@@ -184,17 +169,15 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
         Py_DECREF(field);
         return false;
       }
-      if (!rosidl_runtime_c__uint8__Sequence__init(&(ros_message->image_data),
-                                                   size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create uint8__Sequence ros_message");
+      if (!rosidl_runtime_c__uint8__Sequence__init(&(ros_message->image_data), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create uint8__Sequence ros_message");
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
       }
-      uint8_t *dest = ros_message->image_data.data;
+      uint8_t * dest = ros_message->image_data.data;
       for (Py_ssize_t i = 0; i < size; ++i) {
-        PyObject *item = PySequence_Fast_GET_ITEM(seq_field, i);
+        PyObject * item = PySequence_Fast_GET_ITEM(seq_field, i);
         if (!item) {
           Py_DECREF(seq_field);
           Py_DECREF(field);
@@ -209,8 +192,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // camera_model
-    PyObject *field = PyObject_GetAttrString(_pymsg, "camera_model");
+  {  // camera_model
+    PyObject * field = PyObject_GetAttrString(_pymsg, "camera_model");
     if (!field) {
       return false;
     }
@@ -218,8 +201,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->camera_model = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // num_model_coefficients
-    PyObject *field = PyObject_GetAttrString(_pymsg, "num_model_coefficients");
+  {  // num_model_coefficients
+    PyObject * field = PyObject_GetAttrString(_pymsg, "num_model_coefficients");
     if (!field) {
       return false;
     }
@@ -227,8 +210,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->num_model_coefficients = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // model_coefficients
-    PyObject *field = PyObject_GetAttrString(_pymsg, "model_coefficients");
+  {  // model_coefficients
+    PyObject * field = PyObject_GetAttrString(_pymsg, "model_coefficients");
     if (!field) {
       return false;
     }
@@ -241,15 +224,13 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
         return false;
       }
       Py_ssize_t size = view.len / sizeof(double);
-      if (!rosidl_runtime_c__double__Sequence__init(
-              &(ros_message->model_coefficients), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+      if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->model_coefficients), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         PyBuffer_Release(&view);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->model_coefficients.data;
+      double * dest = ros_message->model_coefficients.data;
       rc = PyBuffer_ToContiguous(dest, &view, view.len, 'C');
       if (rc < 0) {
         PyBuffer_Release(&view);
@@ -258,8 +239,7 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
       }
       PyBuffer_Release(&view);
     } else {
-      PyObject *seq_field =
-          PySequence_Fast(field, "expected a sequence in 'model_coefficients'");
+      PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'model_coefficients'");
       if (!seq_field) {
         Py_DECREF(field);
         return false;
@@ -270,17 +250,15 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
         Py_DECREF(field);
         return false;
       }
-      if (!rosidl_runtime_c__double__Sequence__init(
-              &(ros_message->model_coefficients), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+      if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->model_coefficients), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->model_coefficients.data;
+      double * dest = ros_message->model_coefficients.data;
       for (Py_ssize_t i = 0; i < size; ++i) {
-        PyObject *item = PySequence_Fast_GET_ITEM(seq_field, i);
+        PyObject * item = PySequence_Fast_GET_ITEM(seq_field, i);
         if (!item) {
           Py_DECREF(seq_field);
           Py_DECREF(field);
@@ -294,8 +272,8 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // num_integrity
-    PyObject *field = PyObject_GetAttrString(_pymsg, "num_integrity");
+  {  // num_integrity
+    PyObject * field = PyObject_GetAttrString(_pymsg, "num_integrity");
     if (!field) {
       return false;
     }
@@ -303,13 +281,12 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
     ros_message->num_integrity = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // integrity
-    PyObject *field = PyObject_GetAttrString(_pymsg, "integrity");
+  {  // integrity
+    PyObject * field = PyObject_GetAttrString(_pymsg, "integrity");
     if (!field) {
       return false;
     }
-    PyObject *seq_field =
-        PySequence_Fast(field, "expected a sequence in 'integrity'");
+    PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'integrity'");
     if (!seq_field) {
       Py_DECREF(field);
       return false;
@@ -320,21 +297,15 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
       Py_DECREF(field);
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(
-            &(ros_message->integrity), size)) {
-      PyErr_SetString(
-          PyExc_RuntimeError,
-          "unable to create "
-          "aspn23_ros_interfaces__msg__TypeIntegrity__Sequence ros_message");
+    if (!aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(&(ros_message->integrity), size)) {
+      PyErr_SetString(PyExc_RuntimeError, "unable to create aspn23_ros_interfaces__msg__TypeIntegrity__Sequence ros_message");
       Py_DECREF(seq_field);
       Py_DECREF(field);
       return false;
     }
-    aspn23_ros_interfaces__msg__TypeIntegrity *dest =
-        ros_message->integrity.data;
+    aspn23_ros_interfaces__msg__TypeIntegrity * dest = ros_message->integrity.data;
     for (Py_ssize_t i = 0; i < size; ++i) {
-      if (!aspn23_ros_interfaces__msg__type_integrity__convert_from_py(
-              PySequence_Fast_GET_ITEM(seq_field, i), &dest[i])) {
+      if (!aspn23_ros_interfaces__msg__type_integrity__convert_from_py(PySequence_Fast_GET_ITEM(seq_field, i), &dest[i])) {
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
@@ -348,16 +319,14 @@ bool aspn23_ros_interfaces__msg__measurement_image__convert_from_py(
 }
 
 ROSIDL_GENERATOR_C_EXPORT
-PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
-    void *raw_ros_message) {
+PyObject * aspn23_ros_interfaces__msg__measurement_image__convert_to_py(void * raw_ros_message)
+{
   /* NOTE(esteve): Call constructor of MeasurementImage */
-  PyObject *_pymessage = NULL;
+  PyObject * _pymessage = NULL;
   {
-    PyObject *pymessage_module =
-        PyImport_ImportModule("aspn23_ros_interfaces.msg._measurement_image");
+    PyObject * pymessage_module = PyImport_ImportModule("aspn23_ros_interfaces.msg._measurement_image");
     assert(pymessage_module);
-    PyObject *pymessage_class =
-        PyObject_GetAttrString(pymessage_module, "MeasurementImage");
+    PyObject * pymessage_class = PyObject_GetAttrString(pymessage_module, "MeasurementImage");
     assert(pymessage_class);
     Py_DECREF(pymessage_module);
     _pymessage = PyObject_CallObject(pymessage_class, NULL);
@@ -366,12 +335,10 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       return NULL;
     }
   }
-  aspn23_ros_interfaces__msg__MeasurementImage *ros_message =
-      (aspn23_ros_interfaces__msg__MeasurementImage *)raw_ros_message;
-  { // header
-    PyObject *field = NULL;
-    field = aspn23_ros_interfaces__msg__type_header__convert_to_py(
-        &ros_message->header);
+  aspn23_ros_interfaces__msg__MeasurementImage * ros_message = (aspn23_ros_interfaces__msg__MeasurementImage *)raw_ros_message;
+  {  // header
+    PyObject * field = NULL;
+    field = aspn23_ros_interfaces__msg__type_header__convert_to_py(&ros_message->header);
     if (!field) {
       return NULL;
     }
@@ -383,10 +350,9 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // time_of_validity
-    PyObject *field = NULL;
-    field = aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(
-        &ros_message->time_of_validity);
+  {  // time_of_validity
+    PyObject * field = NULL;
+    field = aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(&ros_message->time_of_validity);
     if (!field) {
       return NULL;
     }
@@ -398,8 +364,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // height
-    PyObject *field = NULL;
+  {  // height
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->height);
     {
       int rc = PyObject_SetAttrString(_pymessage, "height", field);
@@ -409,8 +375,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // width
-    PyObject *field = NULL;
+  {  // width
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->width);
     {
       int rc = PyObject_SetAttrString(_pymessage, "width", field);
@@ -420,8 +386,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // is_bigendian
-    PyObject *field = NULL;
+  {  // is_bigendian
+    PyObject * field = NULL;
     field = PyBool_FromLong(ros_message->is_bigendian ? 1 : 0);
     {
       int rc = PyObject_SetAttrString(_pymessage, "is_bigendian", field);
@@ -431,8 +397,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // image_type
-    PyObject *field = NULL;
+  {  // image_type
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->image_type);
     {
       int rc = PyObject_SetAttrString(_pymessage, "image_type", field);
@@ -442,8 +408,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // image_data_length
-    PyObject *field = NULL;
+  {  // image_data_length
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLongLong(ros_message->image_data_length);
     {
       int rc = PyObject_SetAttrString(_pymessage, "image_data_length", field);
@@ -453,8 +419,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // image_data
-    PyObject *field = NULL;
+  {  // image_data
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "image_data");
     if (!field) {
       return NULL;
@@ -463,7 +429,7 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "array.array") == 0);
     // ensure that itemsize matches the sizeof of the ROS message field
-    PyObject *itemsize_attr = PyObject_GetAttrString(field, "itemsize");
+    PyObject * itemsize_attr = PyObject_GetAttrString(field, "itemsize");
     assert(itemsize_attr != NULL);
     size_t itemsize = PyLong_AsSize_t(itemsize_attr);
     Py_DECREF(itemsize_attr);
@@ -479,10 +445,10 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       return NULL;
     }
     if (length > 0) {
-      PyObject *pop = PyObject_GetAttrString(field, "pop");
+      PyObject * pop = PyObject_GetAttrString(field, "pop");
       assert(pop != NULL);
       for (Py_ssize_t i = 0; i < length; ++i) {
-        PyObject *ret = PyObject_CallFunctionObjArgs(pop, NULL);
+        PyObject * ret = PyObject_CallFunctionObjArgs(pop, NULL);
         if (!ret) {
           Py_DECREF(pop);
           Py_DECREF(field);
@@ -494,13 +460,12 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     }
     if (ros_message->image_data.size > 0) {
       // populating the array.array using the frombytes method
-      PyObject *frombytes = PyObject_GetAttrString(field, "frombytes");
+      PyObject * frombytes = PyObject_GetAttrString(field, "frombytes");
       assert(frombytes != NULL);
-      uint8_t *src = &(ros_message->image_data.data[0]);
-      PyObject *data = PyBytes_FromStringAndSize(
-          (const char *)src, ros_message->image_data.size * sizeof(uint8_t));
+      uint8_t * src = &(ros_message->image_data.data[0]);
+      PyObject * data = PyBytes_FromStringAndSize((const char *)src, ros_message->image_data.size * sizeof(uint8_t));
       assert(data != NULL);
-      PyObject *ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
+      PyObject * ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
       Py_DECREF(data);
       Py_DECREF(frombytes);
       if (!ret) {
@@ -511,8 +476,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     }
     Py_DECREF(field);
   }
-  { // camera_model
-    PyObject *field = NULL;
+  {  // camera_model
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->camera_model);
     {
       int rc = PyObject_SetAttrString(_pymessage, "camera_model", field);
@@ -522,20 +487,19 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // num_model_coefficients
-    PyObject *field = NULL;
+  {  // num_model_coefficients
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->num_model_coefficients);
     {
-      int rc =
-          PyObject_SetAttrString(_pymessage, "num_model_coefficients", field);
+      int rc = PyObject_SetAttrString(_pymessage, "num_model_coefficients", field);
       Py_DECREF(field);
       if (rc) {
         return NULL;
       }
     }
   }
-  { // model_coefficients
-    PyObject *field = NULL;
+  {  // model_coefficients
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "model_coefficients");
     if (!field) {
       return NULL;
@@ -544,7 +508,7 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "array.array") == 0);
     // ensure that itemsize matches the sizeof of the ROS message field
-    PyObject *itemsize_attr = PyObject_GetAttrString(field, "itemsize");
+    PyObject * itemsize_attr = PyObject_GetAttrString(field, "itemsize");
     assert(itemsize_attr != NULL);
     size_t itemsize = PyLong_AsSize_t(itemsize_attr);
     Py_DECREF(itemsize_attr);
@@ -560,10 +524,10 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       return NULL;
     }
     if (length > 0) {
-      PyObject *pop = PyObject_GetAttrString(field, "pop");
+      PyObject * pop = PyObject_GetAttrString(field, "pop");
       assert(pop != NULL);
       for (Py_ssize_t i = 0; i < length; ++i) {
-        PyObject *ret = PyObject_CallFunctionObjArgs(pop, NULL);
+        PyObject * ret = PyObject_CallFunctionObjArgs(pop, NULL);
         if (!ret) {
           Py_DECREF(pop);
           Py_DECREF(field);
@@ -575,14 +539,12 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     }
     if (ros_message->model_coefficients.size > 0) {
       // populating the array.array using the frombytes method
-      PyObject *frombytes = PyObject_GetAttrString(field, "frombytes");
+      PyObject * frombytes = PyObject_GetAttrString(field, "frombytes");
       assert(frombytes != NULL);
-      double *src = &(ros_message->model_coefficients.data[0]);
-      PyObject *data = PyBytes_FromStringAndSize(
-          (const char *)src,
-          ros_message->model_coefficients.size * sizeof(double));
+      double * src = &(ros_message->model_coefficients.data[0]);
+      PyObject * data = PyBytes_FromStringAndSize((const char *)src, ros_message->model_coefficients.size * sizeof(double));
       assert(data != NULL);
-      PyObject *ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
+      PyObject * ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
       Py_DECREF(data);
       Py_DECREF(frombytes);
       if (!ret) {
@@ -593,8 +555,8 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
     }
     Py_DECREF(field);
   }
-  { // num_integrity
-    PyObject *field = NULL;
+  {  // num_integrity
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->num_integrity);
     {
       int rc = PyObject_SetAttrString(_pymessage, "num_integrity", field);
@@ -604,18 +566,17 @@ PyObject *aspn23_ros_interfaces__msg__measurement_image__convert_to_py(
       }
     }
   }
-  { // integrity
-    PyObject *field = NULL;
+  {  // integrity
+    PyObject * field = NULL;
     size_t size = ros_message->integrity.size;
     field = PyList_New(size);
     if (!field) {
       return NULL;
     }
-    aspn23_ros_interfaces__msg__TypeIntegrity *item;
+    aspn23_ros_interfaces__msg__TypeIntegrity * item;
     for (size_t i = 0; i < size; ++i) {
       item = &(ros_message->integrity.data[i]);
-      PyObject *pyitem =
-          aspn23_ros_interfaces__msg__type_integrity__convert_to_py(item);
+      PyObject * pyitem = aspn23_ros_interfaces__msg__type_integrity__convert_to_py(item);
       if (!pyitem) {
         Py_DECREF(field);
         return NULL;

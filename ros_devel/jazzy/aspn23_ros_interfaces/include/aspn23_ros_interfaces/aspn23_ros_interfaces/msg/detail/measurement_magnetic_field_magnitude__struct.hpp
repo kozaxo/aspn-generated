@@ -1,9 +1,9 @@
 // generated from rosidl_generator_cpp/resource/idl__struct.hpp.em
-// with input from
-// aspn23_ros_interfaces:msg/MeasurementMagneticFieldMagnitude.idl generated
-// code does not contain a copyright notice
+// with input from aspn23_ros_interfaces:msg/MeasurementMagneticFieldMagnitude.idl
+// generated code does not contain a copyright notice
 
 // IWYU pragma: private, include "aspn23_ros_interfaces/msg/measurement_magnetic_field_magnitude.hpp"
+
 
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__STRUCT_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__STRUCT_HPP_
@@ -18,6 +18,7 @@
 #include "rosidl_runtime_cpp/bounded_vector.hpp"
 #include "rosidl_runtime_cpp/message_initialization.hpp"
 
+
 // Include directives for member types
 // Member 'header'
 #include "aspn23_ros_interfaces/msg/detail/type_header__struct.hpp"
@@ -27,27 +28,30 @@
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__struct.hpp"
 
 #ifndef _WIN32
-#define DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude \
-  __attribute__((deprecated))
+# define DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude __attribute__((deprecated))
 #else
-#define DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude \
-  __declspec(deprecated)
+# define DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude __declspec(deprecated)
 #endif
 
-namespace aspn23_ros_interfaces {
+namespace aspn23_ros_interfaces
+{
 
-namespace msg {
+namespace msg
+{
 
 // message struct
-template <class ContainerAllocator> struct MeasurementMagneticFieldMagnitude_ {
+template<class ContainerAllocator>
+struct MeasurementMagneticFieldMagnitude_
+{
   using Type = MeasurementMagneticFieldMagnitude_<ContainerAllocator>;
 
-  explicit MeasurementMagneticFieldMagnitude_(
-      rosidl_runtime_cpp::MessageInitialization _init =
-          rosidl_runtime_cpp::MessageInitialization::ALL)
-      : header(_init), time_of_validity(_init) {
+  explicit MeasurementMagneticFieldMagnitude_(rosidl_runtime_cpp::MessageInitialization _init = rosidl_runtime_cpp::MessageInitialization::ALL)
+  : header(_init),
+    time_of_validity(_init)
+  {
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
-        rosidl_runtime_cpp::MessageInitialization::ZERO == _init) {
+      rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
+    {
       this->field_strength = 0.0;
       this->variance = 0.0;
       this->error_model = 0;
@@ -56,13 +60,13 @@ template <class ContainerAllocator> struct MeasurementMagneticFieldMagnitude_ {
     }
   }
 
-  explicit MeasurementMagneticFieldMagnitude_(
-      const ContainerAllocator &_alloc,
-      rosidl_runtime_cpp::MessageInitialization _init =
-          rosidl_runtime_cpp::MessageInitialization::ALL)
-      : header(_alloc, _init), time_of_validity(_alloc, _init) {
+  explicit MeasurementMagneticFieldMagnitude_(const ContainerAllocator & _alloc, rosidl_runtime_cpp::MessageInitialization _init = rosidl_runtime_cpp::MessageInitialization::ALL)
+  : header(_alloc, _init),
+    time_of_validity(_alloc, _init)
+  {
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
-        rosidl_runtime_cpp::MessageInitialization::ZERO == _init) {
+      rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
+    {
       this->field_strength = 0.0;
       this->variance = 0.0;
       this->error_model = 0;
@@ -73,139 +77,133 @@ template <class ContainerAllocator> struct MeasurementMagneticFieldMagnitude_ {
 
   // field types and members
   using _header_type =
-      aspn23_ros_interfaces::msg::TypeHeader_<ContainerAllocator>;
+    aspn23_ros_interfaces::msg::TypeHeader_<ContainerAllocator>;
   _header_type header;
   using _time_of_validity_type =
-      aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>;
+    aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>;
   _time_of_validity_type time_of_validity;
-  using _field_strength_type = double;
+  using _field_strength_type =
+    double;
   _field_strength_type field_strength;
-  using _variance_type = double;
+  using _variance_type =
+    double;
   _variance_type variance;
-  using _error_model_type = uint8_t;
+  using _error_model_type =
+    uint8_t;
   _error_model_type error_model;
-  using _num_error_model_params_type = uint16_t;
+  using _num_error_model_params_type =
+    uint16_t;
   _num_error_model_params_type num_error_model_params;
   using _error_model_params_type =
-      std::vector<double, typename std::allocator_traits<ContainerAllocator>::
-                              template rebind_alloc<double>>;
+    std::vector<double, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<double>>;
   _error_model_params_type error_model_params;
-  using _num_integrity_type = uint8_t;
+  using _num_integrity_type =
+    uint8_t;
   _num_integrity_type num_integrity;
-  using _integrity_type = std::vector<
-      aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>,
-      typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<
-          aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>>>;
+  using _integrity_type =
+    std::vector<aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>>>;
   _integrity_type integrity;
 
   // setters for named parameter idiom
-  Type &set__header(
-      const aspn23_ros_interfaces::msg::TypeHeader_<ContainerAllocator> &_arg) {
+  Type & set__header(
+    const aspn23_ros_interfaces::msg::TypeHeader_<ContainerAllocator> & _arg)
+  {
     this->header = _arg;
     return *this;
   }
-  Type &set__time_of_validity(
-      const aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator>
-          &_arg) {
+  Type & set__time_of_validity(
+    const aspn23_ros_interfaces::msg::TypeTimestamp_<ContainerAllocator> & _arg)
+  {
     this->time_of_validity = _arg;
     return *this;
   }
-  Type &set__field_strength(const double &_arg) {
+  Type & set__field_strength(
+    const double & _arg)
+  {
     this->field_strength = _arg;
     return *this;
   }
-  Type &set__variance(const double &_arg) {
+  Type & set__variance(
+    const double & _arg)
+  {
     this->variance = _arg;
     return *this;
   }
-  Type &set__error_model(const uint8_t &_arg) {
+  Type & set__error_model(
+    const uint8_t & _arg)
+  {
     this->error_model = _arg;
     return *this;
   }
-  Type &set__num_error_model_params(const uint16_t &_arg) {
+  Type & set__num_error_model_params(
+    const uint16_t & _arg)
+  {
     this->num_error_model_params = _arg;
     return *this;
   }
-  Type &set__error_model_params(
-      const std::vector<double,
-                        typename std::allocator_traits<ContainerAllocator>::
-                            template rebind_alloc<double>> &_arg) {
+  Type & set__error_model_params(
+    const std::vector<double, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<double>> & _arg)
+  {
     this->error_model_params = _arg;
     return *this;
   }
-  Type &set__num_integrity(const uint8_t &_arg) {
+  Type & set__num_integrity(
+    const uint8_t & _arg)
+  {
     this->num_integrity = _arg;
     return *this;
   }
-  Type &set__integrity(
-      const std::vector<
-          aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>,
-          typename std::allocator_traits<ContainerAllocator>::
-              template rebind_alloc<aspn23_ros_interfaces::msg::TypeIntegrity_<
-                  ContainerAllocator>>> &_arg) {
+  Type & set__integrity(
+    const std::vector<aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<aspn23_ros_interfaces::msg::TypeIntegrity_<ContainerAllocator>>> & _arg)
+  {
     this->integrity = _arg;
     return *this;
   }
 
   // constant declarations
-  static constexpr uint8_t
-      ASPN23_MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE_ERROR_MODEL_NONE = 0u;
+  static constexpr uint8_t ASPN23_MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE_ERROR_MODEL_NONE =
+    0u;
 
   // pointer types
-  using RawPtr = aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-      ContainerAllocator> *;
+  using RawPtr =
+    aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> *;
   using ConstRawPtr =
-      const aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator> *;
-  using SharedPtr = std::shared_ptr<
-      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator>>;
-  using ConstSharedPtr = std::shared_ptr<
-      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator> const>;
+    const aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> *;
+  using SharedPtr =
+    std::shared_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>>;
+  using ConstSharedPtr =
+    std::shared_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> const>;
 
-  template <typename Deleter = std::default_delete<
-                aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-                    ContainerAllocator>>>
-  using UniquePtrWithDeleter = std::unique_ptr<
-      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator>,
-      Deleter>;
+  template<typename Deleter = std::default_delete<
+      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>>>
+  using UniquePtrWithDeleter =
+    std::unique_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>, Deleter>;
 
   using UniquePtr = UniquePtrWithDeleter<>;
 
-  template <typename Deleter = std::default_delete<
-                aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-                    ContainerAllocator>>>
-  using ConstUniquePtrWithDeleter = std::unique_ptr<
-      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator> const,
-      Deleter>;
+  template<typename Deleter = std::default_delete<
+      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>>>
+  using ConstUniquePtrWithDeleter =
+    std::unique_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> const, Deleter>;
   using ConstUniquePtr = ConstUniquePtrWithDeleter<>;
 
   using WeakPtr =
-      std::weak_ptr<aspn23_ros_interfaces::msg::
-                        MeasurementMagneticFieldMagnitude_<ContainerAllocator>>;
-  using ConstWeakPtr = std::weak_ptr<
-      aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-          ContainerAllocator> const>;
+    std::weak_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>>;
+  using ConstWeakPtr =
+    std::weak_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> const>;
 
   // pointer types similar to ROS 1, use SharedPtr / ConstSharedPtr instead
-  // NOTE: Can't use 'using' here because GNU C++ can't parse attributes
-  // properly
+  // NOTE: Can't use 'using' here because GNU C++ can't parse attributes properly
   typedef DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude
-      std::shared_ptr<
-          aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-              ContainerAllocator>>
-          Ptr;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator>>
+    Ptr;
   typedef DEPRECATED__aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude
-      std::shared_ptr<
-          aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-              ContainerAllocator> const>
-          ConstPtr;
+    std::shared_ptr<aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<ContainerAllocator> const>
+    ConstPtr;
 
   // comparison operators
-  bool operator==(const MeasurementMagneticFieldMagnitude_ &other) const {
+  bool operator==(const MeasurementMagneticFieldMagnitude_ & other) const
+  {
     if (this->header != other.header) {
       return false;
     }
@@ -235,27 +233,25 @@ template <class ContainerAllocator> struct MeasurementMagneticFieldMagnitude_ {
     }
     return true;
   }
-  bool operator!=(const MeasurementMagneticFieldMagnitude_ &other) const {
+  bool operator!=(const MeasurementMagneticFieldMagnitude_ & other) const
+  {
     return !this->operator==(other);
   }
-}; // struct MeasurementMagneticFieldMagnitude_
+};  // struct MeasurementMagneticFieldMagnitude_
 
 // alias to use template instance with default allocator
 using MeasurementMagneticFieldMagnitude =
-    aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<
-        std::allocator<void>>;
+  aspn23_ros_interfaces::msg::MeasurementMagneticFieldMagnitude_<std::allocator<void>>;
 
 // constant definitions
 #if __cplusplus < 201703L
-// static constexpr member variable definitions are only needed in C++14 and
-// below, deprecated in C++17
-template <typename ContainerAllocator>
-constexpr uint8_t MeasurementMagneticFieldMagnitude_<ContainerAllocator>::
-    ASPN23_MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE_ERROR_MODEL_NONE;
-#endif // __cplusplus < 201703L
+// static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
+template<typename ContainerAllocator>
+constexpr uint8_t MeasurementMagneticFieldMagnitude_<ContainerAllocator>::ASPN23_MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE_ERROR_MODEL_NONE;
+#endif  // __cplusplus < 201703L
 
-} // namespace msg
+}  // namespace msg
 
-} // namespace aspn23_ros_interfaces
+}  // namespace aspn23_ros_interfaces
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__STRUCT_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__STRUCT_HPP_

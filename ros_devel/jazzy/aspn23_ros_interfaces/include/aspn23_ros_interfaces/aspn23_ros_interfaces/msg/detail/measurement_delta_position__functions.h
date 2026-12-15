@@ -4,17 +4,18 @@
 
 // IWYU pragma: private, include "aspn23_ros_interfaces/msg/measurement_delta_position.h"
 
+
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_DELTA_POSITION__FUNCTIONS_H_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_DELTA_POSITION__FUNCTIONS_H_
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stdbool.h>
 #include <stdlib.h>
 
-#include "aspn23_ros_interfaces/msg/rosidl_generator_c__visibility_control.h"
 #include "rosidl_runtime_c/action_type_support_struct.h"
 #include "rosidl_runtime_c/message_type_support_struct.h"
 #include "rosidl_runtime_c/service_type_support_struct.h"
@@ -22,6 +23,7 @@ extern "C" {
 #include "rosidl_runtime_c/type_description/type_source__struct.h"
 #include "rosidl_runtime_c/type_hash.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/rosidl_generator_c__visibility_control.h"
 
 #include "aspn23_ros_interfaces/msg/detail/measurement_delta_position__struct.h"
 
@@ -38,17 +40,17 @@ extern "C" {
  * to allocate and initialize the message.
  * \return true if initialization was successful, otherwise false
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__init(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__init(aspn23_ros_interfaces__msg__MeasurementDeltaPosition * msg);
 
 /// Finalize msg/MeasurementDeltaPosition message.
 /**
  * \param[in,out] msg The allocated message pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__fini(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__fini(aspn23_ros_interfaces__msg__MeasurementDeltaPosition * msg);
 
 /// Create msg/MeasurementDeltaPosition message.
 /**
@@ -58,7 +60,8 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__fini(
  * \return The pointer to the initialized message if successful,
  * otherwise NULL
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces aspn23_ros_interfaces__msg__MeasurementDeltaPosition *
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition *
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__create(void);
 
 /// Destroy msg/MeasurementDeltaPosition message.
@@ -68,9 +71,9 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__create(void);
  * and frees the memory of the message.
  * \param[in,out] msg The allocated message pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__destroy(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__destroy(aspn23_ros_interfaces__msg__MeasurementDeltaPosition * msg);
 
 /// Check for msg/MeasurementDeltaPosition message equality.
 /**
@@ -78,10 +81,9 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__destroy(
  * \param[in] rhs The message on the right hand size of the equality operator.
  * \return true if messages are equal, otherwise false.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition *rhs);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__are_equal(const aspn23_ros_interfaces__msg__MeasurementDeltaPosition * lhs, const aspn23_ros_interfaces__msg__MeasurementDeltaPosition * rhs);
 
 /// Copy a msg/MeasurementDeltaPosition message.
 /**
@@ -94,31 +96,35 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__are_equal(
  * \return true if successful, or false if either pointer is null
  *   or memory allocation fails.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__copy(
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition *input,
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition *output);
+  const aspn23_ros_interfaces__msg__MeasurementDeltaPosition * input,
+  aspn23_ros_interfaces__msg__MeasurementDeltaPosition * output);
 
 /// Retrieve pointer to the hash of the description of this type.
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces const rosidl_type_hash_t *
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+const rosidl_type_hash_t *
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__get_type_hash(
-    const rosidl_message_type_support_t *type_support);
+  const rosidl_message_type_support_t * type_support);
 
 /// Retrieve pointer to the description of this type.
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces const rosidl_runtime_c__type_description__TypeDescription *
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+const rosidl_runtime_c__type_description__TypeDescription *
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__get_type_description(
-    const rosidl_message_type_support_t *type_support);
+  const rosidl_message_type_support_t * type_support);
 
 /// Retrieve pointer to the single raw source text that defined this type.
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces const rosidl_runtime_c__type_description__TypeSource *
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+const rosidl_runtime_c__type_description__TypeSource *
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__get_individual_type_description_source(
-    const rosidl_message_type_support_t *type_support);
+  const rosidl_message_type_support_t * type_support);
 
-/// Retrieve pointer to the recursive raw sources that defined the description
-/// of this type.
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces const rosidl_runtime_c__type_description__TypeSource__Sequence *
+/// Retrieve pointer to the recursive raw sources that defined the description of this type.
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+const rosidl_runtime_c__type_description__TypeSource__Sequence *
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__get_type_description_sources(
-    const rosidl_message_type_support_t *type_support);
+  const rosidl_message_type_support_t * type_support);
 
 /// Initialize array of msg/MeasurementDeltaPosition messages.
 /**
@@ -131,10 +137,9 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__get_type_description_sourc
  * If the array pointer is valid and the size is zero it is guaranteed
  # to return true.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__init(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *array,
-    size_t size);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__init(aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * array, size_t size);
 
 /// Finalize array of msg/MeasurementDeltaPosition messages.
 /**
@@ -144,9 +149,9 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__init(
  * elements.
  * \param[in,out] array The initialized array pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__fini(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *array);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__fini(aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * array);
 
 /// Create array of msg/MeasurementDeltaPosition messages.
 /**
@@ -155,9 +160,9 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__fini(
  * \param[in] size The size / capacity of the array.
  * \return The pointer to the initialized array if successful, otherwise NULL
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__create(
-    size_t size);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__create(size_t size);
 
 /// Destroy array of msg/MeasurementDeltaPosition messages.
 /**
@@ -167,21 +172,19 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__create(
  * and frees the memory of the array.
  * \param[in,out] array The initialized array pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__destroy(
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *array);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__destroy(aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * array);
 
 /// Check for msg/MeasurementDeltaPosition message array equality.
 /**
- * \param[in] lhs The message array on the left hand size of the equality
- * operator. \param[in] rhs The message array on the right hand size of the
- * equality operator. \return true if message arrays are equal in size and
- * content, otherwise false.
+ * \param[in] lhs The message array on the left hand size of the equality operator.
+ * \param[in] rhs The message array on the right hand size of the equality operator.
+ * \return true if message arrays are equal in size and content, otherwise false.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *rhs);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__are_equal(const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * lhs, const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * rhs);
 
 /// Copy an array of msg/MeasurementDeltaPosition messages.
 /**
@@ -194,13 +197,14 @@ aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__are_equal(
  * \return true if successful, or false if either pointer
  *   is null or memory allocation fails.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
 aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence__copy(
-    const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *input,
-    aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence *output);
+  const aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * input,
+  aspn23_ros_interfaces__msg__MeasurementDeltaPosition__Sequence * output);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_DELTA_POSITION__FUNCTIONS_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_DELTA_POSITION__FUNCTIONS_H_

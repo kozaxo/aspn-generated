@@ -34,6 +34,22 @@ class type_satnav_satellite_system(object):
     """ QZSS. """
     SATELLITE_SYSTEM_SYS_IRNSS = 6
     """ IRNSS. """
+    SATELLITE_SYSTEM_SYS_IRIDIUM = 7
+    """ Iridium (Iridium NEXT). """
+    SATELLITE_SYSTEM_SYS_ORBCOMM = 8
+    """ ORBCOMM. """
+    SATELLITE_SYSTEM_SYS_GLOBALSTAR = 9
+    """ Globalstar. """
+    SATELLITE_SYSTEM_SYS_ONEWEB = 10
+    """ OneWeb. """
+    SATELLITE_SYSTEM_SYS_STARLINK = 11
+    """ Starlink. """
+    SATELLITE_SYSTEM_SYS_KUIPER = 12
+    """ Amazon Kuiper. """
+    SATELLITE_SYSTEM_SYS_QIANFAN = 13
+    """ Qianfan (Thousand Sails). """
+    SATELLITE_SYSTEM_SYS_EUTELSAT = 14
+    """ Eutelsat (non-OneWeb). """
 
     def __init__(self):
         self.icd_type_satnav_satellite_system = 0

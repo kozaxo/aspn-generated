@@ -3,6 +3,8 @@
 # DO NOT hand edit code. Make any changes required using the firehose repo instead.
 
 aspn_sources = [
+    'src/aspn23/TypeSatnavSatelliteSystem.c',
+    'src/aspn23/TypeSatnavSignalDescriptor.c',
     'src/aspn23/TypeDirection2DToPoint.c',
     'src/aspn23/TypeDirection3DToPoint.c',
     'src/aspn23/TypeHeader.c',
@@ -14,8 +16,6 @@ aspn_sources = [
     'src/aspn23/TypeRemotePoint.c',
     'src/aspn23/TypeSatnavClock.c',
     'src/aspn23/TypeSatnavObs.c',
-    'src/aspn23/TypeSatnavSatelliteSystem.c',
-    'src/aspn23/TypeSatnavSignalDescriptor.c',
     'src/aspn23/TypeSatnavSvData.c',
     'src/aspn23/TypeSatnavTime.c',
     'src/aspn23/TypeTimestamp.c',
@@ -76,6 +76,8 @@ aspn_headers = [
     'src/aspn23/aspn.h',
     'src/aspn23/common.h',
     'src/aspn23/messages_and_types.h',
+    'src/aspn23/TypeSatnavSatelliteSystem.h',
+    'src/aspn23/TypeSatnavSignalDescriptor.h',
     'src/aspn23/TypeDirection2DToPoint.h',
     'src/aspn23/TypeDirection3DToPoint.h',
     'src/aspn23/TypeHeader.h',
@@ -87,8 +89,6 @@ aspn_headers = [
     'src/aspn23/TypeRemotePoint.h',
     'src/aspn23/TypeSatnavClock.h',
     'src/aspn23/TypeSatnavObs.h',
-    'src/aspn23/TypeSatnavSatelliteSystem.h',
-    'src/aspn23/TypeSatnavSignalDescriptor.h',
     'src/aspn23/TypeSatnavSvData.h',
     'src/aspn23/TypeSatnavTime.h',
     'src/aspn23/TypeTimestamp.h',

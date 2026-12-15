@@ -52,6 +52,8 @@ aspn_xtensor_py_deps = [xtensor_dep, xtensor_python_dep, pybind11_dep]
 aspn_eigen_deps = [aspn_c_dep, eigen_dep]
 
 aspn_xtensor_sources = [
+    'src/aspn23/xtensor/TypeSatnavSatelliteSystem.cpp',
+    'src/aspn23/xtensor/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/xtensor/TypeDirection2DToPoint.cpp',
     'src/aspn23/xtensor/TypeDirection3DToPoint.cpp',
     'src/aspn23/xtensor/TypeHeader.cpp',
@@ -63,8 +65,6 @@ aspn_xtensor_sources = [
     'src/aspn23/xtensor/TypeRemotePoint.cpp',
     'src/aspn23/xtensor/TypeSatnavClock.cpp',
     'src/aspn23/xtensor/TypeSatnavObs.cpp',
-    'src/aspn23/xtensor/TypeSatnavSatelliteSystem.cpp',
-    'src/aspn23/xtensor/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/xtensor/TypeSatnavSvData.cpp',
     'src/aspn23/xtensor/TypeSatnavTime.cpp',
     'src/aspn23/xtensor/TypeTimestamp.cpp',
@@ -154,6 +154,8 @@ if not get_option('aspn-cpp-xtensor').disabled()
 endif
 
 aspn_xtensor_py_sources = [
+    'src/aspn23/xtensor_py/TypeSatnavSatelliteSystem.cpp',
+    'src/aspn23/xtensor_py/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/xtensor_py/TypeDirection2DToPoint.cpp',
     'src/aspn23/xtensor_py/TypeDirection3DToPoint.cpp',
     'src/aspn23/xtensor_py/TypeHeader.cpp',
@@ -165,8 +167,6 @@ aspn_xtensor_py_sources = [
     'src/aspn23/xtensor_py/TypeRemotePoint.cpp',
     'src/aspn23/xtensor_py/TypeSatnavClock.cpp',
     'src/aspn23/xtensor_py/TypeSatnavObs.cpp',
-    'src/aspn23/xtensor_py/TypeSatnavSatelliteSystem.cpp',
-    'src/aspn23/xtensor_py/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/xtensor_py/TypeSatnavSvData.cpp',
     'src/aspn23/xtensor_py/TypeSatnavTime.cpp',
     'src/aspn23/xtensor_py/TypeTimestamp.cpp',
@@ -223,6 +223,8 @@ aspn_xtensor_py_sources = [
 ]
 
 aspn_xtensor_py_headers = [
+    'src/aspn23/xtensor_py/TypeSatnavSatelliteSystem.hpp',
+    'src/aspn23/xtensor_py/TypeSatnavSignalDescriptor.hpp',
     'src/aspn23/xtensor_py/TypeDirection2DToPoint.hpp',
     'src/aspn23/xtensor_py/TypeDirection3DToPoint.hpp',
     'src/aspn23/xtensor_py/TypeHeader.hpp',
@@ -234,8 +236,6 @@ aspn_xtensor_py_headers = [
     'src/aspn23/xtensor_py/TypeRemotePoint.hpp',
     'src/aspn23/xtensor_py/TypeSatnavClock.hpp',
     'src/aspn23/xtensor_py/TypeSatnavObs.hpp',
-    'src/aspn23/xtensor_py/TypeSatnavSatelliteSystem.hpp',
-    'src/aspn23/xtensor_py/TypeSatnavSignalDescriptor.hpp',
     'src/aspn23/xtensor_py/TypeSatnavSvData.hpp',
     'src/aspn23/xtensor_py/TypeSatnavTime.hpp',
     'src/aspn23/xtensor_py/TypeTimestamp.hpp',
@@ -353,6 +353,8 @@ if not get_option('aspn-cpp-xtensor-py').disabled()
 endif
 
 aspn_eigen_sources = [
+    'src/aspn23/eigen/TypeSatnavSatelliteSystem.cpp',
+    'src/aspn23/eigen/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/eigen/TypeDirection2DToPoint.cpp',
     'src/aspn23/eigen/TypeDirection3DToPoint.cpp',
     'src/aspn23/eigen/TypeHeader.cpp',
@@ -364,8 +366,6 @@ aspn_eigen_sources = [
     'src/aspn23/eigen/TypeRemotePoint.cpp',
     'src/aspn23/eigen/TypeSatnavClock.cpp',
     'src/aspn23/eigen/TypeSatnavObs.cpp',
-    'src/aspn23/eigen/TypeSatnavSatelliteSystem.cpp',
-    'src/aspn23/eigen/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/eigen/TypeSatnavSvData.cpp',
     'src/aspn23/eigen/TypeSatnavTime.cpp',
     'src/aspn23/eigen/TypeTimestamp.cpp',
@@ -455,6 +455,8 @@ if not get_option('aspn-cpp-eigen').disabled()
 endif
 
 aspn_stl_sources = [
+    'src/aspn23/stl/TypeSatnavSatelliteSystem.cpp',
+    'src/aspn23/stl/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/stl/TypeDirection2DToPoint.cpp',
     'src/aspn23/stl/TypeDirection3DToPoint.cpp',
     'src/aspn23/stl/TypeHeader.cpp',
@@ -466,8 +468,6 @@ aspn_stl_sources = [
     'src/aspn23/stl/TypeRemotePoint.cpp',
     'src/aspn23/stl/TypeSatnavClock.cpp',
     'src/aspn23/stl/TypeSatnavObs.cpp',
-    'src/aspn23/stl/TypeSatnavSatelliteSystem.cpp',
-    'src/aspn23/stl/TypeSatnavSignalDescriptor.cpp',
     'src/aspn23/stl/TypeSatnavSvData.cpp',
     'src/aspn23/stl/TypeSatnavTime.cpp',
     'src/aspn23/stl/TypeTimestamp.cpp',

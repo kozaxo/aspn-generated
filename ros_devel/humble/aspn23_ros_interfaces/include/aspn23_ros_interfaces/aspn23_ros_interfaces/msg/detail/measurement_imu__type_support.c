@@ -1,16 +1,16 @@
-// generated from
-// rosidl_typesupport_introspection_c/resource/idl__type_support.c.em with input
-// from aspn23_ros_interfaces:msg/MeasurementImu.idl generated code does not
-// contain a copyright notice
+// generated from rosidl_typesupport_introspection_c/resource/idl__type_support.c.em
+// with input from aspn23_ros_interfaces:msg/MeasurementImu.idl
+// generated code does not contain a copyright notice
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_imu__functions.h"
+#include <stddef.h>
 #include "aspn23_ros_interfaces/msg/detail/measurement_imu__rosidl_typesupport_introspection_c.h"
-#include "aspn23_ros_interfaces/msg/detail/measurement_imu__struct.h"
 #include "aspn23_ros_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h"
 #include "rosidl_typesupport_introspection_c/field_types.h"
 #include "rosidl_typesupport_introspection_c/identifier.h"
 #include "rosidl_typesupport_introspection_c/message_introspection.h"
-#include <stddef.h>
+#include "aspn23_ros_interfaces/msg/detail/measurement_imu__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_imu__struct.h"
+
 
 // Include directives for member types
 // Member `header`
@@ -27,337 +27,321 @@
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__rosidl_typesupport_introspection_c.h"
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_init_function(
-    void *message_memory, enum rosidl_runtime_c__message_initialization _init) {
+  void * message_memory, enum rosidl_runtime_c__message_initialization _init)
+{
   // TODO(karsten1987): initializers are not yet implemented for typesupport c
   // see https://github.com/ros2/ros2/issues/397
-  (void)_init;
+  (void) _init;
   aspn23_ros_interfaces__msg__MeasurementImu__init(message_memory);
 }
 
-void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_fini_function(
-    void *message_memory) {
+void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_fini_function(void * message_memory)
+{
   aspn23_ros_interfaces__msg__MeasurementImu__fini(message_memory);
 }
 
-size_t
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_accel(
-    const void *untyped_member) {
+size_t aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_accel(
+  const void * untyped_member)
+{
   (void)untyped_member;
   return 3;
 }
 
-const void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel(
-    const void *untyped_member, size_t index) {
-  const double *member = (const double *)(untyped_member);
+const void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel(
+  const void * untyped_member, size_t index)
+{
+  const double * member =
+    (const double *)(untyped_member);
   return &member[index];
 }
 
-void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel(
-    void *untyped_member, size_t index) {
-  double *member = (double *)(untyped_member);
+void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel(
+  void * untyped_member, size_t index)
+{
+  double * member =
+    (double *)(untyped_member);
   return &member[index];
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_accel(
-    const void *untyped_member, size_t index, void *untyped_value) {
-  const double *item =
-      ((const double *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel(
-               untyped_member, index));
-  double *value = (double *)(untyped_value);
+  const void * untyped_member, size_t index, void * untyped_value)
+{
+  const double * item =
+    ((const double *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel(untyped_member, index));
+  double * value =
+    (double *)(untyped_value);
   *value = *item;
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_accel(
-    void *untyped_member, size_t index, const void *untyped_value) {
-  double *item =
-      ((double *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel(
-               untyped_member, index));
-  const double *value = (const double *)(untyped_value);
+  void * untyped_member, size_t index, const void * untyped_value)
+{
+  double * item =
+    ((double *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel(untyped_member, index));
+  const double * value =
+    (const double *)(untyped_value);
   *item = *value;
 }
 
-size_t
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_gyro(
-    const void *untyped_member) {
+size_t aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_gyro(
+  const void * untyped_member)
+{
   (void)untyped_member;
   return 3;
 }
 
-const void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro(
-    const void *untyped_member, size_t index) {
-  const double *member = (const double *)(untyped_member);
+const void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro(
+  const void * untyped_member, size_t index)
+{
+  const double * member =
+    (const double *)(untyped_member);
   return &member[index];
 }
 
-void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro(
-    void *untyped_member, size_t index) {
-  double *member = (double *)(untyped_member);
+void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro(
+  void * untyped_member, size_t index)
+{
+  double * member =
+    (double *)(untyped_member);
   return &member[index];
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_gyro(
-    const void *untyped_member, size_t index, void *untyped_value) {
-  const double *item =
-      ((const double *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro(
-               untyped_member, index));
-  double *value = (double *)(untyped_value);
+  const void * untyped_member, size_t index, void * untyped_value)
+{
+  const double * item =
+    ((const double *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro(untyped_member, index));
+  double * value =
+    (double *)(untyped_value);
   *value = *item;
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_gyro(
-    void *untyped_member, size_t index, const void *untyped_value) {
-  double *item =
-      ((double *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro(
-               untyped_member, index));
-  const double *value = (const double *)(untyped_value);
+  void * untyped_member, size_t index, const void * untyped_value)
+{
+  double * item =
+    ((double *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro(untyped_member, index));
+  const double * value =
+    (const double *)(untyped_value);
   *item = *value;
 }
 
-size_t
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__integrity(
-    const void *untyped_member) {
-  const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *member =
-      (const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence
-           *)(untyped_member);
+size_t aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__integrity(
+  const void * untyped_member)
+{
+  const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * member =
+    (const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
   return member->size;
 }
 
-const void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity(
-    const void *untyped_member, size_t index) {
-  const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *member =
-      (const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence
-           *)(untyped_member);
+const void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity(
+  const void * untyped_member, size_t index)
+{
+  const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * member =
+    (const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
   return &member->data[index];
 }
 
-void *
-aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity(
-    void *untyped_member, size_t index) {
-  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *member =
-      (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
+void * aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity(
+  void * untyped_member, size_t index)
+{
+  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * member =
+    (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
   return &member->data[index];
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__integrity(
-    const void *untyped_member, size_t index, void *untyped_value) {
-  const aspn23_ros_interfaces__msg__TypeIntegrity *item =
-      ((const aspn23_ros_interfaces__msg__TypeIntegrity *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity(
-               untyped_member, index));
-  aspn23_ros_interfaces__msg__TypeIntegrity *value =
-      (aspn23_ros_interfaces__msg__TypeIntegrity *)(untyped_value);
+  const void * untyped_member, size_t index, void * untyped_value)
+{
+  const aspn23_ros_interfaces__msg__TypeIntegrity * item =
+    ((const aspn23_ros_interfaces__msg__TypeIntegrity *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity(untyped_member, index));
+  aspn23_ros_interfaces__msg__TypeIntegrity * value =
+    (aspn23_ros_interfaces__msg__TypeIntegrity *)(untyped_value);
   *value = *item;
 }
 
 void aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__integrity(
-    void *untyped_member, size_t index, const void *untyped_value) {
-  aspn23_ros_interfaces__msg__TypeIntegrity *item =
-      ((aspn23_ros_interfaces__msg__TypeIntegrity *)
-           aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity(
-               untyped_member, index));
-  const aspn23_ros_interfaces__msg__TypeIntegrity *value =
-      (const aspn23_ros_interfaces__msg__TypeIntegrity *)(untyped_value);
+  void * untyped_member, size_t index, const void * untyped_value)
+{
+  aspn23_ros_interfaces__msg__TypeIntegrity * item =
+    ((aspn23_ros_interfaces__msg__TypeIntegrity *)
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity(untyped_member, index));
+  const aspn23_ros_interfaces__msg__TypeIntegrity * value =
+    (const aspn23_ros_interfaces__msg__TypeIntegrity *)(untyped_value);
   *item = *value;
 }
 
 bool aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__resize_function__MeasurementImu__integrity(
-    void *untyped_member, size_t size) {
-  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *member =
-      (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
+  void * untyped_member, size_t size)
+{
+  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * member =
+    (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)(untyped_member);
   aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(member);
-  return aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(member,
-                                                                   size);
+  return aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(member, size);
 }
 
-static rosidl_typesupport_introspection_c__MessageMember aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array
-    [7] = {
-        {
-            "header",                                             // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message (initialized later)
-            false, // is array
-            0,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     header), // bytes offset in struct
-            NULL,             // default value
-            NULL,             // size() function pointer
-            NULL,             // get_const(index) function pointer
-            NULL,             // get(index) function pointer
-            NULL,             // fetch(index, &value) function pointer
-            NULL,             // assign(index, value) function pointer
-            NULL              // resize(index) function pointer
-        },
-        {
-            "time_of_validity",                                   // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message (initialized later)
-            false, // is array
-            0,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     time_of_validity), // bytes offset in struct
-            NULL,                       // default value
-            NULL,                       // size() function pointer
-            NULL,                       // get_const(index) function pointer
-            NULL,                       // get(index) function pointer
-            NULL,                       // fetch(index, &value) function pointer
-            NULL,                       // assign(index, value) function pointer
-            NULL                        // resize(index) function pointer
-        },
-        {
-            "imu_type",                                         // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_UINT8, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message
-            false, // is array
-            0,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     imu_type), // bytes offset in struct
-            NULL,               // default value
-            NULL,               // size() function pointer
-            NULL,               // get_const(index) function pointer
-            NULL,               // get(index) function pointer
-            NULL,               // fetch(index, &value) function pointer
-            NULL,               // assign(index, value) function pointer
-            NULL                // resize(index) function pointer
-        },
-        {
-            "meas_accel",                                        // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_DOUBLE, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message
-            true,  // is array
-            3,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     meas_accel), // bytes offset in struct
-            NULL,                 // default value
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_accel, // size() function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel, // get_const(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel, // get(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_accel, // fetch(index, &value) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_accel, // assign(index, value) function pointer
-            NULL // resize(index) function pointer
-        },
-        {
-            "meas_gyro",                                         // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_DOUBLE, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message
-            true,  // is array
-            3,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     meas_gyro), // bytes offset in struct
-            NULL,                // default value
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_gyro, // size() function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro, // get_const(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro, // get(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_gyro, // fetch(index, &value) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_gyro, // assign(index, value) function pointer
-            NULL // resize(index) function pointer
-        },
-        {
-            "num_integrity",                                    // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_UINT8, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message
-            false, // is array
-            0,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     num_integrity), // bytes offset in struct
-            NULL,                    // default value
-            NULL,                    // size() function pointer
-            NULL,                    // get_const(index) function pointer
-            NULL,                    // get(index) function pointer
-            NULL,                    // fetch(index, &value) function pointer
-            NULL,                    // assign(index, value) function pointer
-            NULL                     // resize(index) function pointer
-        },
-        {
-            "integrity",                                          // name
-            rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE, // type
-            0,     // upper bound of string
-            NULL,  // members of sub message (initialized later)
-            true,  // is array
-            0,     // array size
-            false, // is upper bound
-            offsetof(aspn23_ros_interfaces__msg__MeasurementImu,
-                     integrity), // bytes offset in struct
-            NULL,                // default value
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__integrity, // size() function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity, // get_const(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity, // get(index) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__integrity, // fetch(index, &value) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__integrity, // assign(index, value) function pointer
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__resize_function__MeasurementImu__integrity // resize(index) function pointer
-        }};
+static rosidl_typesupport_introspection_c__MessageMember aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array[7] = {
+  {
+    "header",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message (initialized later)
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, header),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "time_of_validity",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message (initialized later)
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, time_of_validity),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "imu_type",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_UINT8,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, imu_type),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "meas_accel",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_DOUBLE,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    true,  // is array
+    3,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, meas_accel),  // bytes offset in struct
+    NULL,  // default value
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_accel,  // size() function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_accel,  // get_const(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_accel,  // get(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_accel,  // fetch(index, &value) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_accel,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "meas_gyro",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_DOUBLE,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    true,  // is array
+    3,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, meas_gyro),  // bytes offset in struct
+    NULL,  // default value
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__meas_gyro,  // size() function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__meas_gyro,  // get_const(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__meas_gyro,  // get(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__meas_gyro,  // fetch(index, &value) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__meas_gyro,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "num_integrity",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_UINT8,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, num_integrity),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "integrity",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_MESSAGE,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message (initialized later)
+    true,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(aspn23_ros_interfaces__msg__MeasurementImu, integrity),  // bytes offset in struct
+    NULL,  // default value
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__size_function__MeasurementImu__integrity,  // size() function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_const_function__MeasurementImu__integrity,  // get_const(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__get_function__MeasurementImu__integrity,  // get(index) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__fetch_function__MeasurementImu__integrity,  // fetch(index, &value) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__assign_function__MeasurementImu__integrity,  // assign(index, value) function pointer
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__resize_function__MeasurementImu__integrity  // resize(index) function pointer
+  }
+};
 
-static const rosidl_typesupport_introspection_c__MessageMembers
-    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_members =
-        {
-            "aspn23_ros_interfaces__msg", // message namespace
-            "MeasurementImu",             // message name
-            7,                            // number of fields
-            sizeof(aspn23_ros_interfaces__msg__MeasurementImu),
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array, // message members
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_init_function, // function to initialize message memory (memory has to be allocated)
-            aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_fini_function // function to terminate message instance (will not free memory)
+static const rosidl_typesupport_introspection_c__MessageMembers aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_members = {
+  "aspn23_ros_interfaces__msg",  // message namespace
+  "MeasurementImu",  // message name
+  7,  // number of fields
+  sizeof(aspn23_ros_interfaces__msg__MeasurementImu),
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array,  // message members
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_init_function,  // function to initialize message memory (memory has to be allocated)
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_fini_function  // function to terminate message instance (will not free memory)
 };
 
 // this is not const since it must be initialized on first access
 // since C does not allow non-integral compile-time constants
-static rosidl_message_type_support_t
-    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle =
-        {
-            0,
-            &aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_members,
-            get_message_typesupport_handle_function,
+static rosidl_message_type_support_t aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle = {
+  0,
+  &aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_members,
+  get_message_typesupport_handle_function,
 };
 
-ROSIDL_TYPESUPPORT_INTROSPECTION_C_EXPORT_aspn23_ros_interfaces const
-    rosidl_message_type_support_t *
-    ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
-        rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg,
-        MeasurementImu)() {
-  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array
-      [0]
-          .members_ = ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
-      rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg,
-      TypeHeader)();
-  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array
-      [1]
-          .members_ = ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
-      rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg,
-      TypeTimestamp)();
-  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array
-      [6]
-          .members_ = ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
-      rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg,
-      TypeIntegrity)();
-  if (!aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle
-           .typesupport_identifier) {
-    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle
-        .typesupport_identifier =
-        rosidl_typesupport_introspection_c__identifier;
+ROSIDL_TYPESUPPORT_INTROSPECTION_C_EXPORT_aspn23_ros_interfaces
+const rosidl_message_type_support_t *
+ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg, MeasurementImu)() {
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array[0].members_ =
+    ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg, TypeHeader)();
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array[1].members_ =
+    ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg, TypeTimestamp)();
+  aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_member_array[6].members_ =
+    ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, aspn23_ros_interfaces, msg, TypeIntegrity)();
+  if (!aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle.typesupport_identifier) {
+    aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle.typesupport_identifier =
+      rosidl_typesupport_introspection_c__identifier;
   }
   return &aspn23_ros_interfaces__msg__MeasurementImu__rosidl_typesupport_introspection_c__MeasurementImu_message_type_support_handle;
 }

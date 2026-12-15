@@ -6,21 +6,25 @@
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_SATNAV_CLOCK__STRUCT_H_
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
+
 // Constants defined in the message
 
 /// Struct defined in msg/TypeSatnavClock in the package aspn23_ros_interfaces.
-typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock {
+typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock
+{
   /// This code is generated via firehose.
-  /// DO NOT hand edit code.  Make any changes required using the firehose repo
-  /// instead satnav broadcast parameters required to calculate sv clock
-  /// corrections Description: Clock reference time. Units: s
+  /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+  /// satnav broadcast parameters required to calculate sv clock corrections
+  /// Description: Clock reference time.
+  /// Units: s
   double t_oc;
   /// Description: Satellite clock bias.
   /// Units: s
@@ -34,8 +38,9 @@ typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock {
 } aspn23_ros_interfaces__msg__TypeSatnavClock;
 
 // Struct for a sequence of aspn23_ros_interfaces__msg__TypeSatnavClock.
-typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence {
-  aspn23_ros_interfaces__msg__TypeSatnavClock *data;
+typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence
+{
+  aspn23_ros_interfaces__msg__TypeSatnavClock * data;
   /// The number of valid items in data
   size_t size;
   /// The number of allocated items in data
@@ -46,4 +51,4 @@ typedef struct aspn23_ros_interfaces__msg__TypeSatnavClock__Sequence {
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_SATNAV_CLOCK__STRUCT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_SATNAV_CLOCK__STRUCT_H_

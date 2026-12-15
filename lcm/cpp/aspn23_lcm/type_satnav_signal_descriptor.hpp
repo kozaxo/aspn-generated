@@ -17,7 +17,10 @@
 namespace aspn23_lcm
 {
 
-/// Satellite signal descriptor as defined in RINEX 3.05
+/**
+ * Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+ * systems
+ */
 class type_satnav_signal_descriptor
 {
     public:
@@ -28,8 +31,9 @@ class type_satnav_signal_descriptor
 
         /**
          * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-         * (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-         * Satellite system to determine a unique identifier
+         * (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+         * systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+         * to determine a unique identifier
          */
         int8_t     signal_descriptor;
 
@@ -430,6 +434,30 @@ class type_satnav_signal_descriptor
         // static data member then re-run lcm-gen with '--cpp-std=c++11'
         // to generate code that is compliant with C++11
         static const int8_t   SIGNAL_DESCRIPTOR_L2M = 65;
+        /// LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SIGNAL_DESCRIPTOR_LEO_UHF = 66;
+        /// LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SIGNAL_DESCRIPTOR_LEO_L = 67;
+        /// LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SIGNAL_DESCRIPTOR_LEO_S = 68;
+        /// LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+        // If you're using C++11 and are getting compiler errors saying
+        // things like ‘constexpr’ needed for in-class initialization of
+        // static data member then re-run lcm-gen with '--cpp-std=c++11'
+        // to generate code that is compliant with C++11
+        static const int8_t   SIGNAL_DESCRIPTOR_LEO_KU = 69;
 
     public:
         /**

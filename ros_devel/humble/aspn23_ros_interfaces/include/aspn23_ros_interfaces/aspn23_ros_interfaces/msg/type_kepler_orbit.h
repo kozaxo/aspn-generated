@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_KEPLER_ORBIT_H_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_KEPLER_ORBIT_H_
 
-#include "aspn23_ros_interfaces/msg/detail/type_kepler_orbit__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_kepler_orbit__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_kepler_orbit__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_kepler_orbit__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_KEPLER_ORBIT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_KEPLER_ORBIT_H_

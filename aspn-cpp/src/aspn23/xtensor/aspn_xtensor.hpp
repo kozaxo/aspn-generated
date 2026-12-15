@@ -11,6 +11,8 @@
 #include <xtensor/containers/xfixed.hpp>
 
 #include <aspn23/aspn.h>
+#include "TypeSatnavSatelliteSystem.hpp"
+#include "TypeSatnavSignalDescriptor.hpp"
 #include "TypeDirection2DToPoint.hpp"
 #include "TypeDirection3DToPoint.hpp"
 #include "TypeHeader.hpp"
@@ -22,8 +24,6 @@
 #include "TypeRemotePoint.hpp"
 #include "TypeSatnavClock.hpp"
 #include "TypeSatnavObs.hpp"
-#include "TypeSatnavSatelliteSystem.hpp"
-#include "TypeSatnavSignalDescriptor.hpp"
 #include "TypeSatnavSvData.hpp"
 #include "TypeSatnavTime.hpp"
 #include "TypeTimestamp.hpp"

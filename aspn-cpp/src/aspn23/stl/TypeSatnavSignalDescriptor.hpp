@@ -18,7 +18,8 @@
 namespace aspn23_stl {
 
 /**
- * Satellite signal descriptor as defined in RINEX 3.05
+ * Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+ * systems
  */
 class TypeSatnavSignalDescriptor {
 public:
@@ -56,15 +57,17 @@ public:
 
 	/**
 	 * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05
-	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code
-	 * must be paired with Satellite system to determine a unique identifier
+	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band
+	 * for LEO satellite systems, which have no RINEX Observation Code. The descriptor must be
+	 * paired with Satellite system to determine a unique identifier
 	 */
 	Aspn23TypeSatnavSignalDescriptorSignalDescriptor get_signal_descriptor() const;
 
 	/**
 	 * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05
-	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code
-	 * must be paired with Satellite system to determine a unique identifier
+	 * specification (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band
+	 * for LEO satellite systems, which have no RINEX Observation Code. The descriptor must be
+	 * paired with Satellite system to determine a unique identifier
 	 */
 	void set_signal_descriptor(Aspn23TypeSatnavSignalDescriptorSignalDescriptor);
 

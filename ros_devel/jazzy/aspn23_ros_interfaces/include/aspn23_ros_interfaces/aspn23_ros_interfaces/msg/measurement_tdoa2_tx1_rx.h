@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TDOA2_TX1_RX_H_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TDOA2_TX1_RX_H_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_tdoa2_tx1_rx__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_tdoa2_tx1_rx__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_tdoa2_tx1_rx__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_tdoa2_tx1_rx__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TDOA2_TX1_RX_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TDOA2_TX1_RX_H_

@@ -10,12 +10,14 @@
 
 #include "rcutils/allocator.h"
 
+
 // Include directives for member types
 // Member `position_covariance`
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__init(
-    aspn23_ros_interfaces__msg__TypeRemotePoint *msg) {
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__init(aspn23_ros_interfaces__msg__TypeRemotePoint * msg)
+{
   if (!msg) {
     return false;
   }
@@ -34,8 +36,9 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeRemotePoint__fini(
-    aspn23_ros_interfaces__msg__TypeRemotePoint *msg) {
+void
+aspn23_ros_interfaces__msg__TypeRemotePoint__fini(aspn23_ros_interfaces__msg__TypeRemotePoint * msg)
+{
   if (!msg) {
     return;
   }
@@ -50,9 +53,9 @@ void aspn23_ros_interfaces__msg__TypeRemotePoint__fini(
   rosidl_runtime_c__double__Sequence__fini(&msg->position_covariance);
 }
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__are_equal(
-    const aspn23_ros_interfaces__msg__TypeRemotePoint *lhs,
-    const aspn23_ros_interfaces__msg__TypeRemotePoint *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__are_equal(const aspn23_ros_interfaces__msg__TypeRemotePoint * lhs, const aspn23_ros_interfaces__msg__TypeRemotePoint * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -86,15 +89,18 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__are_equal(
   }
   // position_covariance
   if (!rosidl_runtime_c__double__Sequence__are_equal(
-          &(lhs->position_covariance), &(rhs->position_covariance))) {
+      &(lhs->position_covariance), &(rhs->position_covariance)))
+  {
     return false;
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__copy(
-    const aspn23_ros_interfaces__msg__TypeRemotePoint *input,
-    aspn23_ros_interfaces__msg__TypeRemotePoint *output) {
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__copy(
+  const aspn23_ros_interfaces__msg__TypeRemotePoint * input,
+  aspn23_ros_interfaces__msg__TypeRemotePoint * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -114,18 +120,18 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__copy(
   output->num_position_components = input->num_position_components;
   // position_covariance
   if (!rosidl_runtime_c__double__Sequence__copy(
-          &(input->position_covariance), &(output->position_covariance))) {
+      &(input->position_covariance), &(output->position_covariance)))
+  {
     return false;
   }
   return true;
 }
 
 aspn23_ros_interfaces__msg__TypeRemotePoint *
-aspn23_ros_interfaces__msg__TypeRemotePoint__create() {
+aspn23_ros_interfaces__msg__TypeRemotePoint__create()
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeRemotePoint *msg =
-      (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint), allocator.state);
+  aspn23_ros_interfaces__msg__TypeRemotePoint * msg = (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -138,8 +144,9 @@ aspn23_ros_interfaces__msg__TypeRemotePoint__create() {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeRemotePoint__destroy(
-    aspn23_ros_interfaces__msg__TypeRemotePoint *msg) {
+void
+aspn23_ros_interfaces__msg__TypeRemotePoint__destroy(aspn23_ros_interfaces__msg__TypeRemotePoint * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeRemotePoint__fini(msg);
@@ -147,34 +154,31 @@ void aspn23_ros_interfaces__msg__TypeRemotePoint__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *array, size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__init(aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeRemotePoint *data = NULL;
+  aspn23_ros_interfaces__msg__TypeRemotePoint * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.zero_allocate(
-            size, sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint),
-            allocator.state);
+    data = (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__TypeRemotePoint__init(&data[i]);
+      bool success = aspn23_ros_interfaces__msg__TypeRemotePoint__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeRemotePoint__fini(&data[i - 1]);
       }
@@ -188,8 +192,9 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__fini(aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -214,18 +219,14 @@ void aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *
-aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * array = (aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -233,8 +234,9 @@ aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__destroy(aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__fini(array);
@@ -242,9 +244,9 @@ void aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -252,27 +254,28 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeRemotePoint__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeRemotePoint__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeRemotePoint);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeRemotePoint *data =
-        (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeRemotePoint * data =
+      (aspn23_ros_interfaces__msg__TypeRemotePoint *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -280,12 +283,11 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__TypeRemotePoint__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__TypeRemotePoint__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeRemotePoint__fini(&output->data[i]);
         }
         return false;
@@ -296,7 +298,8 @@ bool aspn23_ros_interfaces__msg__TypeRemotePoint__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__TypeRemotePoint__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

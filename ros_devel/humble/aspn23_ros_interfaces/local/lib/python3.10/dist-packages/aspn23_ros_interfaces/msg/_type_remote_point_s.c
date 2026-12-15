@@ -5,39 +5,39 @@
 #include <Python.h>
 #include <stdbool.h>
 #ifndef _WIN32
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 #include "numpy/ndarrayobject.h"
 #ifndef _WIN32
-#pragma GCC diagnostic pop
+# pragma GCC diagnostic pop
 #endif
-#include "aspn23_ros_interfaces/msg/detail/type_remote_point__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/type_remote_point__struct.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/detail/type_remote_point__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_remote_point__functions.h"
 
 #include "rosidl_runtime_c/primitives_sequence.h"
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
 
+
 ROSIDL_GENERATOR_C_EXPORT
-bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
-    PyObject *_pymsg, void *_ros_message) {
+bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(PyObject * _pymsg, void * _ros_message)
+{
   // check that the passed message is of the expected Python class
   {
     char full_classname_dest[61];
     {
-      char *class_name = NULL;
-      char *module_name = NULL;
+      char * class_name = NULL;
+      char * module_name = NULL;
       {
-        PyObject *class_attr = PyObject_GetAttrString(_pymsg, "__class__");
+        PyObject * class_attr = PyObject_GetAttrString(_pymsg, "__class__");
         if (class_attr) {
-          PyObject *name_attr = PyObject_GetAttrString(class_attr, "__name__");
+          PyObject * name_attr = PyObject_GetAttrString(class_attr, "__name__");
           if (name_attr) {
             class_name = (char *)PyUnicode_1BYTE_DATA(name_attr);
             Py_DECREF(name_attr);
           }
-          PyObject *module_attr =
-              PyObject_GetAttrString(class_attr, "__module__");
+          PyObject * module_attr = PyObject_GetAttrString(class_attr, "__module__");
           if (module_attr) {
             module_name = (char *)PyUnicode_1BYTE_DATA(module_attr);
             Py_DECREF(module_attr);
@@ -48,16 +48,13 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
       if (!class_name || !module_name) {
         return false;
       }
-      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s",
-               module_name, class_name);
+      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s", module_name, class_name);
     }
-    assert(
-        strncmp("aspn23_ros_interfaces.msg._type_remote_point.TypeRemotePoint",
-                full_classname_dest, 60) == 0);
+    assert(strncmp("aspn23_ros_interfaces.msg._type_remote_point.TypeRemotePoint", full_classname_dest, 60) == 0);
   }
-  aspn23_ros_interfaces__msg__TypeRemotePoint *ros_message = _ros_message;
-  { // included_terms
-    PyObject *field = PyObject_GetAttrString(_pymsg, "included_terms");
+  aspn23_ros_interfaces__msg__TypeRemotePoint * ros_message = _ros_message;
+  {  // included_terms
+    PyObject * field = PyObject_GetAttrString(_pymsg, "included_terms");
     if (!field) {
       return false;
     }
@@ -65,8 +62,8 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
     ros_message->included_terms = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // id
-    PyObject *field = PyObject_GetAttrString(_pymsg, "id");
+  {  // id
+    PyObject * field = PyObject_GetAttrString(_pymsg, "id");
     if (!field) {
       return false;
     }
@@ -74,19 +71,17 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
     ros_message->id = PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // position_reference_frame
-    PyObject *field =
-        PyObject_GetAttrString(_pymsg, "position_reference_frame");
+  {  // position_reference_frame
+    PyObject * field = PyObject_GetAttrString(_pymsg, "position_reference_frame");
     if (!field) {
       return false;
     }
     assert(PyLong_Check(field));
-    ros_message->position_reference_frame =
-        (uint8_t)PyLong_AsUnsignedLong(field);
+    ros_message->position_reference_frame = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // position1
-    PyObject *field = PyObject_GetAttrString(_pymsg, "position1");
+  {  // position1
+    PyObject * field = PyObject_GetAttrString(_pymsg, "position1");
     if (!field) {
       return false;
     }
@@ -94,8 +89,8 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
     ros_message->position1 = PyFloat_AS_DOUBLE(field);
     Py_DECREF(field);
   }
-  { // position2
-    PyObject *field = PyObject_GetAttrString(_pymsg, "position2");
+  {  // position2
+    PyObject * field = PyObject_GetAttrString(_pymsg, "position2");
     if (!field) {
       return false;
     }
@@ -103,8 +98,8 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
     ros_message->position2 = PyFloat_AS_DOUBLE(field);
     Py_DECREF(field);
   }
-  { // position3
-    PyObject *field = PyObject_GetAttrString(_pymsg, "position3");
+  {  // position3
+    PyObject * field = PyObject_GetAttrString(_pymsg, "position3");
     if (!field) {
       return false;
     }
@@ -112,18 +107,17 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
     ros_message->position3 = PyFloat_AS_DOUBLE(field);
     Py_DECREF(field);
   }
-  { // num_position_components
-    PyObject *field = PyObject_GetAttrString(_pymsg, "num_position_components");
+  {  // num_position_components
+    PyObject * field = PyObject_GetAttrString(_pymsg, "num_position_components");
     if (!field) {
       return false;
     }
     assert(PyLong_Check(field));
-    ros_message->num_position_components =
-        (uint8_t)PyLong_AsUnsignedLong(field);
+    ros_message->num_position_components = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // position_covariance
-    PyObject *field = PyObject_GetAttrString(_pymsg, "position_covariance");
+  {  // position_covariance
+    PyObject * field = PyObject_GetAttrString(_pymsg, "position_covariance");
     if (!field) {
       return false;
     }
@@ -136,15 +130,13 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
         return false;
       }
       Py_ssize_t size = view.len / sizeof(double);
-      if (!rosidl_runtime_c__double__Sequence__init(
-              &(ros_message->position_covariance), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+      if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->position_covariance), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         PyBuffer_Release(&view);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->position_covariance.data;
+      double * dest = ros_message->position_covariance.data;
       rc = PyBuffer_ToContiguous(dest, &view, view.len, 'C');
       if (rc < 0) {
         PyBuffer_Release(&view);
@@ -153,8 +145,7 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
       }
       PyBuffer_Release(&view);
     } else {
-      PyObject *seq_field = PySequence_Fast(
-          field, "expected a sequence in 'position_covariance'");
+      PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'position_covariance'");
       if (!seq_field) {
         Py_DECREF(field);
         return false;
@@ -165,17 +156,15 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
         Py_DECREF(field);
         return false;
       }
-      if (!rosidl_runtime_c__double__Sequence__init(
-              &(ros_message->position_covariance), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+      if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->position_covariance), size)) {
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->position_covariance.data;
+      double * dest = ros_message->position_covariance.data;
       for (Py_ssize_t i = 0; i < size; ++i) {
-        PyObject *item = PySequence_Fast_GET_ITEM(seq_field, i);
+        PyObject * item = PySequence_Fast_GET_ITEM(seq_field, i);
         if (!item) {
           Py_DECREF(seq_field);
           Py_DECREF(field);
@@ -194,16 +183,14 @@ bool aspn23_ros_interfaces__msg__type_remote_point__convert_from_py(
 }
 
 ROSIDL_GENERATOR_C_EXPORT
-PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
-    void *raw_ros_message) {
+PyObject * aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(void * raw_ros_message)
+{
   /* NOTE(esteve): Call constructor of TypeRemotePoint */
-  PyObject *_pymessage = NULL;
+  PyObject * _pymessage = NULL;
   {
-    PyObject *pymessage_module =
-        PyImport_ImportModule("aspn23_ros_interfaces.msg._type_remote_point");
+    PyObject * pymessage_module = PyImport_ImportModule("aspn23_ros_interfaces.msg._type_remote_point");
     assert(pymessage_module);
-    PyObject *pymessage_class =
-        PyObject_GetAttrString(pymessage_module, "TypeRemotePoint");
+    PyObject * pymessage_class = PyObject_GetAttrString(pymessage_module, "TypeRemotePoint");
     assert(pymessage_class);
     Py_DECREF(pymessage_module);
     _pymessage = PyObject_CallObject(pymessage_class, NULL);
@@ -212,10 +199,9 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       return NULL;
     }
   }
-  aspn23_ros_interfaces__msg__TypeRemotePoint *ros_message =
-      (aspn23_ros_interfaces__msg__TypeRemotePoint *)raw_ros_message;
-  { // included_terms
-    PyObject *field = NULL;
+  aspn23_ros_interfaces__msg__TypeRemotePoint * ros_message = (aspn23_ros_interfaces__msg__TypeRemotePoint *)raw_ros_message;
+  {  // included_terms
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->included_terms);
     {
       int rc = PyObject_SetAttrString(_pymessage, "included_terms", field);
@@ -225,8 +211,8 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       }
     }
   }
-  { // id
-    PyObject *field = NULL;
+  {  // id
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->id);
     {
       int rc = PyObject_SetAttrString(_pymessage, "id", field);
@@ -236,20 +222,19 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       }
     }
   }
-  { // position_reference_frame
-    PyObject *field = NULL;
+  {  // position_reference_frame
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->position_reference_frame);
     {
-      int rc =
-          PyObject_SetAttrString(_pymessage, "position_reference_frame", field);
+      int rc = PyObject_SetAttrString(_pymessage, "position_reference_frame", field);
       Py_DECREF(field);
       if (rc) {
         return NULL;
       }
     }
   }
-  { // position1
-    PyObject *field = NULL;
+  {  // position1
+    PyObject * field = NULL;
     field = PyFloat_FromDouble(ros_message->position1);
     {
       int rc = PyObject_SetAttrString(_pymessage, "position1", field);
@@ -259,8 +244,8 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       }
     }
   }
-  { // position2
-    PyObject *field = NULL;
+  {  // position2
+    PyObject * field = NULL;
     field = PyFloat_FromDouble(ros_message->position2);
     {
       int rc = PyObject_SetAttrString(_pymessage, "position2", field);
@@ -270,8 +255,8 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       }
     }
   }
-  { // position3
-    PyObject *field = NULL;
+  {  // position3
+    PyObject * field = NULL;
     field = PyFloat_FromDouble(ros_message->position3);
     {
       int rc = PyObject_SetAttrString(_pymessage, "position3", field);
@@ -281,20 +266,19 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       }
     }
   }
-  { // num_position_components
-    PyObject *field = NULL;
+  {  // num_position_components
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->num_position_components);
     {
-      int rc =
-          PyObject_SetAttrString(_pymessage, "num_position_components", field);
+      int rc = PyObject_SetAttrString(_pymessage, "num_position_components", field);
       Py_DECREF(field);
       if (rc) {
         return NULL;
       }
     }
   }
-  { // position_covariance
-    PyObject *field = NULL;
+  {  // position_covariance
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "position_covariance");
     if (!field) {
       return NULL;
@@ -303,7 +287,7 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "array.array") == 0);
     // ensure that itemsize matches the sizeof of the ROS message field
-    PyObject *itemsize_attr = PyObject_GetAttrString(field, "itemsize");
+    PyObject * itemsize_attr = PyObject_GetAttrString(field, "itemsize");
     assert(itemsize_attr != NULL);
     size_t itemsize = PyLong_AsSize_t(itemsize_attr);
     Py_DECREF(itemsize_attr);
@@ -319,10 +303,10 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
       return NULL;
     }
     if (length > 0) {
-      PyObject *pop = PyObject_GetAttrString(field, "pop");
+      PyObject * pop = PyObject_GetAttrString(field, "pop");
       assert(pop != NULL);
       for (Py_ssize_t i = 0; i < length; ++i) {
-        PyObject *ret = PyObject_CallFunctionObjArgs(pop, NULL);
+        PyObject * ret = PyObject_CallFunctionObjArgs(pop, NULL);
         if (!ret) {
           Py_DECREF(pop);
           Py_DECREF(field);
@@ -334,14 +318,12 @@ PyObject *aspn23_ros_interfaces__msg__type_remote_point__convert_to_py(
     }
     if (ros_message->position_covariance.size > 0) {
       // populating the array.array using the frombytes method
-      PyObject *frombytes = PyObject_GetAttrString(field, "frombytes");
+      PyObject * frombytes = PyObject_GetAttrString(field, "frombytes");
       assert(frombytes != NULL);
-      double *src = &(ros_message->position_covariance.data[0]);
-      PyObject *data = PyBytes_FromStringAndSize(
-          (const char *)src,
-          ros_message->position_covariance.size * sizeof(double));
+      double * src = &(ros_message->position_covariance.data[0]);
+      PyObject * data = PyBytes_FromStringAndSize((const char *)src, ros_message->position_covariance.size * sizeof(double));
       assert(data != NULL);
-      PyObject *ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
+      PyObject * ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
       Py_DECREF(data);
       Py_DECREF(frombytes);
       if (!ret) {

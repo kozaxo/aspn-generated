@@ -10,8 +10,10 @@
 
 #include "rcutils/allocator.h"
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__init(
-    aspn23_ros_interfaces__msg__TypeIntegrity *msg) {
+
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__init(aspn23_ros_interfaces__msg__TypeIntegrity * msg)
+{
   if (!msg) {
     return false;
   }
@@ -20,8 +22,9 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeIntegrity__fini(
-    aspn23_ros_interfaces__msg__TypeIntegrity *msg) {
+void
+aspn23_ros_interfaces__msg__TypeIntegrity__fini(aspn23_ros_interfaces__msg__TypeIntegrity * msg)
+{
   if (!msg) {
     return;
   }
@@ -29,9 +32,9 @@ void aspn23_ros_interfaces__msg__TypeIntegrity__fini(
   // integrity_value
 }
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__are_equal(
-    const aspn23_ros_interfaces__msg__TypeIntegrity *lhs,
-    const aspn23_ros_interfaces__msg__TypeIntegrity *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__are_equal(const aspn23_ros_interfaces__msg__TypeIntegrity * lhs, const aspn23_ros_interfaces__msg__TypeIntegrity * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -46,9 +49,11 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__are_equal(
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__copy(
-    const aspn23_ros_interfaces__msg__TypeIntegrity *input,
-    aspn23_ros_interfaces__msg__TypeIntegrity *output) {
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__copy(
+  const aspn23_ros_interfaces__msg__TypeIntegrity * input,
+  aspn23_ros_interfaces__msg__TypeIntegrity * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -60,11 +65,10 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__copy(
 }
 
 aspn23_ros_interfaces__msg__TypeIntegrity *
-aspn23_ros_interfaces__msg__TypeIntegrity__create(void) {
+aspn23_ros_interfaces__msg__TypeIntegrity__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeIntegrity *msg =
-      (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeIntegrity), allocator.state);
+  aspn23_ros_interfaces__msg__TypeIntegrity * msg = (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeIntegrity), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -77,8 +81,9 @@ aspn23_ros_interfaces__msg__TypeIntegrity__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeIntegrity__destroy(
-    aspn23_ros_interfaces__msg__TypeIntegrity *msg) {
+void
+aspn23_ros_interfaces__msg__TypeIntegrity__destroy(aspn23_ros_interfaces__msg__TypeIntegrity * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeIntegrity__fini(msg);
@@ -86,18 +91,21 @@ void aspn23_ros_interfaces__msg__TypeIntegrity__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *array, size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeIntegrity *data = NULL;
+  aspn23_ros_interfaces__msg__TypeIntegrity * data = NULL;
 
   if (size) {
-    data = (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.zero_allocate(
-        size, sizeof(aspn23_ros_interfaces__msg__TypeIntegrity),
-        allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeIntegrity)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeIntegrity), allocator.state);
     if (!data) {
       return false;
     }
@@ -110,8 +118,7 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeIntegrity__fini(&data[i - 1]);
       }
@@ -125,8 +132,9 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -151,17 +159,14 @@ void aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *
-aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeIntegrity__Sequence),
-          allocator.state);
+  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * array = (aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeIntegrity__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -169,8 +174,9 @@ aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__destroy(aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__fini(array);
@@ -178,9 +184,9 @@ void aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -188,27 +194,31 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeIntegrity__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeIntegrity__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeIntegrity__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeIntegrity__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeIntegrity)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeIntegrity);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeIntegrity);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeIntegrity *data =
-        (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeIntegrity * data =
+      (aspn23_ros_interfaces__msg__TypeIntegrity *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -220,7 +230,7 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__copy(
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeIntegrity__fini(&output->data[i]);
         }
         return false;
@@ -230,8 +240,9 @@ bool aspn23_ros_interfaces__msg__TypeIntegrity__Sequence__copy(
   }
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeIntegrity__copy(&(input->data[i]),
-                                                         &(output->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeIntegrity__copy(
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

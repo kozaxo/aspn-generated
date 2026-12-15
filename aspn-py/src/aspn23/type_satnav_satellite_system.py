@@ -50,6 +50,46 @@ class TypeSatnavSatelliteSystemSatelliteSystem(Enum):
     """
     SYS_IRNSS = 6
 
+    """
+    Iridium (Iridium NEXT).
+    """
+    SYS_IRIDIUM = 7
+
+    """
+    ORBCOMM.
+    """
+    SYS_ORBCOMM = 8
+
+    """
+    Globalstar.
+    """
+    SYS_GLOBALSTAR = 9
+
+    """
+    OneWeb.
+    """
+    SYS_ONEWEB = 10
+
+    """
+    Starlink.
+    """
+    SYS_STARLINK = 11
+
+    """
+    Amazon Kuiper.
+    """
+    SYS_KUIPER = 12
+
+    """
+    Qianfan (Thousand Sails).
+    """
+    SYS_QIANFAN = 13
+
+    """
+    Eutelsat (non-OneWeb).
+    """
+    SYS_EUTELSAT = 14
+
 
 @dataclass
 class TypeSatnavSatelliteSystem:

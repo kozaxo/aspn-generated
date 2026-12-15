@@ -22,12 +22,16 @@
 // Member 'integrity'
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__traits.hpp"
 
-namespace aspn23_ros_interfaces {
+namespace aspn23_ros_interfaces
+{
 
-namespace msg {
+namespace msg
+{
 
-inline void to_flow_style_yaml(const MeasurementBarometer &msg,
-                               std::ostream &out) {
+inline void to_flow_style_yaml(
+  const MeasurementBarometer & msg,
+  std::ostream & out)
+{
   out << "{";
   // member: header
   {
@@ -113,10 +117,12 @@ inline void to_flow_style_yaml(const MeasurementBarometer &msg,
     }
   }
   out << "}";
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline void to_block_style_yaml(const MeasurementBarometer &msg,
-                                std::ostream &out, size_t indentation = 0) {
+inline void to_block_style_yaml(
+  const MeasurementBarometer & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   // member: header
   {
     if (indentation > 0) {
@@ -223,10 +229,10 @@ inline void to_block_style_yaml(const MeasurementBarometer &msg,
       }
     }
   }
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline std::string to_yaml(const MeasurementBarometer &msg,
-                           bool use_flow_style = false) {
+inline std::string to_yaml(const MeasurementBarometer & msg, bool use_flow_style = false)
+{
   std::ostringstream out;
   if (use_flow_style) {
     to_flow_style_yaml(msg, out);
@@ -236,48 +242,51 @@ inline std::string to_yaml(const MeasurementBarometer &msg,
   return out.str();
 }
 
-} // namespace msg
+}  // namespace msg
 
-} // namespace aspn23_ros_interfaces
+}  // namespace aspn23_ros_interfaces
 
-namespace rosidl_generator_traits {
+namespace rosidl_generator_traits
+{
 
-[[deprecated("use aspn23_ros_interfaces::msg::to_block_style_yaml() "
-             "instead")]] inline void
-to_yaml(const aspn23_ros_interfaces::msg::MeasurementBarometer &msg,
-        std::ostream &out, size_t indentation = 0) {
+[[deprecated("use aspn23_ros_interfaces::msg::to_block_style_yaml() instead")]]
+inline void to_yaml(
+  const aspn23_ros_interfaces::msg::MeasurementBarometer & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   aspn23_ros_interfaces::msg::to_block_style_yaml(msg, out, indentation);
 }
 
-[[deprecated(
-    "use aspn23_ros_interfaces::msg::to_yaml() instead")]] inline std::string
-to_yaml(const aspn23_ros_interfaces::msg::MeasurementBarometer &msg) {
+[[deprecated("use aspn23_ros_interfaces::msg::to_yaml() instead")]]
+inline std::string to_yaml(const aspn23_ros_interfaces::msg::MeasurementBarometer & msg)
+{
   return aspn23_ros_interfaces::msg::to_yaml(msg);
 }
 
-template <>
-inline const char *
-data_type<aspn23_ros_interfaces::msg::MeasurementBarometer>() {
+template<>
+inline const char * data_type<aspn23_ros_interfaces::msg::MeasurementBarometer>()
+{
   return "aspn23_ros_interfaces::msg::MeasurementBarometer";
 }
 
-template <>
-inline const char *name<aspn23_ros_interfaces::msg::MeasurementBarometer>() {
+template<>
+inline const char * name<aspn23_ros_interfaces::msg::MeasurementBarometer>()
+{
   return "aspn23_ros_interfaces/msg/MeasurementBarometer";
 }
 
-template <>
+template<>
 struct has_fixed_size<aspn23_ros_interfaces::msg::MeasurementBarometer>
-    : std::integral_constant<bool, false> {};
+  : std::integral_constant<bool, false> {};
 
-template <>
+template<>
 struct has_bounded_size<aspn23_ros_interfaces::msg::MeasurementBarometer>
-    : std::integral_constant<bool, false> {};
+  : std::integral_constant<bool, false> {};
 
-template <>
+template<>
 struct is_message<aspn23_ros_interfaces::msg::MeasurementBarometer>
-    : std::true_type {};
+  : std::true_type {};
 
-} // namespace rosidl_generator_traits
+}  // namespace rosidl_generator_traits
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_BAROMETER__TRAITS_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_BAROMETER__TRAITS_HPP_

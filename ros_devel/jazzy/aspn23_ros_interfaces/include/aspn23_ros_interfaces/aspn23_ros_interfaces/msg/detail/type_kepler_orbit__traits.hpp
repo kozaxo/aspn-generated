@@ -4,6 +4,7 @@
 
 // IWYU pragma: private, include "aspn23_ros_interfaces/msg/type_kepler_orbit.hpp"
 
+
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__TRAITS_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__TRAITS_HPP_
 
@@ -16,11 +17,16 @@
 #include "aspn23_ros_interfaces/msg/detail/type_kepler_orbit__struct.hpp"
 #include "rosidl_runtime_cpp/traits.hpp"
 
-namespace aspn23_ros_interfaces {
+namespace aspn23_ros_interfaces
+{
 
-namespace msg {
+namespace msg
+{
 
-inline void to_flow_style_yaml(const TypeKeplerOrbit &msg, std::ostream &out) {
+inline void to_flow_style_yaml(
+  const TypeKeplerOrbit & msg,
+  std::ostream & out)
+{
   out << "{";
   // member: m_0
   {
@@ -133,10 +139,12 @@ inline void to_flow_style_yaml(const TypeKeplerOrbit &msg, std::ostream &out) {
     rosidl_generator_traits::value_to_yaml(msg.t_oe, out);
   }
   out << "}";
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline void to_block_style_yaml(const TypeKeplerOrbit &msg, std::ostream &out,
-                                size_t indentation = 0) {
+inline void to_block_style_yaml(
+  const TypeKeplerOrbit & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   // member: m_0
   {
     if (indentation > 0) {
@@ -296,10 +304,10 @@ inline void to_block_style_yaml(const TypeKeplerOrbit &msg, std::ostream &out,
     rosidl_generator_traits::value_to_yaml(msg.t_oe, out);
     out << "\n";
   }
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline std::string to_yaml(const TypeKeplerOrbit &msg,
-                           bool use_flow_style = false) {
+inline std::string to_yaml(const TypeKeplerOrbit & msg, bool use_flow_style = false)
+{
   std::ostringstream out;
   if (use_flow_style) {
     to_flow_style_yaml(msg, out);
@@ -309,46 +317,51 @@ inline std::string to_yaml(const TypeKeplerOrbit &msg,
   return out.str();
 }
 
-} // namespace msg
+}  // namespace msg
 
-} // namespace aspn23_ros_interfaces
+}  // namespace aspn23_ros_interfaces
 
-namespace rosidl_generator_traits {
+namespace rosidl_generator_traits
+{
 
 [[deprecated("use aspn23_ros_interfaces::msg::to_block_style_yaml() instead")]]
-inline void to_yaml(const aspn23_ros_interfaces::msg::TypeKeplerOrbit &msg,
-                    std::ostream &out, size_t indentation = 0) {
+inline void to_yaml(
+  const aspn23_ros_interfaces::msg::TypeKeplerOrbit & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   aspn23_ros_interfaces::msg::to_block_style_yaml(msg, out, indentation);
 }
 
 [[deprecated("use aspn23_ros_interfaces::msg::to_yaml() instead")]]
-inline std::string
-to_yaml(const aspn23_ros_interfaces::msg::TypeKeplerOrbit &msg) {
+inline std::string to_yaml(const aspn23_ros_interfaces::msg::TypeKeplerOrbit & msg)
+{
   return aspn23_ros_interfaces::msg::to_yaml(msg);
 }
 
-template <>
-inline const char *data_type<aspn23_ros_interfaces::msg::TypeKeplerOrbit>() {
+template<>
+inline const char * data_type<aspn23_ros_interfaces::msg::TypeKeplerOrbit>()
+{
   return "aspn23_ros_interfaces::msg::TypeKeplerOrbit";
 }
 
-template <>
-inline const char *name<aspn23_ros_interfaces::msg::TypeKeplerOrbit>() {
+template<>
+inline const char * name<aspn23_ros_interfaces::msg::TypeKeplerOrbit>()
+{
   return "aspn23_ros_interfaces/msg/TypeKeplerOrbit";
 }
 
-template <>
+template<>
 struct has_fixed_size<aspn23_ros_interfaces::msg::TypeKeplerOrbit>
-    : std::integral_constant<bool, true> {};
+  : std::integral_constant<bool, true> {};
 
-template <>
+template<>
 struct has_bounded_size<aspn23_ros_interfaces::msg::TypeKeplerOrbit>
-    : std::integral_constant<bool, true> {};
+  : std::integral_constant<bool, true> {};
 
-template <>
+template<>
 struct is_message<aspn23_ros_interfaces::msg::TypeKeplerOrbit>
-    : std::true_type {};
+  : std::true_type {};
 
-} // namespace rosidl_generator_traits
+}  // namespace rosidl_generator_traits
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__TRAITS_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__TRAITS_HPP_

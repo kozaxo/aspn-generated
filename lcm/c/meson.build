@@ -2,6 +2,8 @@
 aspn_lcm_c_inc = include_directories('include', is_system : true)
 
 aspn_lcm_c_srcs = [
+	'src/aspn23_lcm_type_satnav_satellite_system.c',
+	'src/aspn23_lcm_type_satnav_signal_descriptor.c',
 	'src/aspn23_lcm_type_direction_2d_to_point.c',
 	'src/aspn23_lcm_type_direction_3d_to_point.c',
 	'src/aspn23_lcm_type_header.c',
@@ -13,8 +15,6 @@ aspn_lcm_c_srcs = [
 	'src/aspn23_lcm_type_remote_point.c',
 	'src/aspn23_lcm_type_satnav_clock.c',
 	'src/aspn23_lcm_type_satnav_obs.c',
-	'src/aspn23_lcm_type_satnav_satellite_system.c',
-	'src/aspn23_lcm_type_satnav_signal_descriptor.c',
 	'src/aspn23_lcm_type_satnav_sv_data.c',
 	'src/aspn23_lcm_type_satnav_time.c',
 	'src/aspn23_lcm_type_timestamp.c',

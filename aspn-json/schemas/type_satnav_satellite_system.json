@@ -8,7 +8,7 @@
   "category": "type",
   "controlled": false,
   "distribution": "A",
-  "experimental": false,
+  "experimental": true,
   "description": "Satellite system name",
   "type": "object",
   "properties": {
@@ -43,6 +43,38 @@
         {
           "const": 6,
           "description": "SYS_IRNSS: IRNSS."
+        },
+        {
+          "const": 7,
+          "description": "SYS_IRIDIUM: Iridium (Iridium NEXT)."
+        },
+        {
+          "const": 8,
+          "description": "SYS_ORBCOMM: ORBCOMM."
+        },
+        {
+          "const": 9,
+          "description": "SYS_GLOBALSTAR: Globalstar."
+        },
+        {
+          "const": 10,
+          "description": "SYS_ONEWEB: OneWeb."
+        },
+        {
+          "const": 11,
+          "description": "SYS_STARLINK: Starlink."
+        },
+        {
+          "const": 12,
+          "description": "SYS_KUIPER: Amazon Kuiper."
+        },
+        {
+          "const": 13,
+          "description": "SYS_QIANFAN: Qianfan (Thousand Sails)."
+        },
+        {
+          "const": 14,
+          "description": "SYS_EUTELSAT: Eutelsat (non-OneWeb)."
         }
       ]
     }

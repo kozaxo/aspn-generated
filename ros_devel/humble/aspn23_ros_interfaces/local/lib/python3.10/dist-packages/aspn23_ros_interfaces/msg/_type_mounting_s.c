@@ -5,39 +5,39 @@
 #include <Python.h>
 #include <stdbool.h>
 #ifndef _WIN32
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 #include "numpy/ndarrayobject.h"
 #ifndef _WIN32
-#pragma GCC diagnostic pop
+# pragma GCC diagnostic pop
 #endif
-#include "aspn23_ros_interfaces/msg/detail/type_mounting__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/type_mounting__struct.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/detail/type_mounting__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_mounting__functions.h"
 
 #include "rosidl_runtime_c/primitives_sequence.h"
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
 
+
 ROSIDL_GENERATOR_C_EXPORT
-bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
-    PyObject *_pymsg, void *_ros_message) {
+bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(PyObject * _pymsg, void * _ros_message)
+{
   // check that the passed message is of the expected Python class
   {
     char full_classname_dest[54];
     {
-      char *class_name = NULL;
-      char *module_name = NULL;
+      char * class_name = NULL;
+      char * module_name = NULL;
       {
-        PyObject *class_attr = PyObject_GetAttrString(_pymsg, "__class__");
+        PyObject * class_attr = PyObject_GetAttrString(_pymsg, "__class__");
         if (class_attr) {
-          PyObject *name_attr = PyObject_GetAttrString(class_attr, "__name__");
+          PyObject * name_attr = PyObject_GetAttrString(class_attr, "__name__");
           if (name_attr) {
             class_name = (char *)PyUnicode_1BYTE_DATA(name_attr);
             Py_DECREF(name_attr);
           }
-          PyObject *module_attr =
-              PyObject_GetAttrString(class_attr, "__module__");
+          PyObject * module_attr = PyObject_GetAttrString(class_attr, "__module__");
           if (module_attr) {
             module_name = (char *)PyUnicode_1BYTE_DATA(module_attr);
             Py_DECREF(module_attr);
@@ -48,15 +48,13 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
       if (!class_name || !module_name) {
         return false;
       }
-      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s",
-               module_name, class_name);
+      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s", module_name, class_name);
     }
-    assert(strncmp("aspn23_ros_interfaces.msg._type_mounting.TypeMounting",
-                   full_classname_dest, 53) == 0);
+    assert(strncmp("aspn23_ros_interfaces.msg._type_mounting.TypeMounting", full_classname_dest, 53) == 0);
   }
-  aspn23_ros_interfaces__msg__TypeMounting *ros_message = _ros_message;
-  { // lever_arm
-    PyObject *field = PyObject_GetAttrString(_pymsg, "lever_arm");
+  aspn23_ros_interfaces__msg__TypeMounting * ros_message = _ros_message;
+  {  // lever_arm
+    PyObject * field = PyObject_GetAttrString(_pymsg, "lever_arm");
     if (!field) {
       return false;
     }
@@ -65,12 +63,12 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
       assert(field->ob_type != NULL);
       assert(field->ob_type->tp_name != NULL);
       assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-      PyArrayObject *seq_field = (PyArrayObject *)field;
+      PyArrayObject * seq_field = (PyArrayObject *)field;
       Py_INCREF(seq_field);
       assert(PyArray_NDIM(seq_field) == 1);
       assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
       Py_ssize_t size = 3;
-      double *dest = ros_message->lever_arm;
+      double * dest = ros_message->lever_arm;
       for (Py_ssize_t i = 0; i < size; ++i) {
         double tmp = *(npy_float64 *)PyArray_GETPTR1(seq_field, i);
         memcpy(&dest[i], &tmp, sizeof(double));
@@ -79,8 +77,8 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // lever_arm_sigma
-    PyObject *field = PyObject_GetAttrString(_pymsg, "lever_arm_sigma");
+  {  // lever_arm_sigma
+    PyObject * field = PyObject_GetAttrString(_pymsg, "lever_arm_sigma");
     if (!field) {
       return false;
     }
@@ -89,12 +87,12 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
       assert(field->ob_type != NULL);
       assert(field->ob_type->tp_name != NULL);
       assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-      PyArrayObject *seq_field = (PyArrayObject *)field;
+      PyArrayObject * seq_field = (PyArrayObject *)field;
       Py_INCREF(seq_field);
       assert(PyArray_NDIM(seq_field) == 1);
       assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
       Py_ssize_t size = 3;
-      double *dest = ros_message->lever_arm_sigma;
+      double * dest = ros_message->lever_arm_sigma;
       for (Py_ssize_t i = 0; i < size; ++i) {
         double tmp = *(npy_float64 *)PyArray_GETPTR1(seq_field, i);
         memcpy(&dest[i], &tmp, sizeof(double));
@@ -103,8 +101,8 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // orientation_quaternion
-    PyObject *field = PyObject_GetAttrString(_pymsg, "orientation_quaternion");
+  {  // orientation_quaternion
+    PyObject * field = PyObject_GetAttrString(_pymsg, "orientation_quaternion");
     if (!field) {
       return false;
     }
@@ -113,12 +111,12 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
       assert(field->ob_type != NULL);
       assert(field->ob_type->tp_name != NULL);
       assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-      PyArrayObject *seq_field = (PyArrayObject *)field;
+      PyArrayObject * seq_field = (PyArrayObject *)field;
       Py_INCREF(seq_field);
       assert(PyArray_NDIM(seq_field) == 1);
       assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
       Py_ssize_t size = 4;
-      double *dest = ros_message->orientation_quaternion;
+      double * dest = ros_message->orientation_quaternion;
       for (Py_ssize_t i = 0; i < size; ++i) {
         double tmp = *(npy_float64 *)PyArray_GETPTR1(seq_field, i);
         memcpy(&dest[i], &tmp, sizeof(double));
@@ -127,9 +125,8 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // orientation_tilt_error_covariance
-    PyObject *field =
-        PyObject_GetAttrString(_pymsg, "orientation_tilt_error_covariance");
+  {  // orientation_tilt_error_covariance
+    PyObject * field = PyObject_GetAttrString(_pymsg, "orientation_tilt_error_covariance");
     if (!field) {
       return false;
     }
@@ -138,12 +135,12 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
       assert(field->ob_type != NULL);
       assert(field->ob_type->tp_name != NULL);
       assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-      PyArrayObject *seq_field = (PyArrayObject *)field;
+      PyArrayObject * seq_field = (PyArrayObject *)field;
       Py_INCREF(seq_field);
       assert(PyArray_NDIM(seq_field) == 1);
       assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
       Py_ssize_t size = 9;
-      double *dest = ros_message->orientation_tilt_error_covariance;
+      double * dest = ros_message->orientation_tilt_error_covariance;
       for (Py_ssize_t i = 0; i < size; ++i) {
         double tmp = *(npy_float64 *)PyArray_GETPTR1(seq_field, i);
         memcpy(&dest[i], &tmp, sizeof(double));
@@ -157,16 +154,14 @@ bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
 }
 
 ROSIDL_GENERATOR_C_EXPORT
-PyObject *aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
-    void *raw_ros_message) {
+PyObject * aspn23_ros_interfaces__msg__type_mounting__convert_to_py(void * raw_ros_message)
+{
   /* NOTE(esteve): Call constructor of TypeMounting */
-  PyObject *_pymessage = NULL;
+  PyObject * _pymessage = NULL;
   {
-    PyObject *pymessage_module =
-        PyImport_ImportModule("aspn23_ros_interfaces.msg._type_mounting");
+    PyObject * pymessage_module = PyImport_ImportModule("aspn23_ros_interfaces.msg._type_mounting");
     assert(pymessage_module);
-    PyObject *pymessage_class =
-        PyObject_GetAttrString(pymessage_module, "TypeMounting");
+    PyObject * pymessage_class = PyObject_GetAttrString(pymessage_module, "TypeMounting");
     assert(pymessage_class);
     Py_DECREF(pymessage_module);
     _pymessage = PyObject_CallObject(pymessage_class, NULL);
@@ -175,10 +170,9 @@ PyObject *aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
       return NULL;
     }
   }
-  aspn23_ros_interfaces__msg__TypeMounting *ros_message =
-      (aspn23_ros_interfaces__msg__TypeMounting *)raw_ros_message;
-  { // lever_arm
-    PyObject *field = NULL;
+  aspn23_ros_interfaces__msg__TypeMounting * ros_message = (aspn23_ros_interfaces__msg__TypeMounting *)raw_ros_message;
+  {  // lever_arm
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "lever_arm");
     if (!field) {
       return NULL;
@@ -186,17 +180,17 @@ PyObject *aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
     assert(field->ob_type != NULL);
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-    PyArrayObject *seq_field = (PyArrayObject *)field;
+    PyArrayObject * seq_field = (PyArrayObject *)field;
     assert(PyArray_NDIM(seq_field) == 1);
     assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
     assert(sizeof(npy_float64) == sizeof(double));
-    npy_float64 *dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
-    double *src = &(ros_message->lever_arm[0]);
+    npy_float64 * dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
+    double * src = &(ros_message->lever_arm[0]);
     memcpy(dst, src, 3 * sizeof(double));
     Py_DECREF(field);
   }
-  { // lever_arm_sigma
-    PyObject *field = NULL;
+  {  // lever_arm_sigma
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "lever_arm_sigma");
     if (!field) {
       return NULL;
@@ -204,17 +198,17 @@ PyObject *aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
     assert(field->ob_type != NULL);
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-    PyArrayObject *seq_field = (PyArrayObject *)field;
+    PyArrayObject * seq_field = (PyArrayObject *)field;
     assert(PyArray_NDIM(seq_field) == 1);
     assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
     assert(sizeof(npy_float64) == sizeof(double));
-    npy_float64 *dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
-    double *src = &(ros_message->lever_arm_sigma[0]);
+    npy_float64 * dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
+    double * src = &(ros_message->lever_arm_sigma[0]);
     memcpy(dst, src, 3 * sizeof(double));
     Py_DECREF(field);
   }
-  { // orientation_quaternion
-    PyObject *field = NULL;
+  {  // orientation_quaternion
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "orientation_quaternion");
     if (!field) {
       return NULL;
@@ -222,31 +216,30 @@ PyObject *aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
     assert(field->ob_type != NULL);
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-    PyArrayObject *seq_field = (PyArrayObject *)field;
+    PyArrayObject * seq_field = (PyArrayObject *)field;
     assert(PyArray_NDIM(seq_field) == 1);
     assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
     assert(sizeof(npy_float64) == sizeof(double));
-    npy_float64 *dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
-    double *src = &(ros_message->orientation_quaternion[0]);
+    npy_float64 * dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
+    double * src = &(ros_message->orientation_quaternion[0]);
     memcpy(dst, src, 4 * sizeof(double));
     Py_DECREF(field);
   }
-  { // orientation_tilt_error_covariance
-    PyObject *field = NULL;
-    field =
-        PyObject_GetAttrString(_pymessage, "orientation_tilt_error_covariance");
+  {  // orientation_tilt_error_covariance
+    PyObject * field = NULL;
+    field = PyObject_GetAttrString(_pymessage, "orientation_tilt_error_covariance");
     if (!field) {
       return NULL;
     }
     assert(field->ob_type != NULL);
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "numpy.ndarray") == 0);
-    PyArrayObject *seq_field = (PyArrayObject *)field;
+    PyArrayObject * seq_field = (PyArrayObject *)field;
     assert(PyArray_NDIM(seq_field) == 1);
     assert(PyArray_TYPE(seq_field) == NPY_FLOAT64);
     assert(sizeof(npy_float64) == sizeof(double));
-    npy_float64 *dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
-    double *src = &(ros_message->orientation_tilt_error_covariance[0]);
+    npy_float64 * dst = (npy_float64 *)PyArray_GETPTR1(seq_field, 0);
+    double * src = &(ros_message->orientation_tilt_error_covariance[0]);
     memcpy(dst, src, 9 * sizeof(double));
     Py_DECREF(field);
   }

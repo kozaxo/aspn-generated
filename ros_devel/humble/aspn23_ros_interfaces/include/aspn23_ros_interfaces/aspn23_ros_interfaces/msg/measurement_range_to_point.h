@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_RANGE_TO_POINT_H_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_RANGE_TO_POINT_H_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_range_to_point__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_range_to_point__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_range_to_point__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_range_to_point__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_RANGE_TO_POINT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_RANGE_TO_POINT_H_

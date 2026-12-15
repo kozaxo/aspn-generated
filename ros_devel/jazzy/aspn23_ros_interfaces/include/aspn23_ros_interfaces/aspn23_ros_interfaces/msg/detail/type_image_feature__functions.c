@@ -10,12 +10,14 @@
 
 #include "rcutils/allocator.h"
 
+
 // Include directives for member types
 // Member `descriptor`
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__init(
-    aspn23_ros_interfaces__msg__TypeImageFeature *msg) {
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__init(aspn23_ros_interfaces__msg__TypeImageFeature * msg)
+{
   if (!msg) {
     return false;
   }
@@ -33,8 +35,9 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeImageFeature__fini(
-    aspn23_ros_interfaces__msg__TypeImageFeature *msg) {
+void
+aspn23_ros_interfaces__msg__TypeImageFeature__fini(aspn23_ros_interfaces__msg__TypeImageFeature * msg)
+{
   if (!msg) {
     return;
   }
@@ -48,9 +51,9 @@ void aspn23_ros_interfaces__msg__TypeImageFeature__fini(
   rosidl_runtime_c__uint8__Sequence__fini(&msg->descriptor);
 }
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__are_equal(
-    const aspn23_ros_interfaces__msg__TypeImageFeature *lhs,
-    const aspn23_ros_interfaces__msg__TypeImageFeature *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__are_equal(const aspn23_ros_interfaces__msg__TypeImageFeature * lhs, const aspn23_ros_interfaces__msg__TypeImageFeature * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -79,16 +82,19 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__are_equal(
     return false;
   }
   // descriptor
-  if (!rosidl_runtime_c__uint8__Sequence__are_equal(&(lhs->descriptor),
-                                                    &(rhs->descriptor))) {
+  if (!rosidl_runtime_c__uint8__Sequence__are_equal(
+      &(lhs->descriptor), &(rhs->descriptor)))
+  {
     return false;
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__copy(
-    const aspn23_ros_interfaces__msg__TypeImageFeature *input,
-    aspn23_ros_interfaces__msg__TypeImageFeature *output) {
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__copy(
+  const aspn23_ros_interfaces__msg__TypeImageFeature * input,
+  aspn23_ros_interfaces__msg__TypeImageFeature * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -105,20 +111,19 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__copy(
   // descriptor_size
   output->descriptor_size = input->descriptor_size;
   // descriptor
-  if (!rosidl_runtime_c__uint8__Sequence__copy(&(input->descriptor),
-                                               &(output->descriptor))) {
+  if (!rosidl_runtime_c__uint8__Sequence__copy(
+      &(input->descriptor), &(output->descriptor)))
+  {
     return false;
   }
   return true;
 }
 
 aspn23_ros_interfaces__msg__TypeImageFeature *
-aspn23_ros_interfaces__msg__TypeImageFeature__create(void) {
+aspn23_ros_interfaces__msg__TypeImageFeature__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeImageFeature *msg =
-      (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeImageFeature),
-          allocator.state);
+  aspn23_ros_interfaces__msg__TypeImageFeature * msg = (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeImageFeature), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -131,8 +136,9 @@ aspn23_ros_interfaces__msg__TypeImageFeature__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeImageFeature__destroy(
-    aspn23_ros_interfaces__msg__TypeImageFeature *msg) {
+void
+aspn23_ros_interfaces__msg__TypeImageFeature__destroy(aspn23_ros_interfaces__msg__TypeImageFeature * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeImageFeature__fini(msg);
@@ -140,35 +146,34 @@ void aspn23_ros_interfaces__msg__TypeImageFeature__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *array,
-    size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__init(aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeImageFeature *data = NULL;
+  aspn23_ros_interfaces__msg__TypeImageFeature * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.zero_allocate(
-            size, sizeof(aspn23_ros_interfaces__msg__TypeImageFeature),
-            allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeImageFeature)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeImageFeature), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__TypeImageFeature__init(&data[i]);
+      bool success = aspn23_ros_interfaces__msg__TypeImageFeature__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeImageFeature__fini(&data[i - 1]);
       }
@@ -182,8 +187,9 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__fini(aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -208,18 +214,14 @@ void aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *
-aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__TypeImageFeature__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * array = (aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeImageFeature__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -227,8 +229,9 @@ aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__destroy(aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__fini(array);
@@ -236,9 +239,9 @@ void aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -246,27 +249,31 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeImageFeature__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeImageFeature__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeImageFeature__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeImageFeature__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeImageFeature)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeImageFeature);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeImageFeature);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeImageFeature *data =
-        (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeImageFeature * data =
+      (aspn23_ros_interfaces__msg__TypeImageFeature *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -274,12 +281,11 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__TypeImageFeature__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__TypeImageFeature__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeImageFeature__fini(&output->data[i]);
         }
         return false;
@@ -290,7 +296,8 @@ bool aspn23_ros_interfaces__msg__TypeImageFeature__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__TypeImageFeature__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

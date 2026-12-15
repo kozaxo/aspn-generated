@@ -4,9 +4,9 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_DIRECTION2_D_TO_POINTS_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_DIRECTION2_D_TO_POINTS_HPP_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_direction2_d_to_points__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_direction2_d_to_points__struct.hpp"
+#include "aspn23_ros_interfaces/msg/detail/measurement_direction2_d_to_points__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_direction2_d_to_points__traits.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_direction2_d_to_points__type_support.hpp"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_DIRECTION2_D_TO_POINTS_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_DIRECTION2_D_TO_POINTS_HPP_

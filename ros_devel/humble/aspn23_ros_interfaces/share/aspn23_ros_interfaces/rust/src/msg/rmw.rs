@@ -4,6 +4,419 @@ use serde::{Deserialize, Serialize};
 
 #[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
 extern "C" {
+    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem() -> *const std::ffi::c_void;
+}
+
+#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
+extern "C" {
+    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init(msg: *mut TypeSatnavSatelliteSystem) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>, size: usize) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>);
+    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>) -> bool;
+}
+
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[repr(C)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavSatelliteSystem {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Satellite system name
+    /// Enumerated field which describes the Satellite System.
+    pub satellite_system: u8,
+
+}
+
+impl TypeSatnavSatelliteSystem {
+    /// GPS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GPS: u8 = 0;
+
+    /// Galileo.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GALILEO: u8 = 1;
+
+    /// GLONASS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLONASS: u8 = 2;
+
+    /// BeiDou.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_BEIDOU: u8 = 3;
+
+    /// SBAS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_SBAS: u8 = 4;
+
+    /// QZSS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QZSS: u8 = 5;
+
+    /// IRNSS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRNSS: u8 = 6;
+
+    /// Iridium (Iridium NEXT).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRIDIUM: u8 = 7;
+
+    /// ORBCOMM.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ORBCOMM: u8 = 8;
+
+    /// Globalstar.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLOBALSTAR: u8 = 9;
+
+    /// OneWeb.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ONEWEB: u8 = 10;
+
+    /// Starlink.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_STARLINK: u8 = 11;
+
+    /// Amazon Kuiper.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_KUIPER: u8 = 12;
+
+    /// Qianfan (Thousand Sails).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QIANFAN: u8 = 13;
+
+    /// Eutelsat (non-OneWeb).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_EUTELSAT: u8 = 14;
+
+}
+
+
+impl Default for TypeSatnavSatelliteSystem {
+  fn default() -> Self {
+    unsafe {
+      let mut msg = std::mem::zeroed();
+      if !aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init(&mut msg as *mut _) {
+        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init() failed");
+      }
+      msg
+    }
+  }
+}
+
+impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSatelliteSystem {
+  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__init(seq as *mut _, size) }
+  }
+  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__fini(seq as *mut _) }
+  }
+  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__copy(in_seq, out_seq as *mut _) }
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavSatelliteSystem {
+  type RmwMsg = Self;
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
+}
+
+impl rosidl_runtime_rs::RmwMessage for TypeSatnavSatelliteSystem where Self: Sized {
+  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSatelliteSystem";
+  fn get_type_support() -> *const std::ffi::c_void {
+    // SAFETY: No preconditions for this function.
+    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem() }
+  }
+}
+
+
+#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
+extern "C" {
+    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor() -> *const std::ffi::c_void;
+}
+
+#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
+extern "C" {
+    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init(msg: *mut TypeSatnavSignalDescriptor) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>, size: usize) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>);
+    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>) -> bool;
+}
+
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[repr(C)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavSignalDescriptor {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+    /// systems
+    /// Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
+    /// (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+    /// systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+    /// to determine a unique identifier
+    pub signal_descriptor: u8,
+
+}
+
+impl TypeSatnavSignalDescriptor {
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1C: u8 = 0;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1S: u8 = 1;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1L: u8 = 2;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1X: u8 = 3;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1P: u8 = 4;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1W: u8 = 5;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1N: u8 = 6;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2C: u8 = 7;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2D: u8 = 8;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2S: u8 = 9;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2L: u8 = 10;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2X: u8 = 11;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2P: u8 = 12;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2W: u8 = 13;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2N: u8 = 14;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5I: u8 = 15;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Q: u8 = 16;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5X: u8 = 17;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4A: u8 = 18;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4B: u8 = 19;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4X: u8 = 20;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6A: u8 = 21;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6B: u8 = 22;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6X: u8 = 23;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3I: u8 = 24;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3Q: u8 = 25;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3X: u8 = 26;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1B: u8 = 27;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7I: u8 = 28;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Q: u8 = 29;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7X: u8 = 30;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8I: u8 = 31;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8Q: u8 = 32;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8X: u8 = 33;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6C: u8 = 34;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Z: u8 = 35;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5D: u8 = 36;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5P: u8 = 37;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Z: u8 = 38;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6S: u8 = 39;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6L: u8 = 40;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6E: u8 = 41;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Z: u8 = 42;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2I: u8 = 43;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Q: u8 = 44;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1D: u8 = 45;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7D: u8 = 46;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7P: u8 = 47;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Z: u8 = 48;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8D: u8 = 49;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8P: u8 = 50;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6I: u8 = 51;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Q: u8 = 52;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6D: u8 = 53;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6P: u8 = 54;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5A: u8 = 55;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5B: u8 = 56;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5C: u8 = 57;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9A: u8 = 58;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9B: u8 = 59;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9C: u8 = 60;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9X: u8 = 61;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Y: u8 = 62;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1M: u8 = 63;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Y: u8 = 64;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M: u8 = 65;
+
+    /// LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_UHF: u8 = 66;
+
+    /// LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_L: u8 = 67;
+
+    /// LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_S: u8 = 68;
+
+    /// LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_KU: u8 = 69;
+
+}
+
+
+impl Default for TypeSatnavSignalDescriptor {
+  fn default() -> Self {
+    unsafe {
+      let mut msg = std::mem::zeroed();
+      if !aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init(&mut msg as *mut _) {
+        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init() failed");
+      }
+      msg
+    }
+  }
+}
+
+impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSignalDescriptor {
+  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__init(seq as *mut _, size) }
+  }
+  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__fini(seq as *mut _) }
+  }
+  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__copy(in_seq, out_seq as *mut _) }
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavSignalDescriptor {
+  type RmwMsg = Self;
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
+}
+
+impl rosidl_runtime_rs::RmwMessage for TypeSatnavSignalDescriptor where Self: Sized {
+  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSignalDescriptor";
+  fn get_type_support() -> *const std::ffi::c_void {
+    // SAFETY: No preconditions for this function.
+    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor() }
+  }
+}
+
+
+#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
+extern "C" {
     fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeDirection2DToPoint() -> *const std::ffi::c_void;
 }
 
@@ -1357,381 +1770,6 @@ impl rosidl_runtime_rs::RmwMessage for TypeSatnavObs where Self: Sized {
   fn get_type_support() -> *const std::ffi::c_void {
     // SAFETY: No preconditions for this function.
     unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavObs() }
-  }
-}
-
-
-#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
-extern "C" {
-    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem() -> *const std::ffi::c_void;
-}
-
-#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
-extern "C" {
-    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init(msg: *mut TypeSatnavSatelliteSystem) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>, size: usize) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>);
-    fn aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSatelliteSystem>) -> bool;
-}
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[repr(C)]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavSatelliteSystem {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Satellite system name
-    /// Enumerated field which describes the Satellite System.
-    pub satellite_system: u8,
-
-}
-
-impl TypeSatnavSatelliteSystem {
-    /// GPS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GPS: u8 = 0;
-
-    /// Galileo.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GALILEO: u8 = 1;
-
-    /// GLONASS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLONASS: u8 = 2;
-
-    /// BeiDou.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_BEIDOU: u8 = 3;
-
-    /// SBAS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_SBAS: u8 = 4;
-
-    /// QZSS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QZSS: u8 = 5;
-
-    /// IRNSS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRNSS: u8 = 6;
-
-}
-
-
-impl Default for TypeSatnavSatelliteSystem {
-  fn default() -> Self {
-    unsafe {
-      let mut msg = std::mem::zeroed();
-      if !aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init(&mut msg as *mut _) {
-        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__init() failed");
-      }
-      msg
-    }
-  }
-}
-
-impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSatelliteSystem {
-  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__init(seq as *mut _, size) }
-  }
-  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__fini(seq as *mut _) }
-  }
-  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem__Sequence__copy(in_seq, out_seq as *mut _) }
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavSatelliteSystem {
-  type RmwMsg = Self;
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
-}
-
-impl rosidl_runtime_rs::RmwMessage for TypeSatnavSatelliteSystem where Self: Sized {
-  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSatelliteSystem";
-  fn get_type_support() -> *const std::ffi::c_void {
-    // SAFETY: No preconditions for this function.
-    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem() }
-  }
-}
-
-
-#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
-extern "C" {
-    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor() -> *const std::ffi::c_void;
-}
-
-#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
-extern "C" {
-    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init(msg: *mut TypeSatnavSignalDescriptor) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>, size: usize) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>);
-    fn aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSignalDescriptor>) -> bool;
-}
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[repr(C)]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavSignalDescriptor {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Satellite signal descriptor as defined in RINEX 3.05
-    /// Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-    /// (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-    /// Satellite system to determine a unique identifier
-    pub signal_descriptor: u8,
-
-}
-
-impl TypeSatnavSignalDescriptor {
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1C: u8 = 0;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1S: u8 = 1;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1L: u8 = 2;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1X: u8 = 3;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1P: u8 = 4;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1W: u8 = 5;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1N: u8 = 6;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2C: u8 = 7;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2D: u8 = 8;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2S: u8 = 9;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2L: u8 = 10;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2X: u8 = 11;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2P: u8 = 12;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2W: u8 = 13;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2N: u8 = 14;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5I: u8 = 15;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Q: u8 = 16;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5X: u8 = 17;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4A: u8 = 18;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4B: u8 = 19;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4X: u8 = 20;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6A: u8 = 21;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6B: u8 = 22;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6X: u8 = 23;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3I: u8 = 24;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3Q: u8 = 25;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3X: u8 = 26;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1B: u8 = 27;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7I: u8 = 28;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Q: u8 = 29;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7X: u8 = 30;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8I: u8 = 31;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8Q: u8 = 32;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8X: u8 = 33;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6C: u8 = 34;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Z: u8 = 35;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5D: u8 = 36;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5P: u8 = 37;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Z: u8 = 38;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6S: u8 = 39;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6L: u8 = 40;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6E: u8 = 41;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Z: u8 = 42;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2I: u8 = 43;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Q: u8 = 44;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1D: u8 = 45;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7D: u8 = 46;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7P: u8 = 47;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Z: u8 = 48;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8D: u8 = 49;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8P: u8 = 50;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6I: u8 = 51;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Q: u8 = 52;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6D: u8 = 53;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6P: u8 = 54;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5A: u8 = 55;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5B: u8 = 56;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5C: u8 = 57;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9A: u8 = 58;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9B: u8 = 59;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9C: u8 = 60;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9X: u8 = 61;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Y: u8 = 62;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1M: u8 = 63;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Y: u8 = 64;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M: u8 = 65;
-
-}
-
-
-impl Default for TypeSatnavSignalDescriptor {
-  fn default() -> Self {
-    unsafe {
-      let mut msg = std::mem::zeroed();
-      if !aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init(&mut msg as *mut _) {
-        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__init() failed");
-      }
-      msg
-    }
-  }
-}
-
-impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSignalDescriptor {
-  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__init(seq as *mut _, size) }
-  }
-  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__fini(seq as *mut _) }
-  }
-  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor__Sequence__copy(in_seq, out_seq as *mut _) }
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavSignalDescriptor {
-  type RmwMsg = Self;
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
-}
-
-impl rosidl_runtime_rs::RmwMessage for TypeSatnavSignalDescriptor where Self: Sized {
-  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSignalDescriptor";
-  fn get_type_support() -> *const std::ffi::c_void {
-    // SAFETY: No preconditions for this function.
-    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor() }
   }
 }
 

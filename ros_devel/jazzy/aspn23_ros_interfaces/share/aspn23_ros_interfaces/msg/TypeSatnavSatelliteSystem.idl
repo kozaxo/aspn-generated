@@ -27,6 +27,30 @@ module aspn23_ros_interfaces {
       @verbatim (language="comment", text=
         "IRNSS.")
       const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRNSS = 6;
+      @verbatim (language="comment", text=
+        "Iridium (Iridium NEXT).")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRIDIUM = 7;
+      @verbatim (language="comment", text=
+        "ORBCOMM.")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ORBCOMM = 8;
+      @verbatim (language="comment", text=
+        "Globalstar.")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLOBALSTAR = 9;
+      @verbatim (language="comment", text=
+        "OneWeb.")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ONEWEB = 10;
+      @verbatim (language="comment", text=
+        "Starlink.")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_STARLINK = 11;
+      @verbatim (language="comment", text=
+        "Amazon Kuiper.")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_KUIPER = 12;
+      @verbatim (language="comment", text=
+        "Qianfan (Thousand Sails).")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QIANFAN = 13;
+      @verbatim (language="comment", text=
+        "Eutelsat (non-OneWeb).")
+      const uint8 ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_EUTELSAT = 14;
     };
     struct TypeSatnavSatelliteSystem {
       @verbatim (language="comment", text=

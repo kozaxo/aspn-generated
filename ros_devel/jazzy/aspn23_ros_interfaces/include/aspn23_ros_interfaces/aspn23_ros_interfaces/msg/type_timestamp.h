@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_TIMESTAMP_H_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_TIMESTAMP_H_
 
-#include "aspn23_ros_interfaces/msg/detail/type_timestamp__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/type_timestamp__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_TIMESTAMP_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_TIMESTAMP_H_

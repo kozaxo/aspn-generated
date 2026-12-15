@@ -5,52 +5,45 @@
 #include <Python.h>
 #include <stdbool.h>
 #ifndef _WIN32
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 #include "numpy/ndarrayobject.h"
 #ifndef _WIN32
-#pragma GCC diagnostic pop
+# pragma GCC diagnostic pop
 #endif
-#include "aspn23_ros_interfaces/msg/detail/metadata_magnetic_field__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/metadata_magnetic_field__struct.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/detail/metadata_magnetic_field__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/metadata_magnetic_field__functions.h"
 
 #include "rosidl_runtime_c/primitives_sequence.h"
 #include "rosidl_runtime_c/primitives_sequence_functions.h"
 
-bool aspn23_ros_interfaces__msg__type_metadataheader__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *aspn23_ros_interfaces__msg__type_metadataheader__convert_to_py(
-    void *raw_ros_message);
-bool aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(
-    void *raw_ros_message);
-bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
-    PyObject *_pymsg, void *_ros_message);
-PyObject *
-aspn23_ros_interfaces__msg__type_mounting__convert_to_py(void *raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_metadataheader__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_metadataheader__convert_to_py(void * raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(void * raw_ros_message);
+bool aspn23_ros_interfaces__msg__type_mounting__convert_from_py(PyObject * _pymsg, void * _ros_message);
+PyObject * aspn23_ros_interfaces__msg__type_mounting__convert_to_py(void * raw_ros_message);
 
 ROSIDL_GENERATOR_C_EXPORT
-bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
-    PyObject *_pymsg, void *_ros_message) {
+bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(PyObject * _pymsg, void * _ros_message)
+{
   // check that the passed message is of the expected Python class
   {
     char full_classname_dest[73];
     {
-      char *class_name = NULL;
-      char *module_name = NULL;
+      char * class_name = NULL;
+      char * module_name = NULL;
       {
-        PyObject *class_attr = PyObject_GetAttrString(_pymsg, "__class__");
+        PyObject * class_attr = PyObject_GetAttrString(_pymsg, "__class__");
         if (class_attr) {
-          PyObject *name_attr = PyObject_GetAttrString(class_attr, "__name__");
+          PyObject * name_attr = PyObject_GetAttrString(class_attr, "__name__");
           if (name_attr) {
             class_name = (char *)PyUnicode_1BYTE_DATA(name_attr);
             Py_DECREF(name_attr);
           }
-          PyObject *module_attr =
-              PyObject_GetAttrString(class_attr, "__module__");
+          PyObject * module_attr = PyObject_GetAttrString(class_attr, "__module__");
           if (module_attr) {
             module_name = (char *)PyUnicode_1BYTE_DATA(module_attr);
             Py_DECREF(module_attr);
@@ -61,52 +54,46 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
       if (!class_name || !module_name) {
         return false;
       }
-      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s",
-               module_name, class_name);
+      snprintf(full_classname_dest, sizeof(full_classname_dest), "%s.%s", module_name, class_name);
     }
-    assert(strncmp("aspn23_ros_interfaces.msg._metadata_magnetic_field."
-                   "MetadataMagneticField",
-                   full_classname_dest, 72) == 0);
+    assert(strncmp("aspn23_ros_interfaces.msg._metadata_magnetic_field.MetadataMagneticField", full_classname_dest, 72) == 0);
   }
-  aspn23_ros_interfaces__msg__MetadataMagneticField *ros_message = _ros_message;
-  { // info
-    PyObject *field = PyObject_GetAttrString(_pymsg, "info");
+  aspn23_ros_interfaces__msg__MetadataMagneticField * ros_message = _ros_message;
+  {  // info
+    PyObject * field = PyObject_GetAttrString(_pymsg, "info");
     if (!field) {
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__type_metadataheader__convert_from_py(
-            field, &ros_message->info)) {
+    if (!aspn23_ros_interfaces__msg__type_metadataheader__convert_from_py(field, &ros_message->info)) {
       Py_DECREF(field);
       return false;
     }
     Py_DECREF(field);
   }
-  { // time_of_validity
-    PyObject *field = PyObject_GetAttrString(_pymsg, "time_of_validity");
+  {  // time_of_validity
+    PyObject * field = PyObject_GetAttrString(_pymsg, "time_of_validity");
     if (!field) {
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(
-            field, &ros_message->time_of_validity)) {
+    if (!aspn23_ros_interfaces__msg__type_timestamp__convert_from_py(field, &ros_message->time_of_validity)) {
       Py_DECREF(field);
       return false;
     }
     Py_DECREF(field);
   }
-  { // mounting
-    PyObject *field = PyObject_GetAttrString(_pymsg, "mounting");
+  {  // mounting
+    PyObject * field = PyObject_GetAttrString(_pymsg, "mounting");
     if (!field) {
       return false;
     }
-    if (!aspn23_ros_interfaces__msg__type_mounting__convert_from_py(
-            field, &ros_message->mounting)) {
+    if (!aspn23_ros_interfaces__msg__type_mounting__convert_from_py(field, &ros_message->mounting)) {
       Py_DECREF(field);
       return false;
     }
     Py_DECREF(field);
   }
-  { // num_meas
-    PyObject *field = PyObject_GetAttrString(_pymsg, "num_meas");
+  {  // num_meas
+    PyObject * field = PyObject_GetAttrString(_pymsg, "num_meas");
     if (!field) {
       return false;
     }
@@ -114,8 +101,8 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
     ros_message->num_meas = (uint8_t)PyLong_AsUnsignedLong(field);
     Py_DECREF(field);
   }
-  { // k
-    PyObject *field = PyObject_GetAttrString(_pymsg, "k");
+  {  // k
+    PyObject * field = PyObject_GetAttrString(_pymsg, "k");
     if (!field) {
       return false;
     }
@@ -129,13 +116,12 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
       }
       Py_ssize_t size = view.len / sizeof(double);
       if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->k), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         PyBuffer_Release(&view);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->k.data;
+      double * dest = ros_message->k.data;
       rc = PyBuffer_ToContiguous(dest, &view, view.len, 'C');
       if (rc < 0) {
         PyBuffer_Release(&view);
@@ -144,8 +130,7 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
       }
       PyBuffer_Release(&view);
     } else {
-      PyObject *seq_field =
-          PySequence_Fast(field, "expected a sequence in 'k'");
+      PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'k'");
       if (!seq_field) {
         Py_DECREF(field);
         return false;
@@ -157,15 +142,14 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
         return false;
       }
       if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->k), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->k.data;
+      double * dest = ros_message->k.data;
       for (Py_ssize_t i = 0; i < size; ++i) {
-        PyObject *item = PySequence_Fast_GET_ITEM(seq_field, i);
+        PyObject * item = PySequence_Fast_GET_ITEM(seq_field, i);
         if (!item) {
           Py_DECREF(seq_field);
           Py_DECREF(field);
@@ -179,8 +163,8 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
     }
     Py_DECREF(field);
   }
-  { // b
-    PyObject *field = PyObject_GetAttrString(_pymsg, "b");
+  {  // b
+    PyObject * field = PyObject_GetAttrString(_pymsg, "b");
     if (!field) {
       return false;
     }
@@ -194,13 +178,12 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
       }
       Py_ssize_t size = view.len / sizeof(double);
       if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->b), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         PyBuffer_Release(&view);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->b.data;
+      double * dest = ros_message->b.data;
       rc = PyBuffer_ToContiguous(dest, &view, view.len, 'C');
       if (rc < 0) {
         PyBuffer_Release(&view);
@@ -209,8 +192,7 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
       }
       PyBuffer_Release(&view);
     } else {
-      PyObject *seq_field =
-          PySequence_Fast(field, "expected a sequence in 'b'");
+      PyObject * seq_field = PySequence_Fast(field, "expected a sequence in 'b'");
       if (!seq_field) {
         Py_DECREF(field);
         return false;
@@ -222,15 +204,14 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
         return false;
       }
       if (!rosidl_runtime_c__double__Sequence__init(&(ros_message->b), size)) {
-        PyErr_SetString(PyExc_RuntimeError,
-                        "unable to create double__Sequence ros_message");
+        PyErr_SetString(PyExc_RuntimeError, "unable to create double__Sequence ros_message");
         Py_DECREF(seq_field);
         Py_DECREF(field);
         return false;
       }
-      double *dest = ros_message->b.data;
+      double * dest = ros_message->b.data;
       for (Py_ssize_t i = 0; i < size; ++i) {
-        PyObject *item = PySequence_Fast_GET_ITEM(seq_field, i);
+        PyObject * item = PySequence_Fast_GET_ITEM(seq_field, i);
         if (!item) {
           Py_DECREF(seq_field);
           Py_DECREF(field);
@@ -249,16 +230,14 @@ bool aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_from_py(
 }
 
 ROSIDL_GENERATOR_C_EXPORT
-PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
-    void *raw_ros_message) {
+PyObject * aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(void * raw_ros_message)
+{
   /* NOTE(esteve): Call constructor of MetadataMagneticField */
-  PyObject *_pymessage = NULL;
+  PyObject * _pymessage = NULL;
   {
-    PyObject *pymessage_module = PyImport_ImportModule(
-        "aspn23_ros_interfaces.msg._metadata_magnetic_field");
+    PyObject * pymessage_module = PyImport_ImportModule("aspn23_ros_interfaces.msg._metadata_magnetic_field");
     assert(pymessage_module);
-    PyObject *pymessage_class =
-        PyObject_GetAttrString(pymessage_module, "MetadataMagneticField");
+    PyObject * pymessage_class = PyObject_GetAttrString(pymessage_module, "MetadataMagneticField");
     assert(pymessage_class);
     Py_DECREF(pymessage_module);
     _pymessage = PyObject_CallObject(pymessage_class, NULL);
@@ -267,12 +246,10 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       return NULL;
     }
   }
-  aspn23_ros_interfaces__msg__MetadataMagneticField *ros_message =
-      (aspn23_ros_interfaces__msg__MetadataMagneticField *)raw_ros_message;
-  { // info
-    PyObject *field = NULL;
-    field = aspn23_ros_interfaces__msg__type_metadataheader__convert_to_py(
-        &ros_message->info);
+  aspn23_ros_interfaces__msg__MetadataMagneticField * ros_message = (aspn23_ros_interfaces__msg__MetadataMagneticField *)raw_ros_message;
+  {  // info
+    PyObject * field = NULL;
+    field = aspn23_ros_interfaces__msg__type_metadataheader__convert_to_py(&ros_message->info);
     if (!field) {
       return NULL;
     }
@@ -284,10 +261,9 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       }
     }
   }
-  { // time_of_validity
-    PyObject *field = NULL;
-    field = aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(
-        &ros_message->time_of_validity);
+  {  // time_of_validity
+    PyObject * field = NULL;
+    field = aspn23_ros_interfaces__msg__type_timestamp__convert_to_py(&ros_message->time_of_validity);
     if (!field) {
       return NULL;
     }
@@ -299,10 +275,9 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       }
     }
   }
-  { // mounting
-    PyObject *field = NULL;
-    field = aspn23_ros_interfaces__msg__type_mounting__convert_to_py(
-        &ros_message->mounting);
+  {  // mounting
+    PyObject * field = NULL;
+    field = aspn23_ros_interfaces__msg__type_mounting__convert_to_py(&ros_message->mounting);
     if (!field) {
       return NULL;
     }
@@ -314,8 +289,8 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       }
     }
   }
-  { // num_meas
-    PyObject *field = NULL;
+  {  // num_meas
+    PyObject * field = NULL;
     field = PyLong_FromUnsignedLong(ros_message->num_meas);
     {
       int rc = PyObject_SetAttrString(_pymessage, "num_meas", field);
@@ -325,8 +300,8 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       }
     }
   }
-  { // k
-    PyObject *field = NULL;
+  {  // k
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "k");
     if (!field) {
       return NULL;
@@ -335,7 +310,7 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "array.array") == 0);
     // ensure that itemsize matches the sizeof of the ROS message field
-    PyObject *itemsize_attr = PyObject_GetAttrString(field, "itemsize");
+    PyObject * itemsize_attr = PyObject_GetAttrString(field, "itemsize");
     assert(itemsize_attr != NULL);
     size_t itemsize = PyLong_AsSize_t(itemsize_attr);
     Py_DECREF(itemsize_attr);
@@ -351,10 +326,10 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       return NULL;
     }
     if (length > 0) {
-      PyObject *pop = PyObject_GetAttrString(field, "pop");
+      PyObject * pop = PyObject_GetAttrString(field, "pop");
       assert(pop != NULL);
       for (Py_ssize_t i = 0; i < length; ++i) {
-        PyObject *ret = PyObject_CallFunctionObjArgs(pop, NULL);
+        PyObject * ret = PyObject_CallFunctionObjArgs(pop, NULL);
         if (!ret) {
           Py_DECREF(pop);
           Py_DECREF(field);
@@ -366,13 +341,12 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
     }
     if (ros_message->k.size > 0) {
       // populating the array.array using the frombytes method
-      PyObject *frombytes = PyObject_GetAttrString(field, "frombytes");
+      PyObject * frombytes = PyObject_GetAttrString(field, "frombytes");
       assert(frombytes != NULL);
-      double *src = &(ros_message->k.data[0]);
-      PyObject *data = PyBytes_FromStringAndSize(
-          (const char *)src, ros_message->k.size * sizeof(double));
+      double * src = &(ros_message->k.data[0]);
+      PyObject * data = PyBytes_FromStringAndSize((const char *)src, ros_message->k.size * sizeof(double));
       assert(data != NULL);
-      PyObject *ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
+      PyObject * ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
       Py_DECREF(data);
       Py_DECREF(frombytes);
       if (!ret) {
@@ -383,8 +357,8 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
     }
     Py_DECREF(field);
   }
-  { // b
-    PyObject *field = NULL;
+  {  // b
+    PyObject * field = NULL;
     field = PyObject_GetAttrString(_pymessage, "b");
     if (!field) {
       return NULL;
@@ -393,7 +367,7 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
     assert(field->ob_type->tp_name != NULL);
     assert(strcmp(field->ob_type->tp_name, "array.array") == 0);
     // ensure that itemsize matches the sizeof of the ROS message field
-    PyObject *itemsize_attr = PyObject_GetAttrString(field, "itemsize");
+    PyObject * itemsize_attr = PyObject_GetAttrString(field, "itemsize");
     assert(itemsize_attr != NULL);
     size_t itemsize = PyLong_AsSize_t(itemsize_attr);
     Py_DECREF(itemsize_attr);
@@ -409,10 +383,10 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
       return NULL;
     }
     if (length > 0) {
-      PyObject *pop = PyObject_GetAttrString(field, "pop");
+      PyObject * pop = PyObject_GetAttrString(field, "pop");
       assert(pop != NULL);
       for (Py_ssize_t i = 0; i < length; ++i) {
-        PyObject *ret = PyObject_CallFunctionObjArgs(pop, NULL);
+        PyObject * ret = PyObject_CallFunctionObjArgs(pop, NULL);
         if (!ret) {
           Py_DECREF(pop);
           Py_DECREF(field);
@@ -424,13 +398,12 @@ PyObject *aspn23_ros_interfaces__msg__metadata_magnetic_field__convert_to_py(
     }
     if (ros_message->b.size > 0) {
       // populating the array.array using the frombytes method
-      PyObject *frombytes = PyObject_GetAttrString(field, "frombytes");
+      PyObject * frombytes = PyObject_GetAttrString(field, "frombytes");
       assert(frombytes != NULL);
-      double *src = &(ros_message->b.data[0]);
-      PyObject *data = PyBytes_FromStringAndSize(
-          (const char *)src, ros_message->b.size * sizeof(double));
+      double * src = &(ros_message->b.data[0]);
+      PyObject * data = PyBytes_FromStringAndSize((const char *)src, ros_message->b.size * sizeof(double));
       assert(data != NULL);
-      PyObject *ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
+      PyObject * ret = PyObject_CallFunctionObjArgs(frombytes, data, NULL);
       Py_DECREF(data);
       Py_DECREF(frombytes);
       if (!ret) {

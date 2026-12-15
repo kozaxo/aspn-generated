@@ -1,29 +1,29 @@
 // generated from rosidl_generator_c/resource/idl__struct.h.em
-// with input from
-// aspn23_ros_interfaces:msg/MeasurementAccumulatedDistanceTraveled.idl
+// with input from aspn23_ros_interfaces:msg/MeasurementAccumulatedDistanceTraveled.idl
 // generated code does not contain a copyright notice
 
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED__STRUCT_H_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED__STRUCT_H_
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
+
 // Constants defined in the message
 
-/// Constant
-/// 'ASPN23_MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED_ERROR_MODEL_NONE'.
+/// Constant 'ASPN23_MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED_ERROR_MODEL_NONE'.
 /**
- * No additional error model provided (num_error_model_params = 0).
+  * No additional error model provided (num_error_model_params = 0).
  */
-enum {
-  aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled__ASPN23_MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED_ERROR_MODEL_NONE =
-      0
+enum
+{
+  aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled__ASPN23_MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED_ERROR_MODEL_NONE = 0
 };
 
 // Include directives for member types
@@ -36,26 +36,24 @@ enum {
 // Member 'integrity'
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__struct.h"
 
-/// Struct defined in msg/MeasurementAccumulatedDistanceTraveled in the package
-/// aspn23_ros_interfaces.
-typedef struct
-    aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled {
+/// Struct defined in msg/MeasurementAccumulatedDistanceTraveled in the package aspn23_ros_interfaces.
+typedef struct aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled
+{
   /// This code is generated via firehose.
-  /// DO NOT hand edit code.  Make any changes required using the firehose repo
-  /// instead Accumulated distance traveled over the time period from
-  /// (time_of_validity - delta_t) to time_of_validity. For example, a sensor
-  /// that travels (over the observation time period) in one direction 1m and
-  /// reverses course to travel 1m back (and ends at its starting position)
-  /// would have an accumulated distance traveled of 2m. Sensor examples may
-  /// include an odometer or a wheel encoder. Description: Standard ASPN
-  /// measurement header. Units: none
+  /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+  /// Accumulated distance traveled over the time period from (time_of_validity - delta_t) to
+  /// time_of_validity. For example, a sensor that travels (over the observation time period) in one
+  /// direction 1m and reverses course to travel 1m back (and ends at its starting position) would have an
+  /// accumulated distance traveled of 2m. Sensor examples may include an odometer or a wheel encoder.
+  /// Description: Standard ASPN measurement header.
+  /// Units: none
   aspn23_ros_interfaces__msg__TypeHeader header;
   /// Description: Time at which the measurement is considered to be valid.
   /// Units: none
   aspn23_ros_interfaces__msg__TypeTimestamp time_of_validity;
-  /// Description: Duration of the observation time interval. The
-  /// time_of_validity denotes the end of the time interval. The start of the
-  /// time interval is time_of_validity - delta_t. Units: sec
+  /// Description: Duration of the observation time interval. The time_of_validity denotes the end of the
+  /// time interval. The start of the time interval is time_of_validity - delta_t.
+  /// Units: sec
   double delta_t;
   /// Description: Accumulated distance traveled over time period.
   /// Units: m
@@ -63,31 +61,30 @@ typedef struct
   /// Description: Accumulated distance traveled variance.
   /// Units: m^2
   double variance;
-  /// Defines an optional error model for other than zero-mean, additive, white
-  /// Gaussian noise (AWGN).
+  /// Defines an optional error model for other than zero-mean, additive, white Gaussian noise (AWGN).
   uint8_t error_model;
   /// Description: Number of parameters required for the error model chosen.
   /// Units: none
   uint16_t num_error_model_params;
-  /// Description: Error model parameters that characterize the optional error
-  /// model. Units: various Note: array length is num_error_model_params
+  /// Description: Error model parameters that characterize the optional error model.
+  /// Units: various
+  /// Note: array length is num_error_model_params
   rosidl_runtime_c__double__Sequence error_model_params;
   /// Description: Number of integrity values.
   /// Units: none
   uint8_t num_integrity;
-  /// Description: Measurement integrity. Includes the integrity method used and
-  /// an integrity value (which is to be interpreted based upon the integrity
-  /// method). The intent of allowing num_integrity > 1 is to report multiple
-  /// integrity values based on multiple integrity methods. Units: none Note:
-  /// array length is num_integrity
+  /// Description: Measurement integrity. Includes the integrity method used and an integrity value (which
+  /// is to be interpreted based upon the integrity method). The intent of allowing num_integrity > 1 is
+  /// to report multiple integrity values based on multiple integrity methods.
+  /// Units: none
+  /// Note: array length is num_integrity
   aspn23_ros_interfaces__msg__TypeIntegrity__Sequence integrity;
 } aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled;
 
-// Struct for a sequence of
-// aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled.
-typedef struct
-    aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled__Sequence {
-  aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled *data;
+// Struct for a sequence of aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled.
+typedef struct aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled__Sequence
+{
+  aspn23_ros_interfaces__msg__MeasurementAccumulatedDistanceTraveled * data;
   /// The number of valid items in data
   size_t size;
   /// The number of allocated items in data
@@ -98,4 +95,4 @@ typedef struct
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED__STRUCT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_ACCUMULATED_DISTANCE_TRAVELED__STRUCT_H_

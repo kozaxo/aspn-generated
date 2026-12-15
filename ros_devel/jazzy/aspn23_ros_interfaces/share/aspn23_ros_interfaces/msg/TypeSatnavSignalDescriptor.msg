@@ -2,11 +2,13 @@
 # This code is generated via firehose.
 # DO NOT hand edit code.  Make any changes required using the firehose repo instead
 
-# Satellite signal descriptor as defined in RINEX 3.05
+# Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+# systems
 
 # Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-# (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-# Satellite system to determine a unique identifier
+# (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+# systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+# to determine a unique identifier
 uint8 signal_descriptor
 
 # See RINEX 3.05 Table A23
@@ -206,3 +208,15 @@ uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Y=64
 
 # See RINEX 3.05 Table A23
 uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M=65
+
+# LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_UHF=66
+
+# LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_L=67
+
+# LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_S=68
+
+# LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+uint8 ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_KU=69

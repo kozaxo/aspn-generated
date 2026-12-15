@@ -4,11 +4,13 @@
 
 // IWYU pragma: private, include "aspn23_ros_interfaces/msg/type_kepler_orbit.h"
 
+
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__STRUCT_H_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__STRUCT_H_
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stdbool.h>
@@ -18,11 +20,13 @@ extern "C" {
 // Constants defined in the message
 
 /// Struct defined in msg/TypeKeplerOrbit in the package aspn23_ros_interfaces.
-typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit {
+typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit
+{
   /// This code is generated via firehose.
-  /// DO NOT hand edit code.  Make any changes required using the firehose repo
-  /// instead Keplerian orbit parameters required to calculate satellite
-  /// position Description: Mean anomaly at reference time. Units: rad
+  /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+  /// Keplerian orbit parameters required to calculate satellite position
+  /// Description: Mean anomaly at reference time.
+  /// Units: rad
   double m_0;
   /// Description: Mean motion difference from computed value.
   /// Units: rad/s
@@ -48,23 +52,23 @@ typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit {
   /// Description: Rate of right ascension.
   /// Units: rad/s
   double omega_dot;
-  /// Description: Amplitude of cosine harmonic correction terms to the argument
-  /// of latitude. Units: rad
+  /// Description: Amplitude of cosine harmonic correction terms to the argument of latitude.
+  /// Units: rad
   double c_uc;
-  /// Description: Amplitude of sine harmonic correction terms to the argument
-  /// of latitude. Units: rad
+  /// Description: Amplitude of sine harmonic correction terms to the argument of latitude.
+  /// Units: rad
   double c_us;
-  /// Description: Amplitude of cosine harmonic correction terms to the orbit
-  /// radius. Units: m
+  /// Description: Amplitude of cosine harmonic correction terms to the orbit radius.
+  /// Units: m
   double c_rc;
-  /// Description: Amplitude of sine harmonic correction terms to the orbit
-  /// radius. Units: m
+  /// Description: Amplitude of sine harmonic correction terms to the orbit radius.
+  /// Units: m
   double c_rs;
-  /// Description: Amplitude of cosine harmonic correction terms to the angle of
-  /// inclination. Units: rad
+  /// Description: Amplitude of cosine harmonic correction terms to the angle of inclination.
+  /// Units: rad
   double c_ic;
-  /// Description: Amplitude of sine harmonic correction terms to the angle of
-  /// inclination. Units: rad
+  /// Description: Amplitude of sine harmonic correction terms to the angle of inclination.
+  /// Units: rad
   double c_is;
   /// Description: Ephemeris reference time.
   /// Units: s
@@ -72,8 +76,9 @@ typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit {
 } aspn23_ros_interfaces__msg__TypeKeplerOrbit;
 
 // Struct for a sequence of aspn23_ros_interfaces__msg__TypeKeplerOrbit.
-typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence {
-  aspn23_ros_interfaces__msg__TypeKeplerOrbit *data;
+typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence
+{
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit * data;
   /// The number of valid items in data
   size_t size;
   /// The number of allocated items in data
@@ -84,4 +89,4 @@ typedef struct aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence {
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__STRUCT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_KEPLER_ORBIT__STRUCT_H_

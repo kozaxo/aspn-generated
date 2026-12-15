@@ -4,9 +4,9 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_HEADER_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_HEADER_HPP_
 
-#include "aspn23_ros_interfaces/msg/detail/type_header__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_header__struct.hpp"
+#include "aspn23_ros_interfaces/msg/detail/type_header__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_header__traits.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_header__type_support.hpp"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_HEADER_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_HEADER_HPP_

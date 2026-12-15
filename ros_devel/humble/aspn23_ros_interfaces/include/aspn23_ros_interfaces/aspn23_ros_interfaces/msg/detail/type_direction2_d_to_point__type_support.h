@@ -10,20 +10,24 @@
 #include "aspn23_ros_interfaces/msg/rosidl_generator_c__visibility_control.h"
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include "rosidl_runtime_c/message_type_support_struct.h"
 
 // Forward declare the get type support functions for this type.
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces const
-    rosidl_message_type_support_t *
-        ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
-            rosidl_typesupport_c, aspn23_ros_interfaces, msg,
-            TypeDirection2DToPoint)();
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+const rosidl_message_type_support_t *
+ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(
+  rosidl_typesupport_c,
+  aspn23_ros_interfaces,
+  msg,
+  TypeDirection2DToPoint
+)();
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_DIRECTION2_D_TO_POINT__TYPE_SUPPORT_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__TYPE_DIRECTION2_D_TO_POINT__TYPE_SUPPORT_H_

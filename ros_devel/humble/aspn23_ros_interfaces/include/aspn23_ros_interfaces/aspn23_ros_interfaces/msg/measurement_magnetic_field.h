@@ -5,8 +5,8 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_MAGNETIC_FIELD_H_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_MAGNETIC_FIELD_H_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_magnetic_field__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_magnetic_field__struct.h"
+#include "aspn23_ros_interfaces/msg/detail/measurement_magnetic_field__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/measurement_magnetic_field__type_support.h"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_MAGNETIC_FIELD_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_MAGNETIC_FIELD_H_

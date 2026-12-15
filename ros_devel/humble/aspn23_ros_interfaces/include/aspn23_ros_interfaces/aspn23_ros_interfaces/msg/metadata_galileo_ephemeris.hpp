@@ -4,9 +4,9 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__METADATA_GALILEO_EPHEMERIS_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__METADATA_GALILEO_EPHEMERIS_HPP_
 
-#include "aspn23_ros_interfaces/msg/detail/metadata_galileo_ephemeris__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/metadata_galileo_ephemeris__struct.hpp"
+#include "aspn23_ros_interfaces/msg/detail/metadata_galileo_ephemeris__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/metadata_galileo_ephemeris__traits.hpp"
 #include "aspn23_ros_interfaces/msg/detail/metadata_galileo_ephemeris__type_support.hpp"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__METADATA_GALILEO_EPHEMERIS_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__METADATA_GALILEO_EPHEMERIS_HPP_

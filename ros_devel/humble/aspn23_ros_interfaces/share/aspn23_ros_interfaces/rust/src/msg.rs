@@ -3,6 +3,361 @@ use serde::{Deserialize, Serialize};
 
 
 
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavSatelliteSystem {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Satellite system name
+    /// Enumerated field which describes the Satellite System.
+    pub satellite_system: u8,
+
+}
+
+impl TypeSatnavSatelliteSystem {
+    /// GPS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GPS: u8 = 0;
+
+    /// Galileo.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GALILEO: u8 = 1;
+
+    /// GLONASS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLONASS: u8 = 2;
+
+    /// BeiDou.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_BEIDOU: u8 = 3;
+
+    /// SBAS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_SBAS: u8 = 4;
+
+    /// QZSS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QZSS: u8 = 5;
+
+    /// IRNSS.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRNSS: u8 = 6;
+
+    /// Iridium (Iridium NEXT).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRIDIUM: u8 = 7;
+
+    /// ORBCOMM.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ORBCOMM: u8 = 8;
+
+    /// Globalstar.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLOBALSTAR: u8 = 9;
+
+    /// OneWeb.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_ONEWEB: u8 = 10;
+
+    /// Starlink.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_STARLINK: u8 = 11;
+
+    /// Amazon Kuiper.
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_KUIPER: u8 = 12;
+
+    /// Qianfan (Thousand Sails).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QIANFAN: u8 = 13;
+
+    /// Eutelsat (non-OneWeb).
+    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_EUTELSAT: u8 = 14;
+
+}
+
+
+impl Default for TypeSatnavSatelliteSystem {
+  fn default() -> Self {
+    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::TypeSatnavSatelliteSystem::default())
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavSatelliteSystem {
+  type RmwMsg = super::msg::rmw::TypeSatnavSatelliteSystem;
+
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
+    match msg_cow {
+      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+        satellite_system: msg.satellite_system,
+      }),
+      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+      satellite_system: msg.satellite_system,
+      })
+    }
+  }
+
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
+    Self {
+      satellite_system: msg.satellite_system,
+    }
+  }
+}
+
+
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavSignalDescriptor {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+    /// systems
+    /// Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
+    /// (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+    /// systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+    /// to determine a unique identifier
+    pub signal_descriptor: u8,
+
+}
+
+impl TypeSatnavSignalDescriptor {
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1C: u8 = 0;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1S: u8 = 1;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1L: u8 = 2;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1X: u8 = 3;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1P: u8 = 4;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1W: u8 = 5;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1N: u8 = 6;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2C: u8 = 7;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2D: u8 = 8;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2S: u8 = 9;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2L: u8 = 10;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2X: u8 = 11;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2P: u8 = 12;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2W: u8 = 13;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2N: u8 = 14;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5I: u8 = 15;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Q: u8 = 16;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5X: u8 = 17;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4A: u8 = 18;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4B: u8 = 19;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4X: u8 = 20;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6A: u8 = 21;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6B: u8 = 22;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6X: u8 = 23;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3I: u8 = 24;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3Q: u8 = 25;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3X: u8 = 26;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1B: u8 = 27;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7I: u8 = 28;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Q: u8 = 29;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7X: u8 = 30;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8I: u8 = 31;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8Q: u8 = 32;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8X: u8 = 33;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6C: u8 = 34;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Z: u8 = 35;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5D: u8 = 36;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5P: u8 = 37;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Z: u8 = 38;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6S: u8 = 39;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6L: u8 = 40;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6E: u8 = 41;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Z: u8 = 42;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2I: u8 = 43;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Q: u8 = 44;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1D: u8 = 45;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7D: u8 = 46;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7P: u8 = 47;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Z: u8 = 48;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8D: u8 = 49;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8P: u8 = 50;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6I: u8 = 51;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Q: u8 = 52;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6D: u8 = 53;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6P: u8 = 54;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5A: u8 = 55;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5B: u8 = 56;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5C: u8 = 57;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9A: u8 = 58;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9B: u8 = 59;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9C: u8 = 60;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9X: u8 = 61;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Y: u8 = 62;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1M: u8 = 63;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Y: u8 = 64;
+
+    /// See RINEX 3.05 Table A23
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M: u8 = 65;
+
+    /// LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_UHF: u8 = 66;
+
+    /// LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_L: u8 = 67;
+
+    /// LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_S: u8 = 68;
+
+    /// LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_LEO_KU: u8 = 69;
+
+}
+
+
+impl Default for TypeSatnavSignalDescriptor {
+  fn default() -> Self {
+    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::TypeSatnavSignalDescriptor::default())
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavSignalDescriptor {
+  type RmwMsg = super::msg::rmw::TypeSatnavSignalDescriptor;
+
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
+    match msg_cow {
+      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+        signal_descriptor: msg.signal_descriptor,
+      }),
+      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+      signal_descriptor: msg.signal_descriptor,
+      })
+    }
+  }
+
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
+    Self {
+      signal_descriptor: msg.signal_descriptor,
+    }
+  }
+}
+
+
 // Corresponds to aspn23_ros_interfaces__msg__TypeDirection2DToPoint
 
 // This struct is not documented.
@@ -119,7 +474,7 @@ impl rosidl_runtime_rs::Message for TypeDirection2DToPoint {
         observation_characteristics: super::msg::TypeImageFeature::into_rmw_message(std::borrow::Cow::Owned(msg.observation_characteristics)).into_owned(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -155,9 +510,7 @@ impl rosidl_runtime_rs::Message for TypeDirection2DToPoint {
       observation_characteristics: super::msg::TypeImageFeature::from_rmw_message(msg.observation_characteristics),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -280,7 +633,7 @@ impl rosidl_runtime_rs::Message for TypeDirection3DToPoint {
         observation_characteristics: super::msg::TypeImageFeature::into_rmw_message(std::borrow::Cow::Owned(msg.observation_characteristics)).into_owned(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -316,9 +669,7 @@ impl rosidl_runtime_rs::Message for TypeDirection3DToPoint {
       observation_characteristics: super::msg::TypeImageFeature::from_rmw_message(msg.observation_characteristics),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -474,7 +825,7 @@ impl rosidl_runtime_rs::Message for TypeImageFeature {
         class_id: msg.class_id,
         octave: msg.octave,
         descriptor_size: msg.descriptor_size,
-        descriptor: msg.descriptor.into(),
+        descriptor: msg.descriptor.as_slice().into(),
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
       response: msg.response,
@@ -496,9 +847,7 @@ impl rosidl_runtime_rs::Message for TypeImageFeature {
       class_id: msg.class_id,
       octave: msg.octave,
       descriptor_size: msg.descriptor_size,
-      descriptor: msg.descriptor
-          .into_iter()
-          .collect(),
+      descriptor: msg.descriptor.into(),
     }
   }
 }
@@ -1000,7 +1349,7 @@ impl rosidl_runtime_rs::Message for TypeRemotePoint {
         position2: msg.position2,
         position3: msg.position3,
         num_position_components: msg.num_position_components,
-        position_covariance: msg.position_covariance.into(),
+        position_covariance: msg.position_covariance.as_slice().into(),
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
       included_terms: msg.included_terms,
@@ -1024,9 +1373,7 @@ impl rosidl_runtime_rs::Message for TypeRemotePoint {
       position2: msg.position2,
       position3: msg.position3,
       num_position_components: msg.num_position_components,
-      position_covariance: msg.position_covariance
-          .into_iter()
-          .collect(),
+      position_covariance: msg.position_covariance.into(),
     }
   }
 }
@@ -1313,323 +1660,6 @@ impl rosidl_runtime_rs::Message for TypeSatnavObs {
           .into_iter()
           .map(super::msg::TypeIntegrity::from_rmw_message)
           .collect(),
-    }
-  }
-}
-
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavSatelliteSystem {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Satellite system name
-    /// Enumerated field which describes the Satellite System.
-    pub satellite_system: u8,
-
-}
-
-impl TypeSatnavSatelliteSystem {
-    /// GPS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GPS: u8 = 0;
-
-    /// Galileo.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GALILEO: u8 = 1;
-
-    /// GLONASS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GLONASS: u8 = 2;
-
-    /// BeiDou.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_BEIDOU: u8 = 3;
-
-    /// SBAS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_SBAS: u8 = 4;
-
-    /// QZSS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_QZSS: u8 = 5;
-
-    /// IRNSS.
-    pub const ASPN23_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_IRNSS: u8 = 6;
-
-}
-
-
-impl Default for TypeSatnavSatelliteSystem {
-  fn default() -> Self {
-    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::TypeSatnavSatelliteSystem::default())
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavSatelliteSystem {
-  type RmwMsg = super::msg::rmw::TypeSatnavSatelliteSystem;
-
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
-    match msg_cow {
-      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
-        satellite_system: msg.satellite_system,
-      }),
-      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
-      satellite_system: msg.satellite_system,
-      })
-    }
-  }
-
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
-    Self {
-      satellite_system: msg.satellite_system,
-    }
-  }
-}
-
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavSignalDescriptor {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Satellite signal descriptor as defined in RINEX 3.05
-    /// Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-    /// (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-    /// Satellite system to determine a unique identifier
-    pub signal_descriptor: u8,
-
-}
-
-impl TypeSatnavSignalDescriptor {
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1C: u8 = 0;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1S: u8 = 1;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1L: u8 = 2;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1X: u8 = 3;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1P: u8 = 4;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1W: u8 = 5;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1N: u8 = 6;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2C: u8 = 7;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2D: u8 = 8;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2S: u8 = 9;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2L: u8 = 10;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2X: u8 = 11;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2P: u8 = 12;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2W: u8 = 13;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2N: u8 = 14;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5I: u8 = 15;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Q: u8 = 16;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5X: u8 = 17;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4A: u8 = 18;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4B: u8 = 19;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L4X: u8 = 20;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6A: u8 = 21;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6B: u8 = 22;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6X: u8 = 23;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3I: u8 = 24;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3Q: u8 = 25;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L3X: u8 = 26;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1B: u8 = 27;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7I: u8 = 28;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Q: u8 = 29;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7X: u8 = 30;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8I: u8 = 31;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8Q: u8 = 32;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8X: u8 = 33;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6C: u8 = 34;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Z: u8 = 35;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5D: u8 = 36;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5P: u8 = 37;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5Z: u8 = 38;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6S: u8 = 39;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6L: u8 = 40;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6E: u8 = 41;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Z: u8 = 42;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2I: u8 = 43;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Q: u8 = 44;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1D: u8 = 45;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7D: u8 = 46;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7P: u8 = 47;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L7Z: u8 = 48;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8D: u8 = 49;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L8P: u8 = 50;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6I: u8 = 51;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6Q: u8 = 52;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6D: u8 = 53;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L6P: u8 = 54;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5A: u8 = 55;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5B: u8 = 56;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L5C: u8 = 57;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9A: u8 = 58;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9B: u8 = 59;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9C: u8 = 60;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L9X: u8 = 61;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1Y: u8 = 62;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L1M: u8 = 63;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2Y: u8 = 64;
-
-    /// See RINEX 3.05 Table A23
-    pub const ASPN23_TYPE_SATNAV_SIGNAL_DESCRIPTOR_SIGNAL_DESCRIPTOR_L2M: u8 = 65;
-
-}
-
-
-impl Default for TypeSatnavSignalDescriptor {
-  fn default() -> Self {
-    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::TypeSatnavSignalDescriptor::default())
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavSignalDescriptor {
-  type RmwMsg = super::msg::rmw::TypeSatnavSignalDescriptor;
-
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
-    match msg_cow {
-      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
-        signal_descriptor: msg.signal_descriptor,
-      }),
-      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
-      signal_descriptor: msg.signal_descriptor,
-      })
-    }
-  }
-
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
-    Self {
-      signal_descriptor: msg.signal_descriptor,
     }
   }
 }
@@ -3002,7 +3032,7 @@ impl rosidl_runtime_rs::Message for MetadataImu {
         mounting: super::msg::TypeMounting::into_rmw_message(std::borrow::Cow::Owned(msg.mounting)).into_owned(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
         info: super::msg::TypeMetadataheader::into_rmw_message(std::borrow::Cow::Borrowed(&msg.info)).into_owned(),
@@ -3022,9 +3052,7 @@ impl rosidl_runtime_rs::Message for MetadataImu {
       mounting: super::msg::TypeMounting::from_rmw_message(msg.mounting),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
     }
   }
 }
@@ -3333,8 +3361,8 @@ impl rosidl_runtime_rs::Message for MetadataMagneticField {
         time_of_validity: super::msg::TypeTimestamp::into_rmw_message(std::borrow::Cow::Owned(msg.time_of_validity)).into_owned(),
         mounting: super::msg::TypeMounting::into_rmw_message(std::borrow::Cow::Owned(msg.mounting)).into_owned(),
         num_meas: msg.num_meas,
-        k: msg.k.into(),
-        b: msg.b.into(),
+        k: msg.k.as_slice().into(),
+        b: msg.b.as_slice().into(),
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
         info: super::msg::TypeMetadataheader::into_rmw_message(std::borrow::Cow::Borrowed(&msg.info)).into_owned(),
@@ -3353,12 +3381,8 @@ impl rosidl_runtime_rs::Message for MetadataMagneticField {
       time_of_validity: super::msg::TypeTimestamp::from_rmw_message(msg.time_of_validity),
       mounting: super::msg::TypeMounting::from_rmw_message(msg.mounting),
       num_meas: msg.num_meas,
-      k: msg.k
-          .into_iter()
-          .collect(),
-      b: msg.b
-          .into_iter()
-          .collect(),
+      k: msg.k.into(),
+      b: msg.b.into(),
     }
   }
 }
@@ -3641,7 +3665,7 @@ impl rosidl_runtime_rs::Message for MeasurementTdoa1Tx2Rx {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -3677,9 +3701,7 @@ impl rosidl_runtime_rs::Message for MeasurementTdoa1Tx2Rx {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -3778,7 +3800,7 @@ impl rosidl_runtime_rs::Message for MeasurementTdoa2Tx1Rx {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -3814,9 +3836,7 @@ impl rosidl_runtime_rs::Message for MeasurementTdoa2Tx1Rx {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -3913,7 +3933,7 @@ impl rosidl_runtime_rs::Message for MeasurementAccumulatedDistanceTraveled {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -3947,9 +3967,7 @@ impl rosidl_runtime_rs::Message for MeasurementAccumulatedDistanceTraveled {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4061,7 +4079,7 @@ impl rosidl_runtime_rs::Message for MeasurementAltitude {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4095,9 +4113,7 @@ impl rosidl_runtime_rs::Message for MeasurementAltitude {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4218,7 +4234,7 @@ impl rosidl_runtime_rs::Message for MeasurementAngularVelocity {
         covariance: msg.covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4254,9 +4270,7 @@ impl rosidl_runtime_rs::Message for MeasurementAngularVelocity {
       covariance: msg.covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4357,7 +4371,7 @@ impl rosidl_runtime_rs::Message for MeasurementAngularVelocity1D {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4391,9 +4405,7 @@ impl rosidl_runtime_rs::Message for MeasurementAngularVelocity1D {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4505,7 +4517,7 @@ impl rosidl_runtime_rs::Message for MeasurementAttitude2D {
         covariance: msg.covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4539,9 +4551,7 @@ impl rosidl_runtime_rs::Message for MeasurementAttitude2D {
       covariance: msg.covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4661,7 +4671,7 @@ impl rosidl_runtime_rs::Message for MeasurementAttitude3D {
         tilt_error_covariance: msg.tilt_error_covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4695,9 +4705,7 @@ impl rosidl_runtime_rs::Message for MeasurementAttitude3D {
       tilt_error_covariance: msg.tilt_error_covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4785,7 +4793,7 @@ impl rosidl_runtime_rs::Message for MeasurementBarometer {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4817,9 +4825,7 @@ impl rosidl_runtime_rs::Message for MeasurementBarometer {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -4953,10 +4959,10 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaPosition {
         term1: msg.term1,
         term2: msg.term2,
         term3: msg.term3,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -4995,14 +5001,10 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaPosition {
       term1: msg.term1,
       term2: msg.term2,
       term3: msg.term3,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -5097,7 +5099,7 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaRange {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -5131,9 +5133,7 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaRange {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -5240,7 +5240,7 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaRangeToPoint {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -5276,9 +5276,7 @@ impl rosidl_runtime_rs::Message for MeasurementDeltaRangeToPoint {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -5546,7 +5544,7 @@ impl rosidl_runtime_rs::Message for MeasurementDirectionOfMotion2D {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -5580,9 +5578,7 @@ impl rosidl_runtime_rs::Message for MeasurementDirectionOfMotion2D {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -5700,7 +5696,7 @@ impl rosidl_runtime_rs::Message for MeasurementDirectionOfMotion3D {
         covariance: msg.covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -5736,9 +5732,7 @@ impl rosidl_runtime_rs::Message for MeasurementDirectionOfMotion3D {
       covariance: msg.covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -5875,7 +5869,7 @@ impl rosidl_runtime_rs::Message for MeasurementFrequencyDifference {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -5913,9 +5907,7 @@ impl rosidl_runtime_rs::Message for MeasurementFrequencyDifference {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6025,7 +6017,7 @@ impl rosidl_runtime_rs::Message for MeasurementHeading {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6059,9 +6051,7 @@ impl rosidl_runtime_rs::Message for MeasurementHeading {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6223,10 +6213,10 @@ impl rosidl_runtime_rs::Message for MeasurementImage {
         is_bigendian: msg.is_bigendian,
         image_type: msg.image_type,
         image_data_length: msg.image_data_length,
-        image_data: msg.image_data.into(),
+        image_data: msg.image_data.as_slice().into(),
         camera_model: msg.camera_model,
         num_model_coefficients: msg.num_model_coefficients,
-        model_coefficients: msg.model_coefficients.into(),
+        model_coefficients: msg.model_coefficients.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6263,14 +6253,10 @@ impl rosidl_runtime_rs::Message for MeasurementImage {
       is_bigendian: msg.is_bigendian,
       image_type: msg.image_type,
       image_data_length: msg.image_data_length,
-      image_data: msg.image_data
-          .into_iter()
-          .collect(),
+      image_data: msg.image_data.into(),
       camera_model: msg.camera_model,
       num_model_coefficients: msg.num_model_coefficients,
-      model_coefficients: msg.model_coefficients
-          .into_iter()
-          .collect(),
+      model_coefficients: msg.model_coefficients.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6372,10 +6358,10 @@ impl rosidl_runtime_rs::Message for MeasurementMagneticField {
         x_field_strength: msg.x_field_strength,
         y_field_strength: msg.y_field_strength,
         z_field_strength: msg.z_field_strength,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6410,14 +6396,10 @@ impl rosidl_runtime_rs::Message for MeasurementMagneticField {
       x_field_strength: msg.x_field_strength,
       y_field_strength: msg.y_field_strength,
       z_field_strength: msg.z_field_strength,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6505,7 +6487,7 @@ impl rosidl_runtime_rs::Message for MeasurementMagneticFieldMagnitude {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6537,9 +6519,7 @@ impl rosidl_runtime_rs::Message for MeasurementMagneticFieldMagnitude {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6660,10 +6640,10 @@ impl rosidl_runtime_rs::Message for MeasurementPosition {
         term2: msg.term2,
         term3: msg.term3,
         num_meas: msg.num_meas,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6700,14 +6680,10 @@ impl rosidl_runtime_rs::Message for MeasurementPosition {
       term2: msg.term2,
       term3: msg.term3,
       num_meas: msg.num_meas,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -6842,7 +6818,7 @@ impl rosidl_runtime_rs::Message for MeasurementPositionAttitude {
         covariance: msg.covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -6882,9 +6858,7 @@ impl rosidl_runtime_rs::Message for MeasurementPositionAttitude {
       covariance: msg.covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -7058,10 +7032,10 @@ impl rosidl_runtime_rs::Message for MeasurementPositionVelocityAttitude {
         v3: msg.v3,
         quaternion: msg.quaternion,
         num_meas: msg.num_meas,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -7106,14 +7080,10 @@ impl rosidl_runtime_rs::Message for MeasurementPositionVelocityAttitude {
       v3: msg.v3,
       quaternion: msg.quaternion,
       num_meas: msg.num_meas,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -7208,7 +7178,7 @@ impl rosidl_runtime_rs::Message for MeasurementRangeRateToPoint {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -7242,9 +7212,7 @@ impl rosidl_runtime_rs::Message for MeasurementRangeRateToPoint {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -7339,7 +7307,7 @@ impl rosidl_runtime_rs::Message for MeasurementRangeToPoint {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -7373,9 +7341,7 @@ impl rosidl_runtime_rs::Message for MeasurementRangeToPoint {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -7589,7 +7555,7 @@ impl rosidl_runtime_rs::Message for MeasurementSatnavSubframe {
         satellite_system: super::msg::TypeSatnavSatelliteSystem::into_rmw_message(std::borrow::Cow::Owned(msg.satellite_system)).into_owned(),
         freq_slot_id: msg.freq_slot_id,
         num_bytes: msg.num_bytes,
-        data_vector: msg.data_vector.into(),
+        data_vector: msg.data_vector.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -7623,9 +7589,7 @@ impl rosidl_runtime_rs::Message for MeasurementSatnavSubframe {
       satellite_system: super::msg::TypeSatnavSatelliteSystem::from_rmw_message(msg.satellite_system),
       freq_slot_id: msg.freq_slot_id,
       num_bytes: msg.num_bytes,
-      data_vector: msg.data_vector
-          .into_iter()
-          .collect(),
+      data_vector: msg.data_vector.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -7871,7 +7835,7 @@ impl rosidl_runtime_rs::Message for MeasurementSpecificForce1D {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -7905,9 +7869,7 @@ impl rosidl_runtime_rs::Message for MeasurementSpecificForce1D {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8014,7 +7976,7 @@ impl rosidl_runtime_rs::Message for MeasurementSpeed {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8048,9 +8010,7 @@ impl rosidl_runtime_rs::Message for MeasurementSpeed {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8138,7 +8098,7 @@ impl rosidl_runtime_rs::Message for MeasurementTemperature {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8170,9 +8130,7 @@ impl rosidl_runtime_rs::Message for MeasurementTemperature {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8332,14 +8290,14 @@ impl rosidl_runtime_rs::Message for MeasurementTime {
         time_of_validity: super::msg::TypeTimestamp::into_rmw_message(std::borrow::Cow::Owned(msg.time_of_validity)).into_owned(),
         time_of_validity_attosec: msg.time_of_validity_attosec,
         num_obs: msg.num_obs,
-        clock_id: msg.clock_id.into(),
-        elapsed_nsec: msg.elapsed_nsec.into(),
-        elapsed_attosec: msg.elapsed_attosec.into(),
+        clock_id: msg.clock_id.as_slice().into(),
+        elapsed_nsec: msg.elapsed_nsec.as_slice().into(),
+        elapsed_attosec: msg.elapsed_attosec.as_slice().into(),
         digits_of_precision: msg.digits_of_precision,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8374,24 +8332,14 @@ impl rosidl_runtime_rs::Message for MeasurementTime {
       time_of_validity: super::msg::TypeTimestamp::from_rmw_message(msg.time_of_validity),
       time_of_validity_attosec: msg.time_of_validity_attosec,
       num_obs: msg.num_obs,
-      clock_id: msg.clock_id
-          .into_iter()
-          .collect(),
-      elapsed_nsec: msg.elapsed_nsec
-          .into_iter()
-          .collect(),
-      elapsed_attosec: msg.elapsed_attosec
-          .into_iter()
-          .collect(),
+      clock_id: msg.clock_id.into(),
+      elapsed_nsec: msg.elapsed_nsec.into(),
+      elapsed_attosec: msg.elapsed_attosec.into(),
       digits_of_precision: msg.digits_of_precision,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8561,7 +8509,7 @@ impl rosidl_runtime_rs::Message for MeasurementTimeDifference {
         variance: msg.variance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8603,9 +8551,7 @@ impl rosidl_runtime_rs::Message for MeasurementTimeDifference {
       variance: msg.variance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8787,7 +8733,7 @@ impl rosidl_runtime_rs::Message for MeasurementTimeFrequencyDifference {
         covariance: msg.covariance,
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8831,9 +8777,7 @@ impl rosidl_runtime_rs::Message for MeasurementTimeFrequencyDifference {
       covariance: msg.covariance,
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()
@@ -8959,10 +8903,10 @@ impl rosidl_runtime_rs::Message for MeasurementVelocity {
         y: msg.y,
         z: msg.z,
         num_meas: msg.num_meas,
-        covariance: msg.covariance.into(),
+        covariance: msg.covariance.as_slice().into(),
         error_model: msg.error_model,
         num_error_model_params: msg.num_error_model_params,
-        error_model_params: msg.error_model_params.into(),
+        error_model_params: msg.error_model_params.as_slice().into(),
         num_integrity: msg.num_integrity,
         integrity: msg.integrity
           .into_iter()
@@ -8999,14 +8943,10 @@ impl rosidl_runtime_rs::Message for MeasurementVelocity {
       y: msg.y,
       z: msg.z,
       num_meas: msg.num_meas,
-      covariance: msg.covariance
-          .into_iter()
-          .collect(),
+      covariance: msg.covariance.into(),
       error_model: msg.error_model,
       num_error_model_params: msg.num_error_model_params,
-      error_model_params: msg.error_model_params
-          .into_iter()
-          .collect(),
+      error_model_params: msg.error_model_params.into(),
       num_integrity: msg.num_integrity,
       integrity: msg.integrity
           .into_iter()

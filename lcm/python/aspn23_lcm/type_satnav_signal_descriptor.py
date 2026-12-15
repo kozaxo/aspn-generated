@@ -12,7 +12,10 @@ from io import BytesIO
 import struct
 
 class type_satnav_signal_descriptor(object):
-    """ Satellite signal descriptor as defined in RINEX 3.05 """
+    """
+    Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+    systems
+    """
 
     __slots__ = ["icd_type_satnav_signal_descriptor", "signal_descriptor"]
 
@@ -152,6 +155,14 @@ class type_satnav_signal_descriptor(object):
     """ See RINEX 3.05 Table A23 """
     SIGNAL_DESCRIPTOR_L2M = 65
     """ See RINEX 3.05 Table A23 """
+    SIGNAL_DESCRIPTOR_LEO_UHF = 66
+    """ LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz) """
+    SIGNAL_DESCRIPTOR_LEO_L = 67
+    """ LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz) """
+    SIGNAL_DESCRIPTOR_LEO_S = 68
+    """ LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz) """
+    SIGNAL_DESCRIPTOR_LEO_KU = 69
+    """ LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz) """
 
     def __init__(self):
         self.icd_type_satnav_signal_descriptor = 0
@@ -163,8 +174,9 @@ class type_satnav_signal_descriptor(object):
         self.signal_descriptor = 0
         """
         Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-        (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-        Satellite system to determine a unique identifier
+        (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+        systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+        to determine a unique identifier
         LCM Type: int8_t
         """
 

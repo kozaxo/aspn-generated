@@ -1,20 +1,20 @@
 // generated from rosidl_generator_c/resource/idl__functions.h.em
-// with input from
-// aspn23_ros_interfaces:msg/MeasurementMagneticFieldMagnitude.idl generated
-// code does not contain a copyright notice
+// with input from aspn23_ros_interfaces:msg/MeasurementMagneticFieldMagnitude.idl
+// generated code does not contain a copyright notice
 
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__FUNCTIONS_H_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__FUNCTIONS_H_
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stdbool.h>
 #include <stdlib.h>
 
-#include "aspn23_ros_interfaces/msg/rosidl_generator_c__visibility_control.h"
 #include "rosidl_runtime_c/visibility_control.h"
+#include "aspn23_ros_interfaces/msg/rosidl_generator_c__visibility_control.h"
 
 #include "aspn23_ros_interfaces/msg/detail/measurement_magnetic_field_magnitude__struct.h"
 
@@ -31,17 +31,17 @@ extern "C" {
  * to allocate and initialize the message.
  * \return true if initialization was successful, otherwise false
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__init(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__init(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * msg);
 
 /// Finalize msg/MeasurementMagneticFieldMagnitude message.
 /**
  * \param[in,out] msg The allocated message pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__fini(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__fini(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * msg);
 
 /// Create msg/MeasurementMagneticFieldMagnitude message.
 /**
@@ -52,8 +52,8 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__fini(
  * otherwise NULL
  */
 ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__create();
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__create();
 
 /// Destroy msg/MeasurementMagneticFieldMagnitude message.
 /**
@@ -62,9 +62,9 @@ ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
  * and frees the memory of the message.
  * \param[in,out] msg The allocated message pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__destroy(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *msg);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__destroy(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * msg);
 
 /// Check for msg/MeasurementMagneticFieldMagnitude message equality.
 /**
@@ -72,10 +72,9 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__destroy(
  * \param[in] rhs The message on the right hand size of the equality operator.
  * \return true if messages are equal, otherwise false.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *rhs);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__are_equal(const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * lhs, const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * rhs);
 
 /// Copy a msg/MeasurementMagneticFieldMagnitude message.
 /**
@@ -88,10 +87,11 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__are_equal(
  * \return true if successful, or false if either pointer is null
  *   or memory allocation fails.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
 aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__copy(
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *input,
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude *output);
+  const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * input,
+  aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude * output);
 
 /// Initialize array of msg/MeasurementMagneticFieldMagnitude messages.
 /**
@@ -104,11 +104,9 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__copy(
  * If the array pointer is valid and the size is zero it is guaranteed
  # to return true.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__init(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *array,
-    size_t size);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__init(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * array, size_t size);
 
 /// Finalize array of msg/MeasurementMagneticFieldMagnitude messages.
 /**
@@ -118,10 +116,9 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__init(
  * elements.
  * \param[in,out] array The initialized array pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__fini(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *array);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__fini(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * array);
 
 /// Create array of msg/MeasurementMagneticFieldMagnitude messages.
 /**
@@ -131,9 +128,8 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__fini(
  * \return The pointer to the initialized array if successful, otherwise NULL
  */
 ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence *
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__create(
-        size_t size);
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence *
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__create(size_t size);
 
 /// Destroy array of msg/MeasurementMagneticFieldMagnitude messages.
 /**
@@ -143,24 +139,19 @@ ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
  * and frees the memory of the array.
  * \param[in,out] array The initialized array pointer.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces void
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__destroy(
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *array);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+void
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__destroy(aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * array);
 
 /// Check for msg/MeasurementMagneticFieldMagnitude message array equality.
 /**
- * \param[in] lhs The message array on the left hand size of the equality
- * operator. \param[in] rhs The message array on the right hand size of the
- * equality operator. \return true if message arrays are equal in size and
- * content, otherwise false.
+ * \param[in] lhs The message array on the left hand size of the equality operator.
+ * \param[in] rhs The message array on the right hand size of the equality operator.
+ * \return true if message arrays are equal in size and content, otherwise false.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
-aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *lhs,
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *rhs);
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
+aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__are_equal(const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * lhs, const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * rhs);
 
 /// Copy an array of msg/MeasurementMagneticFieldMagnitude messages.
 /**
@@ -173,15 +164,14 @@ aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__are_equ
  * \return true if successful, or false if either pointer
  *   is null or memory allocation fails.
  */
-ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces bool
+ROSIDL_GENERATOR_C_PUBLIC_aspn23_ros_interfaces
+bool
 aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence__copy(
-    const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *input,
-    aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence
-        *output);
+  const aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * input,
+  aspn23_ros_interfaces__msg__MeasurementMagneticFieldMagnitude__Sequence * output);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__FUNCTIONS_H_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_MAGNETIC_FIELD_MAGNITUDE__FUNCTIONS_H_

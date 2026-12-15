@@ -4,9 +4,9 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION3_D_TO_POINT_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION3_D_TO_POINT_HPP_
 
-#include "aspn23_ros_interfaces/msg/detail/type_direction3_d_to_point__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_direction3_d_to_point__struct.hpp"
+#include "aspn23_ros_interfaces/msg/detail/type_direction3_d_to_point__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_direction3_d_to_point__traits.hpp"
 #include "aspn23_ros_interfaces/msg/detail/type_direction3_d_to_point__type_support.hpp"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION3_D_TO_POINT_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__TYPE_DIRECTION3_D_TO_POINT_HPP_

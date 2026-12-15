@@ -10,14 +10,16 @@
 
 #include "rcutils/allocator.h"
 
+
 // Include directives for member types
 // Member `info`
 #include "aspn23_ros_interfaces/msg/detail/type_metadataheader__functions.h"
 // Member `time_of_validity`
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__functions.h"
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *msg) {
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * msg)
+{
   if (!msg) {
     return false;
   }
@@ -27,8 +29,7 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(
     return false;
   }
   // time_of_validity
-  if (!aspn23_ros_interfaces__msg__TypeTimestamp__init(
-          &msg->time_of_validity)) {
+  if (!aspn23_ros_interfaces__msg__TypeTimestamp__init(&msg->time_of_validity)) {
     aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(msg);
     return false;
   }
@@ -51,8 +52,9 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *msg) {
+void
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * msg)
+{
   if (!msg) {
     return;
   }
@@ -78,20 +80,22 @@ void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(
   // beta_3
 }
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__are_equal(
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *lhs,
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *rhs) {
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__are_equal(const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * lhs, const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
   // info
   if (!aspn23_ros_interfaces__msg__TypeMetadataheader__are_equal(
-          &(lhs->info), &(rhs->info))) {
+      &(lhs->info), &(rhs->info)))
+  {
     return false;
   }
   // time_of_validity
   if (!aspn23_ros_interfaces__msg__TypeTimestamp__are_equal(
-          &(lhs->time_of_validity), &(rhs->time_of_validity))) {
+      &(lhs->time_of_validity), &(rhs->time_of_validity)))
+  {
     return false;
   }
   // a_0
@@ -161,20 +165,24 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__are_equal(
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__copy(
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *input,
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *output) {
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__copy(
+  const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * input,
+  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * output)
+{
   if (!input || !output) {
     return false;
   }
   // info
-  if (!aspn23_ros_interfaces__msg__TypeMetadataheader__copy(&(input->info),
-                                                            &(output->info))) {
+  if (!aspn23_ros_interfaces__msg__TypeMetadataheader__copy(
+      &(input->info), &(output->info)))
+  {
     return false;
   }
   // time_of_validity
   if (!aspn23_ros_interfaces__msg__TypeTimestamp__copy(
-          &(input->time_of_validity), &(output->time_of_validity))) {
+      &(input->time_of_validity), &(output->time_of_validity)))
+  {
     return false;
   }
   // a_0
@@ -213,20 +221,15 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__copy(
 }
 
 aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *
-aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__create() {
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__create()
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *msg =
-      (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters),
-              allocator.state);
+  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * msg = (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters), allocator.state);
   if (!msg) {
     return NULL;
   }
-  memset(msg, 0,
-         sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters));
-  bool success =
-      aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(msg);
+  memset(msg, 0, sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters));
+  bool success = aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(msg);
   if (!success) {
     allocator.deallocate(msg, allocator.state);
     return NULL;
@@ -234,8 +237,9 @@ aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__create() {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__destroy(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *msg) {
+void
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__destroy(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(msg);
@@ -243,42 +247,33 @@ void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__init(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *array,
-    size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__init(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *data = NULL;
+  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)
-            allocator.zero_allocate(
-                size,
-                sizeof(
-                    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters),
-                allocator.state);
+    data = (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(
-              &data[i]);
+      bool success = aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
-        aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(
-            &data[i - 1]);
+        aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(&data[i - 1]);
       }
       allocator.deallocate(data, allocator.state);
       return false;
@@ -290,8 +285,9 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -302,8 +298,7 @@ void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(
     assert(array->capacity > 0);
     // finalize all array elements
     for (size_t i = 0; i < array->capacity; ++i) {
-      aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(
-          &array->data[i]);
+      aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(&array->data[i]);
     }
     allocator.deallocate(array->data, allocator.state);
     array->data = NULL;
@@ -317,21 +312,14 @@ void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *
-aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__create(
-    size_t size) {
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *array =
-      (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *)
-          allocator.allocate(
-              sizeof(
-                  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * array = (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__init(
-          array, size);
+  bool success = aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -339,21 +327,19 @@ aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__create(
   return array;
 }
 
-void aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__destroy(
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__destroy(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(
-        array);
+    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__fini(array);
   }
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence
-        *lhs,
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence
-        *rhs) {
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__are_equal(const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * lhs, const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -361,30 +347,28 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__are_equ
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__copy(
-    const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence
-        *input,
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence
-        *output) {
+bool
+aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__copy(
+  const aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * input,
+  aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
     const size_t allocation_size =
-        input->size *
-        sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters);
+      input->size * sizeof(aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *data =
-        (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)allocator
-            .reallocate(output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters * data =
+      (aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -392,14 +376,12 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
-          aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(
-              &output->data[i]);
+        for (; i-- > output->capacity; ) {
+          aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__fini(&output->data[i]);
         }
         return false;
       }
@@ -409,7 +391,8 @@ bool aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__MetadataGpsIonoUtcParameters__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

@@ -4,9 +4,9 @@
 #ifndef ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TEMPERATURE_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TEMPERATURE_HPP_
 
-#include "aspn23_ros_interfaces/msg/detail/measurement_temperature__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_temperature__struct.hpp"
+#include "aspn23_ros_interfaces/msg/detail/measurement_temperature__builder.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_temperature__traits.hpp"
 #include "aspn23_ros_interfaces/msg/detail/measurement_temperature__type_support.hpp"
 
-#endif // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TEMPERATURE_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__MEASUREMENT_TEMPERATURE_HPP_

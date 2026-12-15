@@ -1,9 +1,9 @@
 // generated from rosidl_generator_cpp/resource/idl__traits.hpp.em
-// with input from
-// aspn23_ros_interfaces:msg/MeasurementTimeFrequencyDifference.idl generated
-// code does not contain a copyright notice
+// with input from aspn23_ros_interfaces:msg/MeasurementTimeFrequencyDifference.idl
+// generated code does not contain a copyright notice
 
 // IWYU pragma: private, include "aspn23_ros_interfaces/msg/measurement_time_frequency_difference.hpp"
+
 
 #ifndef ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_TIME_FREQUENCY_DIFFERENCE__TRAITS_HPP_
 #define ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_TIME_FREQUENCY_DIFFERENCE__TRAITS_HPP_
@@ -25,12 +25,16 @@
 // Member 'integrity'
 #include "aspn23_ros_interfaces/msg/detail/type_integrity__traits.hpp"
 
-namespace aspn23_ros_interfaces {
+namespace aspn23_ros_interfaces
+{
 
-namespace msg {
+namespace msg
+{
 
-inline void to_flow_style_yaml(const MeasurementTimeFrequencyDifference &msg,
-                               std::ostream &out) {
+inline void to_flow_style_yaml(
+  const MeasurementTimeFrequencyDifference & msg,
+  std::ostream & out)
+{
   out << "{";
   // member: header
   {
@@ -169,10 +173,12 @@ inline void to_flow_style_yaml(const MeasurementTimeFrequencyDifference &msg,
     }
   }
   out << "}";
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline void to_block_style_yaml(const MeasurementTimeFrequencyDifference &msg,
-                                std::ostream &out, size_t indentation = 0) {
+inline void to_block_style_yaml(
+  const MeasurementTimeFrequencyDifference & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   // member: header
   {
     if (indentation > 0) {
@@ -349,10 +355,10 @@ inline void to_block_style_yaml(const MeasurementTimeFrequencyDifference &msg,
       }
     }
   }
-} // NOLINT(readability/fn_size)
+}  // NOLINT(readability/fn_size)
 
-inline std::string to_yaml(const MeasurementTimeFrequencyDifference &msg,
-                           bool use_flow_style = false) {
+inline std::string to_yaml(const MeasurementTimeFrequencyDifference & msg, bool use_flow_style = false)
+{
   std::ostringstream out;
   if (use_flow_style) {
     to_flow_style_yaml(msg, out);
@@ -362,52 +368,51 @@ inline std::string to_yaml(const MeasurementTimeFrequencyDifference &msg,
   return out.str();
 }
 
-} // namespace msg
+}  // namespace msg
 
-} // namespace aspn23_ros_interfaces
+}  // namespace aspn23_ros_interfaces
 
-namespace rosidl_generator_traits {
+namespace rosidl_generator_traits
+{
 
 [[deprecated("use aspn23_ros_interfaces::msg::to_block_style_yaml() instead")]]
 inline void to_yaml(
-    const aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference &msg,
-    std::ostream &out, size_t indentation = 0) {
+  const aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference & msg,
+  std::ostream & out, size_t indentation = 0)
+{
   aspn23_ros_interfaces::msg::to_block_style_yaml(msg, out, indentation);
 }
 
 [[deprecated("use aspn23_ros_interfaces::msg::to_yaml() instead")]]
-inline std::string to_yaml(
-    const aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference &msg) {
+inline std::string to_yaml(const aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference & msg)
+{
   return aspn23_ros_interfaces::msg::to_yaml(msg);
 }
 
-template <>
-inline const char *
-data_type<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>() {
+template<>
+inline const char * data_type<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>()
+{
   return "aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference";
 }
 
-template <>
-inline const char *
-name<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>() {
+template<>
+inline const char * name<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>()
+{
   return "aspn23_ros_interfaces/msg/MeasurementTimeFrequencyDifference";
 }
 
-template <>
-struct has_fixed_size<
-    aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
-    : std::integral_constant<bool, false> {};
+template<>
+struct has_fixed_size<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
+  : std::integral_constant<bool, false> {};
 
-template <>
-struct has_bounded_size<
-    aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
-    : std::integral_constant<bool, false> {};
+template<>
+struct has_bounded_size<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
+  : std::integral_constant<bool, false> {};
 
-template <>
-struct is_message<
-    aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
-    : std::true_type {};
+template<>
+struct is_message<aspn23_ros_interfaces::msg::MeasurementTimeFrequencyDifference>
+  : std::true_type {};
 
-} // namespace rosidl_generator_traits
+}  // namespace rosidl_generator_traits
 
-#endif // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_TIME_FREQUENCY_DIFFERENCE__TRAITS_HPP_
+#endif  // ASPN23_ROS_INTERFACES__MSG__DETAIL__MEASUREMENT_TIME_FREQUENCY_DIFFERENCE__TRAITS_HPP_

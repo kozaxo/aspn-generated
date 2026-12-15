@@ -15,7 +15,8 @@ import java.util.*;
 import lcm.lcm.*;
  
 /**
- * Satellite signal descriptor as defined in RINEX 3.05
+ * Satellite signal descriptor as defined in RINEX 3.05, or a downlink band for LEO satellite
+ * systems
  */
 public final class type_satnav_signal_descriptor implements lcm.lcm.LCMEncodable
 {
@@ -26,8 +27,9 @@ public final class type_satnav_signal_descriptor implements lcm.lcm.LCMEncodable
 
     /**
      * Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
-     * (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
-     * Satellite system to determine a unique identifier
+     * (https://files.igs.org/pub/data/format/rinex305.pdf), or a LEO_ downlink band for LEO satellite
+     * systems, which have no RINEX Observation Code. The descriptor must be paired with Satellite system
+     * to determine a unique identifier
      */
     public byte signal_descriptor;
 
@@ -303,6 +305,22 @@ public final class type_satnav_signal_descriptor implements lcm.lcm.LCMEncodable
      * See RINEX 3.05 Table A23
      */
     public static final byte SIGNAL_DESCRIPTOR_L2M = (byte) 65;
+    /**
+     * LEO UHF downlink (e.g., ORBCOMM, 137-138 MHz)
+     */
+    public static final byte SIGNAL_DESCRIPTOR_LEO_UHF = (byte) 66;
+    /**
+     * LEO L-band downlink (e.g., Iridium, 1616-1626.5 MHz)
+     */
+    public static final byte SIGNAL_DESCRIPTOR_LEO_L = (byte) 67;
+    /**
+     * LEO S-band downlink (e.g., Globalstar, 2483.5-2500 MHz)
+     */
+    public static final byte SIGNAL_DESCRIPTOR_LEO_S = (byte) 68;
+    /**
+     * LEO Ku-band downlink (e.g., Starlink, OneWeb, Kuiper, Qianfan, 10.7-12.7 GHz)
+     */
+    public static final byte SIGNAL_DESCRIPTOR_LEO_KU = (byte) 69;
 
     static {
         LCM_FINGERPRINT = _hashRecursive(new ArrayList<Class<?>>());

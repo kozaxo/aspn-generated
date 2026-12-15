@@ -10,8 +10,10 @@
 
 #include "rcutils/allocator.h"
 
-bool aspn23_ros_interfaces__msg__TypeMounting__init(
-    aspn23_ros_interfaces__msg__TypeMounting *msg) {
+
+bool
+aspn23_ros_interfaces__msg__TypeMounting__init(aspn23_ros_interfaces__msg__TypeMounting * msg)
+{
   if (!msg) {
     return false;
   }
@@ -22,8 +24,9 @@ bool aspn23_ros_interfaces__msg__TypeMounting__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeMounting__fini(
-    aspn23_ros_interfaces__msg__TypeMounting *msg) {
+void
+aspn23_ros_interfaces__msg__TypeMounting__fini(aspn23_ros_interfaces__msg__TypeMounting * msg)
+{
   if (!msg) {
     return;
   }
@@ -33,9 +36,9 @@ void aspn23_ros_interfaces__msg__TypeMounting__fini(
   // orientation_tilt_error_covariance
 }
 
-bool aspn23_ros_interfaces__msg__TypeMounting__are_equal(
-    const aspn23_ros_interfaces__msg__TypeMounting *lhs,
-    const aspn23_ros_interfaces__msg__TypeMounting *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeMounting__are_equal(const aspn23_ros_interfaces__msg__TypeMounting * lhs, const aspn23_ros_interfaces__msg__TypeMounting * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -59,17 +62,18 @@ bool aspn23_ros_interfaces__msg__TypeMounting__are_equal(
   }
   // orientation_tilt_error_covariance
   for (size_t i = 0; i < 9; ++i) {
-    if (lhs->orientation_tilt_error_covariance[i] !=
-        rhs->orientation_tilt_error_covariance[i]) {
+    if (lhs->orientation_tilt_error_covariance[i] != rhs->orientation_tilt_error_covariance[i]) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeMounting__copy(
-    const aspn23_ros_interfaces__msg__TypeMounting *input,
-    aspn23_ros_interfaces__msg__TypeMounting *output) {
+bool
+aspn23_ros_interfaces__msg__TypeMounting__copy(
+  const aspn23_ros_interfaces__msg__TypeMounting * input,
+  aspn23_ros_interfaces__msg__TypeMounting * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -87,18 +91,16 @@ bool aspn23_ros_interfaces__msg__TypeMounting__copy(
   }
   // orientation_tilt_error_covariance
   for (size_t i = 0; i < 9; ++i) {
-    output->orientation_tilt_error_covariance[i] =
-        input->orientation_tilt_error_covariance[i];
+    output->orientation_tilt_error_covariance[i] = input->orientation_tilt_error_covariance[i];
   }
   return true;
 }
 
 aspn23_ros_interfaces__msg__TypeMounting *
-aspn23_ros_interfaces__msg__TypeMounting__create(void) {
+aspn23_ros_interfaces__msg__TypeMounting__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeMounting *msg =
-      (aspn23_ros_interfaces__msg__TypeMounting *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeMounting), allocator.state);
+  aspn23_ros_interfaces__msg__TypeMounting * msg = (aspn23_ros_interfaces__msg__TypeMounting *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeMounting), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -111,8 +113,9 @@ aspn23_ros_interfaces__msg__TypeMounting__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeMounting__destroy(
-    aspn23_ros_interfaces__msg__TypeMounting *msg) {
+void
+aspn23_ros_interfaces__msg__TypeMounting__destroy(aspn23_ros_interfaces__msg__TypeMounting * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeMounting__fini(msg);
@@ -120,18 +123,21 @@ void aspn23_ros_interfaces__msg__TypeMounting__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeMounting__Sequence *array, size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(aspn23_ros_interfaces__msg__TypeMounting__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeMounting *data = NULL;
+  aspn23_ros_interfaces__msg__TypeMounting * data = NULL;
 
   if (size) {
-    data = (aspn23_ros_interfaces__msg__TypeMounting *)allocator.zero_allocate(
-        size, sizeof(aspn23_ros_interfaces__msg__TypeMounting),
-        allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeMounting)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__TypeMounting *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeMounting), allocator.state);
     if (!data) {
       return false;
     }
@@ -144,8 +150,7 @@ bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeMounting__fini(&data[i - 1]);
       }
@@ -159,8 +164,9 @@ bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeMounting__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeMounting__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__fini(aspn23_ros_interfaces__msg__TypeMounting__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -185,17 +191,14 @@ void aspn23_ros_interfaces__msg__TypeMounting__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeMounting__Sequence *
-aspn23_ros_interfaces__msg__TypeMounting__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeMounting__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeMounting__Sequence *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeMounting__Sequence),
-          allocator.state);
+  aspn23_ros_interfaces__msg__TypeMounting__Sequence * array = (aspn23_ros_interfaces__msg__TypeMounting__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeMounting__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeMounting__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -203,8 +206,9 @@ aspn23_ros_interfaces__msg__TypeMounting__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeMounting__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeMounting__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__destroy(aspn23_ros_interfaces__msg__TypeMounting__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeMounting__Sequence__fini(array);
@@ -212,9 +216,9 @@ void aspn23_ros_interfaces__msg__TypeMounting__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeMounting__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeMounting__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeMounting__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeMounting__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -222,27 +226,31 @@ bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeMounting__are_equal(&(lhs->data[i]),
-                                                             &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeMounting__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeMounting__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeMounting__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeMounting__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeMounting__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeMounting__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeMounting)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeMounting);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeMounting);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeMounting *data =
-        (aspn23_ros_interfaces__msg__TypeMounting *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeMounting * data =
+      (aspn23_ros_interfaces__msg__TypeMounting *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -254,7 +262,7 @@ bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__copy(
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeMounting__fini(&output->data[i]);
         }
         return false;
@@ -264,8 +272,9 @@ bool aspn23_ros_interfaces__msg__TypeMounting__Sequence__copy(
   }
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeMounting__copy(&(input->data[i]),
-                                                        &(output->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeMounting__copy(
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }

@@ -10,8 +10,10 @@
 
 #include "rcutils/allocator.h"
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit *msg) {
+
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(aspn23_ros_interfaces__msg__TypeKeplerOrbit * msg)
+{
   if (!msg) {
     return false;
   }
@@ -34,8 +36,9 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit *msg) {
+void
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(aspn23_ros_interfaces__msg__TypeKeplerOrbit * msg)
+{
   if (!msg) {
     return;
   }
@@ -57,9 +60,9 @@ void aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(
   // t_oe
 }
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__are_equal(
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit *lhs,
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__are_equal(const aspn23_ros_interfaces__msg__TypeKeplerOrbit * lhs, const aspn23_ros_interfaces__msg__TypeKeplerOrbit * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -130,9 +133,11 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__are_equal(
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__copy(
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit *input,
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit *output) {
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__copy(
+  const aspn23_ros_interfaces__msg__TypeKeplerOrbit * input,
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit * output)
+{
   if (!input || !output) {
     return false;
   }
@@ -172,11 +177,10 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__copy(
 }
 
 aspn23_ros_interfaces__msg__TypeKeplerOrbit *
-aspn23_ros_interfaces__msg__TypeKeplerOrbit__create(void) {
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__create(void)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeKeplerOrbit *msg =
-      (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.allocate(
-          sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit), allocator.state);
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit * msg = (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit), allocator.state);
   if (!msg) {
     return NULL;
   }
@@ -189,8 +193,9 @@ aspn23_ros_interfaces__msg__TypeKeplerOrbit__create(void) {
   return msg;
 }
 
-void aspn23_ros_interfaces__msg__TypeKeplerOrbit__destroy(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit *msg) {
+void
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__destroy(aspn23_ros_interfaces__msg__TypeKeplerOrbit * msg)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (msg) {
     aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(msg);
@@ -198,34 +203,34 @@ void aspn23_ros_interfaces__msg__TypeKeplerOrbit__destroy(
   allocator.deallocate(msg, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__init(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *array, size_t size) {
+
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__init(aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * array, size_t size)
+{
   if (!array) {
     return false;
   }
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeKeplerOrbit *data = NULL;
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit * data = NULL;
 
   if (size) {
-    data =
-        (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.zero_allocate(
-            size, sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit),
-            allocator.state);
+    if (size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit)) {
+      return false;
+    }
+    data = (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.zero_allocate(size, sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit), allocator.state);
     if (!data) {
       return false;
     }
     // initialize all array elements
     size_t i;
     for (i = 0; i < size; ++i) {
-      bool success =
-          aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(&data[i]);
+      bool success = aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(&data[i]);
       if (!success) {
         break;
       }
     }
     if (i < size) {
-      // if initialization failed finalize the already initialized array
-      // elements
+      // if initialization failed finalize the already initialized array elements
       for (; i > 0; --i) {
         aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(&data[i - 1]);
       }
@@ -239,8 +244,9 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__init(
   return true;
 }
 
-void aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__fini(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__fini(aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * array)
+{
   if (!array) {
     return;
   }
@@ -265,18 +271,14 @@ void aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__fini(
 }
 
 aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *
-aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__create(size_t size) {
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__create(size_t size)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
-  aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *array =
-      (aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *)
-          allocator.allocate(
-              sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence),
-              allocator.state);
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * array = (aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *)allocator.allocate(sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence), allocator.state);
   if (!array) {
     return NULL;
   }
-  bool success =
-      aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__init(array, size);
+  bool success = aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__init(array, size);
   if (!success) {
     allocator.deallocate(array, allocator.state);
     return NULL;
@@ -284,8 +286,9 @@ aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__create(size_t size) {
   return array;
 }
 
-void aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__destroy(
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *array) {
+void
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__destroy(aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * array)
+{
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   if (array) {
     aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__fini(array);
@@ -293,9 +296,9 @@ void aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__destroy(
   allocator.deallocate(array, allocator.state);
 }
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__are_equal(
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *lhs,
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *rhs) {
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__are_equal(const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * lhs, const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * rhs)
+{
   if (!lhs || !rhs) {
     return false;
   }
@@ -303,27 +306,31 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__are_equal(
     return false;
   }
   for (size_t i = 0; i < lhs->size; ++i) {
-    if (!aspn23_ros_interfaces__msg__TypeKeplerOrbit__are_equal(
-            &(lhs->data[i]), &(rhs->data[i]))) {
+    if (!aspn23_ros_interfaces__msg__TypeKeplerOrbit__are_equal(&(lhs->data[i]), &(rhs->data[i]))) {
       return false;
     }
   }
   return true;
 }
 
-bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__copy(
-    const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *input,
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence *output) {
+bool
+aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__copy(
+  const aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * input,
+  aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence * output)
+{
   if (!input || !output) {
     return false;
   }
   if (output->capacity < input->size) {
+    if (input->size > SIZE_MAX / sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit)) {
+      return false;
+    }
     const size_t allocation_size =
-        input->size * sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit);
+      input->size * sizeof(aspn23_ros_interfaces__msg__TypeKeplerOrbit);
     rcutils_allocator_t allocator = rcutils_get_default_allocator();
-    aspn23_ros_interfaces__msg__TypeKeplerOrbit *data =
-        (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.reallocate(
-            output->data, allocation_size, allocator.state);
+    aspn23_ros_interfaces__msg__TypeKeplerOrbit * data =
+      (aspn23_ros_interfaces__msg__TypeKeplerOrbit *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
@@ -331,12 +338,11 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__copy(
     // to fulfill the allocation request, invalidating output->data.
     output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(
-              &output->data[i])) {
+      if (!aspn23_ros_interfaces__msg__TypeKeplerOrbit__init(&output->data[i])) {
         // If initialization of any new item fails, roll back
         // all previously initialized items. Existing items
         // in output are to be left unmodified.
-        for (; i-- > output->capacity;) {
+        for (; i-- > output->capacity; ) {
           aspn23_ros_interfaces__msg__TypeKeplerOrbit__fini(&output->data[i]);
         }
         return false;
@@ -347,7 +353,8 @@ bool aspn23_ros_interfaces__msg__TypeKeplerOrbit__Sequence__copy(
   output->size = input->size;
   for (size_t i = 0; i < input->size; ++i) {
     if (!aspn23_ros_interfaces__msg__TypeKeplerOrbit__copy(
-            &(input->data[i]), &(output->data[i]))) {
+        &(input->data[i]), &(output->data[i])))
+    {
       return false;
     }
   }
