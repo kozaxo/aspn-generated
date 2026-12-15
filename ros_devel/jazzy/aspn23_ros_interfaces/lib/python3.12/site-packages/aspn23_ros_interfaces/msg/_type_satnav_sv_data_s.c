@@ -63,7 +63,7 @@ bool aspn23_ros_interfaces__msg__type_satnav_sv_data__convert_from_py(PyObject *
       return false;
     }
     assert(PyLong_Check(field));
-    ros_message->prn = (int16_t)PyLong_AsLong(field);
+    ros_message->prn = (int32_t)PyLong_AsLong(field);
     Py_DECREF(field);
   }
   {  // satellite_system

@@ -26,11 +26,11 @@ uint64_t __aspn23_lcm_type_satnav_obs_hash_recursive(const __lcm_hash_ptr *p)
     cp.v = __aspn23_lcm_type_satnav_obs_get_hash;
     (void) cp;
 
-    uint64_t hash = (uint64_t)0xa9ab728c73458babLL
+    uint64_t hash = (uint64_t)0x25fe4cea66d583b6LL
          + __int8_t_hash_recursive(&cp)
          + __aspn23_lcm_type_satnav_satellite_system_hash_recursive(&cp)
          + __aspn23_lcm_type_satnav_signal_descriptor_hash_recursive(&cp)
-         + __int16_t_hash_recursive(&cp)
+         + __int32_t_hash_recursive(&cp)
          + __double_hash_recursive(&cp)
          + __double_hash_recursive(&cp)
          + __float_hash_recursive(&cp)
@@ -78,7 +78,7 @@ int __aspn23_lcm_type_satnav_obs_encode_array(void *buf, int offset, int maxlen,
         thislen = __aspn23_lcm_type_satnav_signal_descriptor_encode_array(buf, offset + pos, maxlen - pos, &(p[element].signal_descriptor), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
-        thislen = __int16_t_encode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
+        thislen = __int32_t_encode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
         thislen = __double_encode_array(buf, offset + pos, maxlen - pos, &(p[element].frequency), 1);
@@ -158,7 +158,7 @@ int __aspn23_lcm_type_satnav_obs_encoded_array_size(const aspn23_lcm_type_satnav
 
         size += __aspn23_lcm_type_satnav_signal_descriptor_encoded_array_size(&(p[element].signal_descriptor), 1);
 
-        size += __int16_t_encoded_array_size(&(p[element].prn), 1);
+        size += __int32_t_encoded_array_size(&(p[element].prn), 1);
 
         size += __double_encoded_array_size(&(p[element].frequency), 1);
 
@@ -216,7 +216,7 @@ int __aspn23_lcm_type_satnav_obs_decode_array(const void *buf, int offset, int m
         thislen = __aspn23_lcm_type_satnav_signal_descriptor_decode_array(buf, offset + pos, maxlen - pos, &(p[element].signal_descriptor), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
-        thislen = __int16_t_decode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
+        thislen = __int32_t_decode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
         thislen = __double_decode_array(buf, offset + pos, maxlen - pos, &(p[element].frequency), 1);
@@ -284,7 +284,7 @@ int __aspn23_lcm_type_satnav_obs_decode_array_cleanup(aspn23_lcm_type_satnav_obs
 
         __aspn23_lcm_type_satnav_signal_descriptor_decode_array_cleanup(&(p[element].signal_descriptor), 1);
 
-        __int16_t_decode_array_cleanup(&(p[element].prn), 1);
+        __int32_t_decode_array_cleanup(&(p[element].prn), 1);
 
         __double_decode_array_cleanup(&(p[element].frequency), 1);
 
@@ -355,7 +355,7 @@ int __aspn23_lcm_type_satnav_obs_clone_array(const aspn23_lcm_type_satnav_obs *p
 
         __aspn23_lcm_type_satnav_signal_descriptor_clone_array(&(p[element].signal_descriptor), &(q[element].signal_descriptor), 1);
 
-        __int16_t_clone_array(&(p[element].prn), &(q[element].prn), 1);
+        __int32_t_clone_array(&(p[element].prn), &(q[element].prn), 1);
 
         __double_clone_array(&(p[element].frequency), &(q[element].frequency), 1);
 

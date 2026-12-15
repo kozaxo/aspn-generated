@@ -27,7 +27,7 @@ module aspn23_dds {
     
     @topic
     struct TypeSatnavSvData {
-        int16 prn;
+        int32 prn;
         aspn23_dds::TypeSatnavSatelliteSystem satellite_system;
         TypeSatnavSvDataEphemerisTypeValue ephemeris_type;
         aspn23_dds::TypeSatnavTime sv_data_time;

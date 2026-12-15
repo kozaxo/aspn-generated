@@ -169,19 +169,19 @@ public:
      * @param _prn New value for member prn
      */
     eProsima_user_DllExport void prn(
-            int16_t _prn);
+            int32_t _prn);
 
     /*!
      * @brief This function returns the value of member prn
      * @return Value of member prn
      */
-    eProsima_user_DllExport int16_t prn() const;
+    eProsima_user_DllExport int32_t prn() const;
 
     /*!
      * @brief This function returns a reference to member prn
      * @return Reference to member prn
      */
-    eProsima_user_DllExport int16_t& prn();
+    eProsima_user_DllExport int32_t& prn();
 
 
     /*!
@@ -420,7 +420,7 @@ public:
 
 private:
 
-    int16_t m_prn{0};
+    int32_t m_prn{0};
     aspn23_dds::TypeSatnavSatelliteSystem m_satellite_system;
     aspn23_dds::TypeSatnavSvDataEphemerisTypeValue m_ephemeris_type{aspn23_dds::ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM};
     aspn23_dds::TypeSatnavTime m_sv_data_time;

@@ -10,7 +10,7 @@ namespace aspn23_eigen {
 
 TypeSatnavObs::TypeSatnavObs(TypeSatnavSatelliteSystem satellite_system,
                              TypeSatnavSignalDescriptor signal_descriptor,
-                             int16_t prn,
+                             int32_t prn,
                              double frequency,
                              double pseudorange,
                              float pseudorange_variance,
@@ -197,12 +197,12 @@ void TypeSatnavObs::set_signal_descriptor(TypeSatnavSignalDescriptor signal_desc
 	c_struct->signal_descriptor = *c_object;
 }
 
-int16_t TypeSatnavObs::get_prn() const {
+int32_t TypeSatnavObs::get_prn() const {
 	nullptr_check();
 	return c_struct->prn;
 }
 
-void TypeSatnavObs::set_prn(int16_t prn) {
+void TypeSatnavObs::set_prn(int32_t prn) {
 	nullptr_check();
 	c_struct->prn = prn;
 }

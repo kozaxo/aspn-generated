@@ -61,10 +61,10 @@ struct _aspn23_lcm_type_satnav_sv_data
 
     /**
      * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of
-     * this ephemeris.
+     * this ephemeris. For LEO satellite systems, the NORAD catalog number.
      * Units: none
      */
-    int16_t    prn;
+    int32_t    prn;
 
     /**
      * Description: Describes the Satellite System which was used to generate the satellite information

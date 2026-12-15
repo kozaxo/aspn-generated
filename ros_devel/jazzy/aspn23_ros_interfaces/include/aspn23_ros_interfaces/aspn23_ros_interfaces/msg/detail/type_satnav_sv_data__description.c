@@ -11,10 +11,10 @@ aspn23_ros_interfaces__msg__TypeSatnavSvData__get_type_hash(
 {
   (void)type_support;
   static rosidl_type_hash_t hash = {1, {
-      0xd8, 0x71, 0x4b, 0x62, 0x22, 0x37, 0x33, 0x49,
-      0xbe, 0x0a, 0x27, 0x92, 0xb8, 0x17, 0x58, 0xbc,
-      0x82, 0x96, 0xf9, 0xa1, 0xcb, 0x12, 0xa4, 0xb1,
-      0x0e, 0x83, 0xb7, 0xa7, 0x82, 0x8c, 0x71, 0x0c,
+      0xa1, 0xc9, 0xc7, 0xb7, 0xd0, 0x4e, 0xd4, 0xec,
+      0xd9, 0x61, 0x53, 0xf1, 0xe9, 0x68, 0x91, 0x22,
+      0xbc, 0xad, 0xc9, 0x7e, 0x4d, 0x20, 0x0a, 0x99,
+      0x73, 0xcb, 0x13, 0xa5, 0xa2, 0xea, 0x6b, 0x78,
     }};
   return &hash;
 }
@@ -23,8 +23,8 @@ aspn23_ros_interfaces__msg__TypeSatnavSvData__get_type_hash(
 #include <string.h>
 
 // Include directives for referenced types
-#include "aspn23_ros_interfaces/msg/detail/type_satnav_time__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_satnav_time__functions.h"
 
 // Hashes for external referenced types
 #ifndef NDEBUG
@@ -63,7 +63,7 @@ static rosidl_runtime_c__type_description__Field aspn23_ros_interfaces__msg__Typ
   {
     {aspn23_ros_interfaces__msg__TypeSatnavSvData__FIELD_NAME__prn, 3, 3},
     {
-      rosidl_runtime_c__type_description__FieldType__FIELD_TYPE_INT16,
+      rosidl_runtime_c__type_description__FieldType__FIELD_TYPE_INT32,
       0,
       0,
       {NULL, 0, 0},
@@ -214,9 +214,9 @@ static char toplevel_type_raw_source[] =
   "# Satellite position, velocity and clock error at a particular time epoch\n"
   "\n"
   "# Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this\n"
-  "# ephemeris.\n"
+  "# ephemeris. For LEO satellite systems, the NORAD catalog number.\n"
   "# Units: none\n"
-  "int16 prn\n"
+  "int32 prn\n"
   "\n"
   "# Description: Describes the Satellite System which was used to generate the satellite information\n"
   "# provided in this message.\n"
@@ -304,7 +304,7 @@ aspn23_ros_interfaces__msg__TypeSatnavSvData__get_individual_type_description_so
   static const rosidl_runtime_c__type_description__TypeSource source = {
     {aspn23_ros_interfaces__msg__TypeSatnavSvData__TYPE_NAME, 42, 42},
     {msg_encoding, 3, 3},
-    {toplevel_type_raw_source, 3235, 3235},
+    {toplevel_type_raw_source, 3288, 3288},
   };
   return &source;
 }

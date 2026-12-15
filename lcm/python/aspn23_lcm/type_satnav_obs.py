@@ -21,7 +21,7 @@ class type_satnav_obs(object):
 
     __slots__ = ["icd_type_satnav_obs", "satellite_system", "signal_descriptor", "prn", "frequency", "pseudorange", "pseudorange_variance", "pseudorange_rate_type", "pseudorange_rate", "pseudorange_rate_variance", "carrier_phase", "carrier_phase_variance", "c_n0", "lock_count", "iono_correction_source", "iono_correction_applied", "tropo_correction_applied", "signal_bias_correction_applied", "num_integrity", "integrity"]
 
-    __typenames__ = ["int8_t", "aspn23_lcm.type_satnav_satellite_system", "aspn23_lcm.type_satnav_signal_descriptor", "int16_t", "double", "double", "float", "int8_t", "double", "float", "double", "float", "float", "int32_t", "int8_t", "boolean", "boolean", "boolean", "int16_t", "aspn23_lcm.type_integrity"]
+    __typenames__ = ["int8_t", "aspn23_lcm.type_satnav_satellite_system", "aspn23_lcm.type_satnav_signal_descriptor", "int32_t", "double", "double", "float", "int8_t", "double", "float", "double", "float", "float", "int32_t", "int8_t", "boolean", "boolean", "boolean", "int16_t", "aspn23_lcm.type_integrity"]
 
     __dimensions__ = [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ["num_integrity"]]
 
@@ -64,9 +64,9 @@ class type_satnav_obs(object):
         self.prn = 0
         """
         Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for
-        the observables.
+        the observables. For LEO satellite systems, the NORAD catalog number.
         Units: none
-        LCM Type: int16_t
+        LCM Type: int32_t
         """
 
         self.frequency = 0.0
@@ -210,7 +210,7 @@ class type_satnav_obs(object):
         self.satellite_system._encode_one(buf)
         assert self.signal_descriptor._get_packed_fingerprint() == aspn23_lcm.type_satnav_signal_descriptor._get_packed_fingerprint()
         self.signal_descriptor._encode_one(buf)
-        buf.write(struct.pack(">hddfbdfdffibbbbh", self.prn, self.frequency, self.pseudorange, self.pseudorange_variance, self.pseudorange_rate_type, self.pseudorange_rate, self.pseudorange_rate_variance, self.carrier_phase, self.carrier_phase_variance, self.c_n0, self.lock_count, self.iono_correction_source, self.iono_correction_applied, self.tropo_correction_applied, self.signal_bias_correction_applied, self.num_integrity))
+        buf.write(struct.pack(">iddfbdfdffibbbbh", self.prn, self.frequency, self.pseudorange, self.pseudorange_variance, self.pseudorange_rate_type, self.pseudorange_rate, self.pseudorange_rate_variance, self.carrier_phase, self.carrier_phase_variance, self.c_n0, self.lock_count, self.iono_correction_source, self.iono_correction_applied, self.tropo_correction_applied, self.signal_bias_correction_applied, self.num_integrity))
         for i0 in range(self.num_integrity):
             assert self.integrity[i0]._get_packed_fingerprint() == aspn23_lcm.type_integrity._get_packed_fingerprint()
             self.integrity[i0]._encode_one(buf)
@@ -231,7 +231,7 @@ class type_satnav_obs(object):
         self.icd_type_satnav_obs = struct.unpack(">b", buf.read(1))[0]
         self.satellite_system = aspn23_lcm.type_satnav_satellite_system._decode_one(buf)
         self.signal_descriptor = aspn23_lcm.type_satnav_signal_descriptor._decode_one(buf)
-        self.prn, self.frequency, self.pseudorange, self.pseudorange_variance, self.pseudorange_rate_type, self.pseudorange_rate, self.pseudorange_rate_variance, self.carrier_phase, self.carrier_phase_variance, self.c_n0, self.lock_count, self.iono_correction_source = struct.unpack(">hddfbdfdffib", buf.read(56))
+        self.prn, self.frequency, self.pseudorange, self.pseudorange_variance, self.pseudorange_rate_type, self.pseudorange_rate, self.pseudorange_rate_variance, self.carrier_phase, self.carrier_phase_variance, self.c_n0, self.lock_count, self.iono_correction_source = struct.unpack(">iddfbdfdffib", buf.read(58))
         self.iono_correction_applied = bool(struct.unpack('b', buf.read(1))[0])
         self.tropo_correction_applied = bool(struct.unpack('b', buf.read(1))[0])
         self.signal_bias_correction_applied = bool(struct.unpack('b', buf.read(1))[0])
@@ -245,7 +245,7 @@ class type_satnav_obs(object):
     def _get_hash_recursive(parents):
         if type_satnav_obs in parents: return 0
         newparents = parents + [type_satnav_obs]
-        tmphash = (0xa9ab728c73458bab+ aspn23_lcm.type_satnav_satellite_system._get_hash_recursive(newparents)+ aspn23_lcm.type_satnav_signal_descriptor._get_hash_recursive(newparents)+ aspn23_lcm.type_integrity._get_hash_recursive(newparents)) & 0xffffffffffffffff
+        tmphash = (0x25fe4cea66d583b6+ aspn23_lcm.type_satnav_satellite_system._get_hash_recursive(newparents)+ aspn23_lcm.type_satnav_signal_descriptor._get_hash_recursive(newparents)+ aspn23_lcm.type_integrity._get_hash_recursive(newparents)) & 0xffffffffffffffff
         tmphash  = (((tmphash<<1)&0xffffffffffffffff) + (tmphash>>63)) & 0xffffffffffffffff
         return tmphash
     _packed_fingerprint = None

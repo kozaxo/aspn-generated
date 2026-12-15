@@ -14,9 +14,9 @@ TypeSatnavSatelliteSystem satellite_system
 TypeSatnavSignalDescriptor signal_descriptor
 
 # Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-# observables.
+# observables. For LEO satellite systems, the NORAD catalog number.
 # Units: none
-int16 prn
+int32 prn
 
 # Description: Center frequency of signal. For GLONASS, this should be the center frequency of the
 # frequency-shifted signal with the k value taken into account.

@@ -182,7 +182,7 @@
           {
             "name": "prn",
             "type": {
-              "type_id": 4,
+              "type_id": 6,
               "capacity": 0,
               "string_capacity": 0,
               "nested_type_name": ""
@@ -436,7 +436,7 @@
   "type_hashes": [
     {
       "type_name": "aspn23_ros_interfaces/msg/MeasurementSatnav",
-      "hash_string": "RIHS01_8f263e02f38d426a0eefc19f50af58a2c018da4bf43c7088c5e10892992e9956"
+      "hash_string": "RIHS01_2772e494959efbbf757c0058f5e51821be6480fec66f4ca1585372cfe69a4cfa"
     },
     {
       "type_name": "aspn23_ros_interfaces/msg/TypeHeader",
@@ -448,7 +448,7 @@
     },
     {
       "type_name": "aspn23_ros_interfaces/msg/TypeSatnavObs",
-      "hash_string": "RIHS01_11ee77dc848f9234c73d2a649e4345c9bc7e651478b5bf5e458b8f16aa7e6850"
+      "hash_string": "RIHS01_b8342581dca828b670f884230bdd69f9c989a513359417043d887be25a7b9a12"
     },
     {
       "type_name": "aspn23_ros_interfaces/msg/TypeSatnavSatelliteSystem",

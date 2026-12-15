@@ -5,9 +5,9 @@
 # Satellite position, velocity and clock error at a particular time epoch
 
 # Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-# ephemeris.
+# ephemeris. For LEO satellite systems, the NORAD catalog number.
 # Units: none
-int16 prn
+int32 prn
 
 # Description: Describes the Satellite System which was used to generate the satellite information
 # provided in this message.

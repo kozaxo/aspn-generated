@@ -4,6 +4,190 @@ use serde::{Deserialize, Serialize};
 
 #[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
 extern "C" {
+    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavObs() -> *const std::ffi::c_void;
+}
+
+#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
+extern "C" {
+    fn aspn23_ros_interfaces__msg__TypeSatnavObs__init(msg: *mut TypeSatnavObs) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>, size: usize) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>);
+    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavObs>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>) -> bool;
+}
+
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavObs
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[repr(C)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavObs {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Defines measurements that come from a satnav receiver tracking a single signal from a single
+    /// satellite.
+    /// Description: Enumerated field which describes the Satellite System that generated the observations.
+    /// Units: none
+    pub satellite_system: super::super::msg::rmw::TypeSatnavSatelliteSystem,
+
+    /// Description: Satellite signal descriptor as defined in RINEX 3.05
+    /// Units: none
+    pub signal_descriptor: super::super::msg::rmw::TypeSatnavSignalDescriptor,
+
+    /// Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
+    /// observables. For LEO satellite systems, the NORAD catalog number.
+    /// Units: none
+    pub prn: i32,
+
+    /// Description: Center frequency of signal. For GLONASS, this should be the center frequency of the
+    /// frequency-shifted signal with the k value taken into account.
+    /// Units: Hz
+    pub frequency: f64,
+
+    /// Description: Pseudorange measurement
+    /// Units: m
+    pub pseudorange: f64,
+
+    /// Description: Variance of pseudorange measurement noise/multipath. This value must be provided if the
+    /// pseudorange measurement is provided. Note: This is not intended to represent clock, atmospheric, or
+    /// satellite position errors.
+    /// Units: m^2
+    pub pseudorange_variance: f32,
+
+    /// Indicates the type of measurement contained in pseudorange_rate.
+    pub pseudorange_rate_type: u8,
+
+    /// Description: Measurement of the change in the pseudorange. See pseudorange_rate_type for details.
+    /// Units: Hz or m
+    pub pseudorange_rate: f64,
+
+    /// Description: Variance of pseudorange_rate noise. This value must be provided if the pseudorange_rate
+    /// measurement is provided.
+    /// Units: Hz^2 or m^2
+    pub pseudorange_rate_variance: f32,
+
+    /// Description: Carrier-phase (integrated Doppler) measurement. This measurement has an N cycle
+    /// ambiguity (where N is unknown and arbitrary integer).
+    /// Units: cycles (1 cycle = wavelength of carrier frequency)
+    pub carrier_phase: f64,
+
+    /// Description: Variance of carrier-phase noise/multipath. This value must be provided if the
+    /// carrier-phase measurement is provided. Note: This is not intended to represent clock, atmospheric,
+    /// or satellite position errors or the integer N ambiguity.
+    /// Units: cycles^2
+    pub carrier_phase_variance: f32,
+
+    /// Description: Carrier to noise density ratio. C/N0 = 10
+    /// Units: db-Hz
+    pub c_n0: f32,
+
+    /// Description: Number of observations with continuous tracking (no cycle slips). Value of -1 means
+    /// that there is no loss of lock information available. First lock_count after cycle slip has occurred
+    /// will have a value of 0. The lock_count only applies to the carrier-phase measurement.
+    /// Units: none
+    pub lock_count: i32,
+
+    /// Enumerated field which describes the source of the ionospheric delay correction.
+    pub iono_correction_source: u8,
+
+    /// Description: Identifies if the ionospheric correction has been applied to the measurement. 1 =
+    /// Applied.
+    /// Units: none
+    pub iono_correction_applied: bool,
+
+    /// Description: Identifies if the tropospheric correction has been applied to the measurement. 1 =
+    /// Applied.
+    /// Units: none
+    pub tropo_correction_applied: bool,
+
+    /// Description: Represents biases within the transmitting signal that are identified in the downlink
+    /// data, Group Delay for LNAV, and Interchannel Signal Correction (ISC) message for MNAV. This term
+    /// indicates whether the correction is known, being applied to Pseudorange Correction, and its
+    /// associated estimated error applied to the ERE. When invalid the correction and estimated error are
+    /// not known and therefore not applied. 1 = Valid.
+    /// Units: none
+    pub signal_bias_correction_applied: bool,
+
+    /// Description: Number of integrity values.
+    /// Units: none
+    pub num_integrity: u8,
+
+    /// Description: Measurement integrity. Includes the integrity method used and an integrity value (which
+    /// is to be interpreted based upon the integrity method). The intent of allowing num_integrity > 1 is
+    /// to report multiple integrity values based on multiple integrity methods.
+    /// Units: none
+    /// Note: array length is num_integrity
+    pub integrity: rosidl_runtime_rs::Sequence<super::super::msg::rmw::TypeIntegrity>,
+
+}
+
+impl TypeSatnavObs {
+    /// Instantaneous Doppler at measurement time. Units = Hz Cov. Units = Hz^2
+    pub const ASPN23_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER: u8 = 0;
+
+    /// Change in pseudorange (integrated Doppler) over a specified time interval. The interval is provided
+    /// in metadata_satnav_obs. Units = m Cov. Units = m^2
+    pub const ASPN23_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE: u8 = 1;
+
+    /// unknown source
+    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN: u8 = 0;
+
+    /// modeled using the ionospheric models in IS-GPS-200, IS-GPS-700, or IS-GPS-800
+    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED: u8 = 1;
+
+    /// measured using dual frequencies
+    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED: u8 = 2;
+
+}
+
+
+impl Default for TypeSatnavObs {
+  fn default() -> Self {
+    unsafe {
+      let mut msg = std::mem::zeroed();
+      if !aspn23_ros_interfaces__msg__TypeSatnavObs__init(&mut msg as *mut _) {
+        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavObs__init() failed");
+      }
+      msg
+    }
+  }
+}
+
+impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavObs {
+  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__init(seq as *mut _, size) }
+  }
+  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__fini(seq as *mut _) }
+  }
+  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__copy(in_seq, out_seq as *mut _) }
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavObs {
+  type RmwMsg = Self;
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
+}
+
+impl rosidl_runtime_rs::RmwMessage for TypeSatnavObs where Self: Sized {
+  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavObs";
+  fn get_type_support() -> *const std::ffi::c_void {
+    // SAFETY: No preconditions for this function.
+    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavObs() }
+  }
+}
+
+
+#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
+extern "C" {
     fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSatelliteSystem() -> *const std::ffi::c_void;
 }
 
@@ -411,6 +595,159 @@ impl rosidl_runtime_rs::RmwMessage for TypeSatnavSignalDescriptor where Self: Si
   fn get_type_support() -> *const std::ffi::c_void {
     // SAFETY: No preconditions for this function.
     unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSignalDescriptor() }
+  }
+}
+
+
+#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
+extern "C" {
+    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSvData() -> *const std::ffi::c_void;
+}
+
+#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
+extern "C" {
+    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__init(msg: *mut TypeSatnavSvData) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>, size: usize) -> bool;
+    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>);
+    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSvData>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>) -> bool;
+}
+
+// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSvData
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[repr(C)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct TypeSatnavSvData {
+    /// This code is generated via firehose.
+    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
+    /// Satellite position, velocity and clock error at a particular time epoch
+    /// Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
+    /// ephemeris. For LEO satellite systems, the NORAD catalog number.
+    /// Units: none
+    pub prn: i32,
+
+    /// Description: Describes the Satellite System which was used to generate the satellite information
+    /// provided in this message.
+    /// Units: none
+    pub satellite_system: super::super::msg::rmw::TypeSatnavSatelliteSystem,
+
+    /// Provides further clarification of which ephemeris was used to generate the satellite information
+    /// provided in this message for systems which have more than one ephemeris representation.
+    pub ephemeris_type: u8,
+
+    /// Description: Receiver time at which the data provided in this message is valid.
+    /// Units: none
+    pub sv_data_time: super::super::msg::rmw::TypeSatnavTime,
+
+    /// Coordinate frame system used to describe satellite position and velocity.
+    pub coordinate_frame: u8,
+
+    /// Description: Satellite position in frame specified by coordinate_frame at time specified by
+    /// sv_data_time_week_number and sv_data_time_seconds_of_week.
+    /// Units: m
+    pub sv_pos: [f64; 3],
+
+    /// Description: Satellite velocity in frame specified by coordinate_frame at time specified by
+    /// sv_data_time_week_number and sv_data_time_seconds_of_week.
+    /// Units: m/s
+    pub sv_vel: [f64; 3],
+
+    /// Description: Satellite clock bias at the sv_data_time, used to correct the satellite time like
+    /// delta_t_sv in equation (1) of ICD-GPS-200L, Section 20.3.3.3.3.1.
+    /// Units: sec
+    pub sv_clock_bias: f64,
+
+    /// Description: Satellite clock drift rate at the sv_data_time. By way of example, for GPS this would
+    /// be af1 in equation (2) of ICD-GPS-200L, Section 20.3.3.3.3.1.
+    /// Units: sec/sec
+    pub sv_clock_drift: f64,
+
+    /// Describes how to interpret group delay terms, because they vary by ephemeris type. Descriptions
+    /// assume zero-indexing.
+    pub group_delay_enum: u8,
+
+    /// Description: Group delay terms, with interpretation provided by group_delay_enum. (Need to verify
+    /// that four is sufficient for all ephemeris.)
+    /// Units: sec
+    pub group_delay_vector: [f32; 4],
+
+}
+
+impl TypeSatnavSvData {
+    /// To be used when a system only uses one ephemeris representation, so knowing the satellite_system
+    /// fully defines what ephemeris is being used.
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM: u8 = 0;
+
+    /// Calculated using legacy GPS (LNAV) messages
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV: u8 = 1;
+
+    /// Calculated using GPS CNAV messages
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV: u8 = 2;
+
+    /// Calculated using GPS MNAV messages
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV: u8 = 3;
+
+    /// International Terrestrial Reference Frame
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF: u8 = 0;
+
+    /// Earth-centered earth-fixed frame as defined by WGS-84 (nearly identical with ITRF)
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF: u8 = 1;
+
+    /// Galileo Terrestrial Reference Frame (nearly identical with ITRF)
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF: u8 = 2;
+
+    /// Parametri Zemli 1990 (PZ-90) reference frame
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90: u8 = 3;
+
+    /// group_delay_vector is legacy Tgd as defined in ICD-GPS-200L Section 20.3.3.3.3.2. All other terms
+    /// not used.
+    pub const ASPN23_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV: u8 = 0;
+
+}
+
+
+impl Default for TypeSatnavSvData {
+  fn default() -> Self {
+    unsafe {
+      let mut msg = std::mem::zeroed();
+      if !aspn23_ros_interfaces__msg__TypeSatnavSvData__init(&mut msg as *mut _) {
+        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSvData__init() failed");
+      }
+      msg
+    }
+  }
+}
+
+impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSvData {
+  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__init(seq as *mut _, size) }
+  }
+  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__fini(seq as *mut _) }
+  }
+  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
+    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
+    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__copy(in_seq, out_seq as *mut _) }
+  }
+}
+
+impl rosidl_runtime_rs::Message for TypeSatnavSvData {
+  type RmwMsg = Self;
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
+}
+
+impl rosidl_runtime_rs::RmwMessage for TypeSatnavSvData where Self: Sized {
+  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSvData";
+  fn get_type_support() -> *const std::ffi::c_void {
+    // SAFETY: No preconditions for this function.
+    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSvData() }
   }
 }
 
@@ -1586,343 +1923,6 @@ impl rosidl_runtime_rs::RmwMessage for TypeSatnavClock where Self: Sized {
   fn get_type_support() -> *const std::ffi::c_void {
     // SAFETY: No preconditions for this function.
     unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavClock() }
-  }
-}
-
-
-#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
-extern "C" {
-    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavObs() -> *const std::ffi::c_void;
-}
-
-#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
-extern "C" {
-    fn aspn23_ros_interfaces__msg__TypeSatnavObs__init(msg: *mut TypeSatnavObs) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>, size: usize) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>);
-    fn aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavObs>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavObs>) -> bool;
-}
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavObs
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[repr(C)]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavObs {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Defines measurements that come from a satnav receiver tracking a single signal from a single
-    /// satellite.
-    /// Description: Enumerated field which describes the Satellite System that generated the observations.
-    /// Units: none
-    pub satellite_system: super::super::msg::rmw::TypeSatnavSatelliteSystem,
-
-    /// Description: Satellite signal descriptor as defined in RINEX 3.05
-    /// Units: none
-    pub signal_descriptor: super::super::msg::rmw::TypeSatnavSignalDescriptor,
-
-    /// Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-    /// observables.
-    /// Units: none
-    pub prn: i16,
-
-    /// Description: Center frequency of signal. For GLONASS, this should be the center frequency of the
-    /// frequency-shifted signal with the k value taken into account.
-    /// Units: Hz
-    pub frequency: f64,
-
-    /// Description: Pseudorange measurement
-    /// Units: m
-    pub pseudorange: f64,
-
-    /// Description: Variance of pseudorange measurement noise/multipath. This value must be provided if the
-    /// pseudorange measurement is provided. Note: This is not intended to represent clock, atmospheric, or
-    /// satellite position errors.
-    /// Units: m^2
-    pub pseudorange_variance: f32,
-
-    /// Indicates the type of measurement contained in pseudorange_rate.
-    pub pseudorange_rate_type: u8,
-
-    /// Description: Measurement of the change in the pseudorange. See pseudorange_rate_type for details.
-    /// Units: Hz or m
-    pub pseudorange_rate: f64,
-
-    /// Description: Variance of pseudorange_rate noise. This value must be provided if the pseudorange_rate
-    /// measurement is provided.
-    /// Units: Hz^2 or m^2
-    pub pseudorange_rate_variance: f32,
-
-    /// Description: Carrier-phase (integrated Doppler) measurement. This measurement has an N cycle
-    /// ambiguity (where N is unknown and arbitrary integer).
-    /// Units: cycles (1 cycle = wavelength of carrier frequency)
-    pub carrier_phase: f64,
-
-    /// Description: Variance of carrier-phase noise/multipath. This value must be provided if the
-    /// carrier-phase measurement is provided. Note: This is not intended to represent clock, atmospheric,
-    /// or satellite position errors or the integer N ambiguity.
-    /// Units: cycles^2
-    pub carrier_phase_variance: f32,
-
-    /// Description: Carrier to noise density ratio. C/N0 = 10
-    /// Units: db-Hz
-    pub c_n0: f32,
-
-    /// Description: Number of observations with continuous tracking (no cycle slips). Value of -1 means
-    /// that there is no loss of lock information available. First lock_count after cycle slip has occurred
-    /// will have a value of 0. The lock_count only applies to the carrier-phase measurement.
-    /// Units: none
-    pub lock_count: i32,
-
-    /// Enumerated field which describes the source of the ionospheric delay correction.
-    pub iono_correction_source: u8,
-
-    /// Description: Identifies if the ionospheric correction has been applied to the measurement. 1 =
-    /// Applied.
-    /// Units: none
-    pub iono_correction_applied: bool,
-
-    /// Description: Identifies if the tropospheric correction has been applied to the measurement. 1 =
-    /// Applied.
-    /// Units: none
-    pub tropo_correction_applied: bool,
-
-    /// Description: Represents biases within the transmitting signal that are identified in the downlink
-    /// data, Group Delay for LNAV, and Interchannel Signal Correction (ISC) message for MNAV. This term
-    /// indicates whether the correction is known, being applied to Pseudorange Correction, and its
-    /// associated estimated error applied to the ERE. When invalid the correction and estimated error are
-    /// not known and therefore not applied. 1 = Valid.
-    /// Units: none
-    pub signal_bias_correction_applied: bool,
-
-    /// Description: Number of integrity values.
-    /// Units: none
-    pub num_integrity: u8,
-
-    /// Description: Measurement integrity. Includes the integrity method used and an integrity value (which
-    /// is to be interpreted based upon the integrity method). The intent of allowing num_integrity > 1 is
-    /// to report multiple integrity values based on multiple integrity methods.
-    /// Units: none
-    /// Note: array length is num_integrity
-    pub integrity: rosidl_runtime_rs::Sequence<super::super::msg::rmw::TypeIntegrity>,
-
-}
-
-impl TypeSatnavObs {
-    /// Instantaneous Doppler at measurement time. Units = Hz Cov. Units = Hz^2
-    pub const ASPN23_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER: u8 = 0;
-
-    /// Change in pseudorange (integrated Doppler) over a specified time interval. The interval is provided
-    /// in metadata_satnav_obs. Units = m Cov. Units = m^2
-    pub const ASPN23_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE: u8 = 1;
-
-    /// unknown source
-    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN: u8 = 0;
-
-    /// modeled using the ionospheric models in IS-GPS-200, IS-GPS-700, or IS-GPS-800
-    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED: u8 = 1;
-
-    /// measured using dual frequencies
-    pub const ASPN23_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED: u8 = 2;
-
-}
-
-
-impl Default for TypeSatnavObs {
-  fn default() -> Self {
-    unsafe {
-      let mut msg = std::mem::zeroed();
-      if !aspn23_ros_interfaces__msg__TypeSatnavObs__init(&mut msg as *mut _) {
-        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavObs__init() failed");
-      }
-      msg
-    }
-  }
-}
-
-impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavObs {
-  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__init(seq as *mut _, size) }
-  }
-  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__fini(seq as *mut _) }
-  }
-  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavObs__Sequence__copy(in_seq, out_seq as *mut _) }
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavObs {
-  type RmwMsg = Self;
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
-}
-
-impl rosidl_runtime_rs::RmwMessage for TypeSatnavObs where Self: Sized {
-  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavObs";
-  fn get_type_support() -> *const std::ffi::c_void {
-    // SAFETY: No preconditions for this function.
-    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavObs() }
-  }
-}
-
-
-#[link(name = "aspn23_ros_interfaces__rosidl_typesupport_c")]
-extern "C" {
-    fn rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSvData() -> *const std::ffi::c_void;
-}
-
-#[link(name = "aspn23_ros_interfaces__rosidl_generator_c")]
-extern "C" {
-    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__init(msg: *mut TypeSatnavSvData) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__init(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>, size: usize) -> bool;
-    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__fini(seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>);
-    fn aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__copy(in_seq: &rosidl_runtime_rs::Sequence<TypeSatnavSvData>, out_seq: *mut rosidl_runtime_rs::Sequence<TypeSatnavSvData>) -> bool;
-}
-
-// Corresponds to aspn23_ros_interfaces__msg__TypeSatnavSvData
-#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-
-
-// This struct is not documented.
-#[allow(missing_docs)]
-
-#[repr(C)]
-#[derive(Clone, Debug, PartialEq, PartialOrd)]
-pub struct TypeSatnavSvData {
-    /// This code is generated via firehose.
-    /// DO NOT hand edit code.  Make any changes required using the firehose repo instead
-    /// Satellite position, velocity and clock error at a particular time epoch
-    /// Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-    /// ephemeris.
-    /// Units: none
-    pub prn: i16,
-
-    /// Description: Describes the Satellite System which was used to generate the satellite information
-    /// provided in this message.
-    /// Units: none
-    pub satellite_system: super::super::msg::rmw::TypeSatnavSatelliteSystem,
-
-    /// Provides further clarification of which ephemeris was used to generate the satellite information
-    /// provided in this message for systems which have more than one ephemeris representation.
-    pub ephemeris_type: u8,
-
-    /// Description: Receiver time at which the data provided in this message is valid.
-    /// Units: none
-    pub sv_data_time: super::super::msg::rmw::TypeSatnavTime,
-
-    /// Coordinate frame system used to describe satellite position and velocity.
-    pub coordinate_frame: u8,
-
-    /// Description: Satellite position in frame specified by coordinate_frame at time specified by
-    /// sv_data_time_week_number and sv_data_time_seconds_of_week.
-    /// Units: m
-    pub sv_pos: [f64; 3],
-
-    /// Description: Satellite velocity in frame specified by coordinate_frame at time specified by
-    /// sv_data_time_week_number and sv_data_time_seconds_of_week.
-    /// Units: m/s
-    pub sv_vel: [f64; 3],
-
-    /// Description: Satellite clock bias at the sv_data_time, used to correct the satellite time like
-    /// delta_t_sv in equation (1) of ICD-GPS-200L, Section 20.3.3.3.3.1.
-    /// Units: sec
-    pub sv_clock_bias: f64,
-
-    /// Description: Satellite clock drift rate at the sv_data_time. By way of example, for GPS this would
-    /// be af1 in equation (2) of ICD-GPS-200L, Section 20.3.3.3.3.1.
-    /// Units: sec/sec
-    pub sv_clock_drift: f64,
-
-    /// Describes how to interpret group delay terms, because they vary by ephemeris type. Descriptions
-    /// assume zero-indexing.
-    pub group_delay_enum: u8,
-
-    /// Description: Group delay terms, with interpretation provided by group_delay_enum. (Need to verify
-    /// that four is sufficient for all ephemeris.)
-    /// Units: sec
-    pub group_delay_vector: [f32; 4],
-
-}
-
-impl TypeSatnavSvData {
-    /// To be used when a system only uses one ephemeris representation, so knowing the satellite_system
-    /// fully defines what ephemeris is being used.
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM: u8 = 0;
-
-    /// Calculated using legacy GPS (LNAV) messages
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV: u8 = 1;
-
-    /// Calculated using GPS CNAV messages
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV: u8 = 2;
-
-    /// Calculated using GPS MNAV messages
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV: u8 = 3;
-
-    /// International Terrestrial Reference Frame
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF: u8 = 0;
-
-    /// Earth-centered earth-fixed frame as defined by WGS-84 (nearly identical with ITRF)
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF: u8 = 1;
-
-    /// Galileo Terrestrial Reference Frame (nearly identical with ITRF)
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF: u8 = 2;
-
-    /// Parametri Zemli 1990 (PZ-90) reference frame
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90: u8 = 3;
-
-    /// group_delay_vector is legacy Tgd as defined in ICD-GPS-200L Section 20.3.3.3.3.2. All other terms
-    /// not used.
-    pub const ASPN23_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV: u8 = 0;
-
-}
-
-
-impl Default for TypeSatnavSvData {
-  fn default() -> Self {
-    unsafe {
-      let mut msg = std::mem::zeroed();
-      if !aspn23_ros_interfaces__msg__TypeSatnavSvData__init(&mut msg as *mut _) {
-        panic!("Call to aspn23_ros_interfaces__msg__TypeSatnavSvData__init() failed");
-      }
-      msg
-    }
-  }
-}
-
-impl rosidl_runtime_rs::SequenceAlloc for TypeSatnavSvData {
-  fn sequence_init(seq: &mut rosidl_runtime_rs::Sequence<Self>, size: usize) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__init(seq as *mut _, size) }
-  }
-  fn sequence_fini(seq: &mut rosidl_runtime_rs::Sequence<Self>) {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__fini(seq as *mut _) }
-  }
-  fn sequence_copy(in_seq: &rosidl_runtime_rs::Sequence<Self>, out_seq: &mut rosidl_runtime_rs::Sequence<Self>) -> bool {
-    // SAFETY: This is safe since the pointer is guaranteed to be valid/initialized.
-    unsafe { aspn23_ros_interfaces__msg__TypeSatnavSvData__Sequence__copy(in_seq, out_seq as *mut _) }
-  }
-}
-
-impl rosidl_runtime_rs::Message for TypeSatnavSvData {
-  type RmwMsg = Self;
-  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> { msg_cow }
-  fn from_rmw_message(msg: Self::RmwMsg) -> Self { msg }
-}
-
-impl rosidl_runtime_rs::RmwMessage for TypeSatnavSvData where Self: Sized {
-  const TYPE_NAME: &'static str = "aspn23_ros_interfaces/msg/TypeSatnavSvData";
-  fn get_type_support() -> *const std::ffi::c_void {
-    // SAFETY: No preconditions for this function.
-    unsafe { rosidl_typesupport_c__get_message_type_support_handle__aspn23_ros_interfaces__msg__TypeSatnavSvData() }
   }
 }
 

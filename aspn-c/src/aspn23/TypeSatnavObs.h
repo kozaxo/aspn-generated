@@ -79,10 +79,10 @@ typedef struct Aspn23TypeSatnavObs {
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-	 * observables.
+	 * observables. For LEO satellite systems, the NORAD catalog number.
 	 */
 
-	int16_t prn;
+	int32_t prn;
 
 	/**
 	 * Center frequency of signal. For GLONASS, this should be the center frequency of the
@@ -214,7 +214,7 @@ typedef struct Aspn23TypeSatnavObs {
 Aspn23TypeSatnavObs* ASPN_NULLABLE
 aspn23_type_satnav_obs_new(Aspn23TypeSatnavSatelliteSystem* satellite_system,
                            Aspn23TypeSatnavSignalDescriptor* signal_descriptor,
-                           int16_t prn,
+                           int32_t prn,
                            double frequency,
                            double pseudorange,
                            float pseudorange_variance,

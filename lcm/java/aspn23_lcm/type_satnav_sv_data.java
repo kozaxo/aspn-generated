@@ -26,10 +26,10 @@ public final class type_satnav_sv_data implements lcm.lcm.LCMEncodable
 
     /**
      * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of
-     * this ephemeris.
+     * this ephemeris. For LEO satellite systems, the NORAD catalog number.
      * Units: none
      */
-    public short prn;
+    public int prn;
 
     /**
      * Description: Describes the Satellite System which was used to generate the satellite information
@@ -108,7 +108,7 @@ public final class type_satnav_sv_data implements lcm.lcm.LCMEncodable
     }
  
     public static final long LCM_FINGERPRINT;
-    public static final long LCM_FINGERPRINT_BASE = 0x6e0a9f4ab23eba20L;
+    public static final long LCM_FINGERPRINT_BASE = 0x753b1205a1650342L;
  
     /**
      * To be used when a system only uses one ephemeris representation, so knowing the satellite_system
@@ -177,7 +177,7 @@ public final class type_satnav_sv_data implements lcm.lcm.LCMEncodable
     {
         outs.writeByte(this.icd_type_satnav_sv_data); 
  
-        outs.writeShort(this.prn); 
+        outs.writeInt(this.prn); 
  
         this.satellite_system._encodeRecursive(outs); 
  
@@ -231,7 +231,7 @@ public final class type_satnav_sv_data implements lcm.lcm.LCMEncodable
     {
         this.icd_type_satnav_sv_data = ins.readByte();
  
-        this.prn = ins.readShort();
+        this.prn = ins.readInt();
  
         this.satellite_system = aspn23_lcm.type_satnav_satellite_system._decodeRecursiveFactory(ins);
  

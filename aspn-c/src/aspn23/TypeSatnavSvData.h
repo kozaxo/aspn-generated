@@ -99,10 +99,10 @@ typedef struct Aspn23TypeSatnavSvData {
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-	 * ephemeris.
+	 * ephemeris. For LEO satellite systems, the NORAD catalog number.
 	 */
 
-	int16_t prn;
+	int32_t prn;
 
 	/**
 	 * Describes the Satellite System which was used to generate the satellite information provided
@@ -176,7 +176,7 @@ typedef struct Aspn23TypeSatnavSvData {
 } Aspn23TypeSatnavSvData;
 
 Aspn23TypeSatnavSvData* ASPN_NULLABLE
-aspn23_type_satnav_sv_data_new(int16_t prn,
+aspn23_type_satnav_sv_data_new(int32_t prn,
                                Aspn23TypeSatnavSatelliteSystem* satellite_system,
                                enum Aspn23TypeSatnavSvDataEphemerisType ephemeris_type,
                                Aspn23TypeSatnavTime* sv_data_time,

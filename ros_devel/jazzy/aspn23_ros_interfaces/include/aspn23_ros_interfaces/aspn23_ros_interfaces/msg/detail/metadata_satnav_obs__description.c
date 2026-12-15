@@ -23,8 +23,8 @@ aspn23_ros_interfaces__msg__MetadataSatnavObs__get_type_hash(
 #include <string.h>
 
 // Include directives for referenced types
-#include "aspn23_ros_interfaces/msg/detail/type_metadataheader__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_metadataheader__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_header__functions.h"
 
 // Hashes for external referenced types

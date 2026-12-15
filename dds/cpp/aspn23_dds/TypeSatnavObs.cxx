@@ -264,7 +264,7 @@ aspn23_dds::TypeSatnavSignalDescriptor& TypeSatnavObs::signal_descriptor()
  * @param _prn New value for member prn
  */
 void TypeSatnavObs::prn(
-        int16_t _prn)
+        int32_t _prn)
 {
     m_prn = _prn;
 }
@@ -273,7 +273,7 @@ void TypeSatnavObs::prn(
  * @brief This function returns the value of member prn
  * @return Value of member prn
  */
-int16_t TypeSatnavObs::prn() const
+int32_t TypeSatnavObs::prn() const
 {
     return m_prn;
 }
@@ -282,7 +282,7 @@ int16_t TypeSatnavObs::prn() const
  * @brief This function returns a reference to member prn
  * @return Reference to member prn
  */
-int16_t& TypeSatnavObs::prn()
+int32_t& TypeSatnavObs::prn()
 {
     return m_prn;
 }

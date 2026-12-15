@@ -160,7 +160,7 @@ class TypeSatnavSvData(metaclass=Metaclass_TypeSatnavSvData):
     ]
 
     _fields_and_field_types = {
-        'prn': 'int16',
+        'prn': 'int32',
         'satellite_system': 'aspn23_ros_interfaces/TypeSatnavSatelliteSystem',
         'ephemeris_type': 'uint8',
         'sv_data_time': 'aspn23_ros_interfaces/TypeSatnavTime',
@@ -174,7 +174,7 @@ class TypeSatnavSvData(metaclass=Metaclass_TypeSatnavSvData):
     }
 
     SLOT_TYPES = (
-        rosidl_parser.definition.BasicType('int16'),  # noqa: E501
+        rosidl_parser.definition.BasicType('int32'),  # noqa: E501
         rosidl_parser.definition.NamespacedType(['aspn23_ros_interfaces', 'msg'], 'TypeSatnavSatelliteSystem'),  # noqa: E501
         rosidl_parser.definition.BasicType('uint8'),  # noqa: E501
         rosidl_parser.definition.NamespacedType(['aspn23_ros_interfaces', 'msg'], 'TypeSatnavTime'),  # noqa: E501
@@ -283,8 +283,8 @@ class TypeSatnavSvData(metaclass=Metaclass_TypeSatnavSvData):
             assert \
                 isinstance(value, int), \
                 "The 'prn' field must be of type 'int'"
-            assert value >= -32768 and value < 32768, \
-                "The 'prn' field must be an integer in [-32768, 32767]"
+            assert value >= -2147483648 and value < 2147483648, \
+                "The 'prn' field must be an integer in [-2147483648, 2147483647]"
         self._prn = value
 
     @builtins.property

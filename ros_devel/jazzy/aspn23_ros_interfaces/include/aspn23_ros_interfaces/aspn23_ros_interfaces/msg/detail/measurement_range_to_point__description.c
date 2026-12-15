@@ -23,9 +23,9 @@ aspn23_ros_interfaces__msg__MeasurementRangeToPoint__get_type_hash(
 #include <string.h>
 
 // Include directives for referenced types
-#include "aspn23_ros_interfaces/msg/detail/type_remote_point__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_timestamp__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_remote_point__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_header__functions.h"
 
 // Hashes for external referenced types

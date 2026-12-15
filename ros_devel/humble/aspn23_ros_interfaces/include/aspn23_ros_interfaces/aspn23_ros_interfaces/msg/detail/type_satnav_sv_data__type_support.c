@@ -179,7 +179,7 @@ void aspn23_ros_interfaces__msg__TypeSatnavSvData__rosidl_typesupport_introspect
 static rosidl_typesupport_introspection_c__MessageMember aspn23_ros_interfaces__msg__TypeSatnavSvData__rosidl_typesupport_introspection_c__TypeSatnavSvData_message_member_array[11] = {
   {
     "prn",  // name
-    rosidl_typesupport_introspection_c__ROS_TYPE_INT16,  // type
+    rosidl_typesupport_introspection_c__ROS_TYPE_INT32,  // type
     0,  // upper bound of string
     NULL,  // members of sub message
     false,  // is array

@@ -20,6 +20,86 @@ namespace py = pybind11;
 void add_bindings(pybind11::module& m) {
 	m.doc() = "ASPN C++ Xtensor";
 
+	py::native_enum<Aspn23TypeSatnavObsPseudorangeRateType>(
+	    m, "AspnTypeSatnavObsPseudorangeRateType", "enum.Enum")
+	    .value("ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER",
+	           Aspn23TypeSatnavObsPseudorangeRateType::
+	               ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER)
+	    .value("ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE",
+	           Aspn23TypeSatnavObsPseudorangeRateType::
+	               ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE)
+	    .finalize();
+	py::native_enum<Aspn23TypeSatnavObsIonoCorrectionSource>(
+	    m, "AspnTypeSatnavObsIonoCorrectionSource", "enum.Enum")
+	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN",
+	           Aspn23TypeSatnavObsIonoCorrectionSource::
+	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN)
+	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED",
+	           Aspn23TypeSatnavObsIonoCorrectionSource::
+	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED)
+	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED",
+	           Aspn23TypeSatnavObsIonoCorrectionSource::
+	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED)
+	    .finalize();
+
+	py::class_<TypeSatnavObs, py::smart_holder>(m, "TypeSatnavObs")
+	    .def(py::init<PARAMS(TypeSatnavSatelliteSystem,
+	                         TypeSatnavSignalDescriptor,
+	                         int32_t,
+	                         double,
+	                         double,
+	                         float,
+	                         Aspn23TypeSatnavObsPseudorangeRateType,
+	                         double,
+	                         float,
+	                         double,
+	                         float,
+	                         float,
+	                         int32_t,
+	                         Aspn23TypeSatnavObsIonoCorrectionSource,
+	                         bool,
+	                         bool,
+	                         bool,
+	                         std::vector<TypeIntegrity>)>())
+	    .def("get_satellite_system", &TypeSatnavObs::get_satellite_system)
+	    .def("set_satellite_system", &TypeSatnavObs::set_satellite_system)
+	    .def("get_signal_descriptor", &TypeSatnavObs::get_signal_descriptor)
+	    .def("set_signal_descriptor", &TypeSatnavObs::set_signal_descriptor)
+	    .def("get_prn", &TypeSatnavObs::get_prn)
+	    .def("set_prn", &TypeSatnavObs::set_prn)
+	    .def("get_frequency", &TypeSatnavObs::get_frequency)
+	    .def("set_frequency", &TypeSatnavObs::set_frequency)
+	    .def("get_pseudorange", &TypeSatnavObs::get_pseudorange)
+	    .def("set_pseudorange", &TypeSatnavObs::set_pseudorange)
+	    .def("get_pseudorange_variance", &TypeSatnavObs::get_pseudorange_variance)
+	    .def("set_pseudorange_variance", &TypeSatnavObs::set_pseudorange_variance)
+	    .def("get_pseudorange_rate_type", &TypeSatnavObs::get_pseudorange_rate_type)
+	    .def("set_pseudorange_rate_type", &TypeSatnavObs::set_pseudorange_rate_type)
+	    .def("get_pseudorange_rate", &TypeSatnavObs::get_pseudorange_rate)
+	    .def("set_pseudorange_rate", &TypeSatnavObs::set_pseudorange_rate)
+	    .def("get_pseudorange_rate_variance", &TypeSatnavObs::get_pseudorange_rate_variance)
+	    .def("set_pseudorange_rate_variance", &TypeSatnavObs::set_pseudorange_rate_variance)
+	    .def("get_carrier_phase", &TypeSatnavObs::get_carrier_phase)
+	    .def("set_carrier_phase", &TypeSatnavObs::set_carrier_phase)
+	    .def("get_carrier_phase_variance", &TypeSatnavObs::get_carrier_phase_variance)
+	    .def("set_carrier_phase_variance", &TypeSatnavObs::set_carrier_phase_variance)
+	    .def("get_c_n0", &TypeSatnavObs::get_c_n0)
+	    .def("set_c_n0", &TypeSatnavObs::set_c_n0)
+	    .def("get_lock_count", &TypeSatnavObs::get_lock_count)
+	    .def("set_lock_count", &TypeSatnavObs::set_lock_count)
+	    .def("get_iono_correction_source", &TypeSatnavObs::get_iono_correction_source)
+	    .def("set_iono_correction_source", &TypeSatnavObs::set_iono_correction_source)
+	    .def("get_iono_correction_applied", &TypeSatnavObs::get_iono_correction_applied)
+	    .def("set_iono_correction_applied", &TypeSatnavObs::set_iono_correction_applied)
+	    .def("get_tropo_correction_applied", &TypeSatnavObs::get_tropo_correction_applied)
+	    .def("set_tropo_correction_applied", &TypeSatnavObs::set_tropo_correction_applied)
+	    .def("get_signal_bias_correction_applied",
+	         &TypeSatnavObs::get_signal_bias_correction_applied)
+	    .def("set_signal_bias_correction_applied",
+	         &TypeSatnavObs::set_signal_bias_correction_applied)
+	    .def("get_integrity", &TypeSatnavObs::get_integrity)
+	    .def("set_integrity", &TypeSatnavObs::set_integrity);
+
 	py::native_enum<Aspn23TypeSatnavSatelliteSystemSatelliteSystem>(
 	    m, "AspnTypeSatnavSatelliteSystemSatelliteSystem", "enum.Enum")
 	    .value("ASPN_TYPE_SATNAV_SATELLITE_SYSTEM_SATELLITE_SYSTEM_SYS_GPS",
@@ -292,6 +372,78 @@ void add_bindings(pybind11::module& m) {
 	    .def(py::init<PARAMS(Aspn23TypeSatnavSignalDescriptorSignalDescriptor)>())
 	    .def("get_signal_descriptor", &TypeSatnavSignalDescriptor::get_signal_descriptor)
 	    .def("set_signal_descriptor", &TypeSatnavSignalDescriptor::set_signal_descriptor);
+
+	py::native_enum<Aspn23TypeSatnavSvDataEphemerisType>(
+	    m, "AspnTypeSatnavSvDataEphemerisType", "enum.Enum")
+	    .value("ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM",
+	           Aspn23TypeSatnavSvDataEphemerisType::
+	               ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV",
+	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV",
+	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV",
+	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV)
+	    .finalize();
+	py::native_enum<Aspn23TypeSatnavSvDataCoordinateFrame>(
+	    m, "AspnTypeSatnavSvDataCoordinateFrame", "enum.Enum")
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF",
+	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF",
+	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF",
+	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF)
+	    .value(
+	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90",
+	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90)
+	    .finalize();
+	py::native_enum<Aspn23TypeSatnavSvDataGroupDelayEnum>(
+	    m, "AspnTypeSatnavSvDataGroupDelayEnum", "enum.Enum")
+	    .value("ASPN_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV",
+	           Aspn23TypeSatnavSvDataGroupDelayEnum::
+	               ASPN_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV)
+	    .finalize();
+
+	py::class_<TypeSatnavSvData, py::smart_holder>(m, "TypeSatnavSvData")
+	    .def(py::init<PARAMS(int32_t,
+	                         TypeSatnavSatelliteSystem,
+	                         Aspn23TypeSatnavSvDataEphemerisType,
+	                         TypeSatnavTime,
+	                         Aspn23TypeSatnavSvDataCoordinateFrame,
+	                         xt::pyarray<double>,
+	                         xt::pyarray<double>,
+	                         double,
+	                         double,
+	                         Aspn23TypeSatnavSvDataGroupDelayEnum,
+	                         xt::pyarray<float>)>())
+	    .def("get_prn", &TypeSatnavSvData::get_prn)
+	    .def("set_prn", &TypeSatnavSvData::set_prn)
+	    .def("get_satellite_system", &TypeSatnavSvData::get_satellite_system)
+	    .def("set_satellite_system", &TypeSatnavSvData::set_satellite_system)
+	    .def("get_ephemeris_type", &TypeSatnavSvData::get_ephemeris_type)
+	    .def("set_ephemeris_type", &TypeSatnavSvData::set_ephemeris_type)
+	    .def("get_sv_data_time", &TypeSatnavSvData::get_sv_data_time)
+	    .def("set_sv_data_time", &TypeSatnavSvData::set_sv_data_time)
+	    .def("get_coordinate_frame", &TypeSatnavSvData::get_coordinate_frame)
+	    .def("set_coordinate_frame", &TypeSatnavSvData::set_coordinate_frame)
+	    .def("get_sv_pos", &TypeSatnavSvData::get_sv_pos)
+	    .def("set_sv_pos", &TypeSatnavSvData::set_sv_pos)
+	    .def("get_sv_vel", &TypeSatnavSvData::get_sv_vel)
+	    .def("set_sv_vel", &TypeSatnavSvData::set_sv_vel)
+	    .def("get_sv_clock_bias", &TypeSatnavSvData::get_sv_clock_bias)
+	    .def("set_sv_clock_bias", &TypeSatnavSvData::set_sv_clock_bias)
+	    .def("get_sv_clock_drift", &TypeSatnavSvData::get_sv_clock_drift)
+	    .def("set_sv_clock_drift", &TypeSatnavSvData::set_sv_clock_drift)
+	    .def("get_group_delay_enum", &TypeSatnavSvData::get_group_delay_enum)
+	    .def("set_group_delay_enum", &TypeSatnavSvData::set_group_delay_enum)
+	    .def("get_group_delay_vector", &TypeSatnavSvData::get_group_delay_vector)
+	    .def("set_group_delay_vector", &TypeSatnavSvData::set_group_delay_vector);
 
 	py::native_enum<Aspn23TypeDirection2DToPointReference>(
 	    m, "AspnTypeDirection2DToPointReference", "enum.Enum")
@@ -566,158 +718,6 @@ void add_bindings(pybind11::module& m) {
 	    .def("set_af_1", &TypeSatnavClock::set_af_1)
 	    .def("get_af_2", &TypeSatnavClock::get_af_2)
 	    .def("set_af_2", &TypeSatnavClock::set_af_2);
-
-	py::native_enum<Aspn23TypeSatnavObsPseudorangeRateType>(
-	    m, "AspnTypeSatnavObsPseudorangeRateType", "enum.Enum")
-	    .value("ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER",
-	           Aspn23TypeSatnavObsPseudorangeRateType::
-	               ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DOPPLER)
-	    .value("ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE",
-	           Aspn23TypeSatnavObsPseudorangeRateType::
-	               ASPN_TYPE_SATNAV_OBS_PSEUDORANGE_RATE_TYPE_PSR_RATE_DELTA_RANGE)
-	    .finalize();
-	py::native_enum<Aspn23TypeSatnavObsIonoCorrectionSource>(
-	    m, "AspnTypeSatnavObsIonoCorrectionSource", "enum.Enum")
-	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN",
-	           Aspn23TypeSatnavObsIonoCorrectionSource::
-	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_UNKNOWN)
-	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED",
-	           Aspn23TypeSatnavObsIonoCorrectionSource::
-	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MODELED)
-	    .value("ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED",
-	           Aspn23TypeSatnavObsIonoCorrectionSource::
-	               ASPN_TYPE_SATNAV_OBS_IONO_CORRECTION_SOURCE_MEASURED)
-	    .finalize();
-
-	py::class_<TypeSatnavObs, py::smart_holder>(m, "TypeSatnavObs")
-	    .def(py::init<PARAMS(TypeSatnavSatelliteSystem,
-	                         TypeSatnavSignalDescriptor,
-	                         int16_t,
-	                         double,
-	                         double,
-	                         float,
-	                         Aspn23TypeSatnavObsPseudorangeRateType,
-	                         double,
-	                         float,
-	                         double,
-	                         float,
-	                         float,
-	                         int32_t,
-	                         Aspn23TypeSatnavObsIonoCorrectionSource,
-	                         bool,
-	                         bool,
-	                         bool,
-	                         std::vector<TypeIntegrity>)>())
-	    .def("get_satellite_system", &TypeSatnavObs::get_satellite_system)
-	    .def("set_satellite_system", &TypeSatnavObs::set_satellite_system)
-	    .def("get_signal_descriptor", &TypeSatnavObs::get_signal_descriptor)
-	    .def("set_signal_descriptor", &TypeSatnavObs::set_signal_descriptor)
-	    .def("get_prn", &TypeSatnavObs::get_prn)
-	    .def("set_prn", &TypeSatnavObs::set_prn)
-	    .def("get_frequency", &TypeSatnavObs::get_frequency)
-	    .def("set_frequency", &TypeSatnavObs::set_frequency)
-	    .def("get_pseudorange", &TypeSatnavObs::get_pseudorange)
-	    .def("set_pseudorange", &TypeSatnavObs::set_pseudorange)
-	    .def("get_pseudorange_variance", &TypeSatnavObs::get_pseudorange_variance)
-	    .def("set_pseudorange_variance", &TypeSatnavObs::set_pseudorange_variance)
-	    .def("get_pseudorange_rate_type", &TypeSatnavObs::get_pseudorange_rate_type)
-	    .def("set_pseudorange_rate_type", &TypeSatnavObs::set_pseudorange_rate_type)
-	    .def("get_pseudorange_rate", &TypeSatnavObs::get_pseudorange_rate)
-	    .def("set_pseudorange_rate", &TypeSatnavObs::set_pseudorange_rate)
-	    .def("get_pseudorange_rate_variance", &TypeSatnavObs::get_pseudorange_rate_variance)
-	    .def("set_pseudorange_rate_variance", &TypeSatnavObs::set_pseudorange_rate_variance)
-	    .def("get_carrier_phase", &TypeSatnavObs::get_carrier_phase)
-	    .def("set_carrier_phase", &TypeSatnavObs::set_carrier_phase)
-	    .def("get_carrier_phase_variance", &TypeSatnavObs::get_carrier_phase_variance)
-	    .def("set_carrier_phase_variance", &TypeSatnavObs::set_carrier_phase_variance)
-	    .def("get_c_n0", &TypeSatnavObs::get_c_n0)
-	    .def("set_c_n0", &TypeSatnavObs::set_c_n0)
-	    .def("get_lock_count", &TypeSatnavObs::get_lock_count)
-	    .def("set_lock_count", &TypeSatnavObs::set_lock_count)
-	    .def("get_iono_correction_source", &TypeSatnavObs::get_iono_correction_source)
-	    .def("set_iono_correction_source", &TypeSatnavObs::set_iono_correction_source)
-	    .def("get_iono_correction_applied", &TypeSatnavObs::get_iono_correction_applied)
-	    .def("set_iono_correction_applied", &TypeSatnavObs::set_iono_correction_applied)
-	    .def("get_tropo_correction_applied", &TypeSatnavObs::get_tropo_correction_applied)
-	    .def("set_tropo_correction_applied", &TypeSatnavObs::set_tropo_correction_applied)
-	    .def("get_signal_bias_correction_applied",
-	         &TypeSatnavObs::get_signal_bias_correction_applied)
-	    .def("set_signal_bias_correction_applied",
-	         &TypeSatnavObs::set_signal_bias_correction_applied)
-	    .def("get_integrity", &TypeSatnavObs::get_integrity)
-	    .def("set_integrity", &TypeSatnavObs::set_integrity);
-
-	py::native_enum<Aspn23TypeSatnavSvDataEphemerisType>(
-	    m, "AspnTypeSatnavSvDataEphemerisType", "enum.Enum")
-	    .value("ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM",
-	           Aspn23TypeSatnavSvDataEphemerisType::
-	               ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_SET_BY_SYSTEM)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV",
-	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_LNAV)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV",
-	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_CNAV)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV",
-	        Aspn23TypeSatnavSvDataEphemerisType::ASPN_TYPE_SATNAV_SV_DATA_EPHEMERIS_TYPE_GPS_MNAV)
-	    .finalize();
-	py::native_enum<Aspn23TypeSatnavSvDataCoordinateFrame>(
-	    m, "AspnTypeSatnavSvDataCoordinateFrame", "enum.Enum")
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF",
-	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ITRF)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF",
-	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_ECEF)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF",
-	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_GTRF)
-	    .value(
-	        "ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90",
-	        Aspn23TypeSatnavSvDataCoordinateFrame::ASPN_TYPE_SATNAV_SV_DATA_COORDINATE_FRAME_PZ90)
-	    .finalize();
-	py::native_enum<Aspn23TypeSatnavSvDataGroupDelayEnum>(
-	    m, "AspnTypeSatnavSvDataGroupDelayEnum", "enum.Enum")
-	    .value("ASPN_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV",
-	           Aspn23TypeSatnavSvDataGroupDelayEnum::
-	               ASPN_TYPE_SATNAV_SV_DATA_GROUP_DELAY_ENUM_TGD_LNAV)
-	    .finalize();
-
-	py::class_<TypeSatnavSvData, py::smart_holder>(m, "TypeSatnavSvData")
-	    .def(py::init<PARAMS(int16_t,
-	                         TypeSatnavSatelliteSystem,
-	                         Aspn23TypeSatnavSvDataEphemerisType,
-	                         TypeSatnavTime,
-	                         Aspn23TypeSatnavSvDataCoordinateFrame,
-	                         xt::pyarray<double>,
-	                         xt::pyarray<double>,
-	                         double,
-	                         double,
-	                         Aspn23TypeSatnavSvDataGroupDelayEnum,
-	                         xt::pyarray<float>)>())
-	    .def("get_prn", &TypeSatnavSvData::get_prn)
-	    .def("set_prn", &TypeSatnavSvData::set_prn)
-	    .def("get_satellite_system", &TypeSatnavSvData::get_satellite_system)
-	    .def("set_satellite_system", &TypeSatnavSvData::set_satellite_system)
-	    .def("get_ephemeris_type", &TypeSatnavSvData::get_ephemeris_type)
-	    .def("set_ephemeris_type", &TypeSatnavSvData::set_ephemeris_type)
-	    .def("get_sv_data_time", &TypeSatnavSvData::get_sv_data_time)
-	    .def("set_sv_data_time", &TypeSatnavSvData::set_sv_data_time)
-	    .def("get_coordinate_frame", &TypeSatnavSvData::get_coordinate_frame)
-	    .def("set_coordinate_frame", &TypeSatnavSvData::set_coordinate_frame)
-	    .def("get_sv_pos", &TypeSatnavSvData::get_sv_pos)
-	    .def("set_sv_pos", &TypeSatnavSvData::set_sv_pos)
-	    .def("get_sv_vel", &TypeSatnavSvData::get_sv_vel)
-	    .def("set_sv_vel", &TypeSatnavSvData::set_sv_vel)
-	    .def("get_sv_clock_bias", &TypeSatnavSvData::get_sv_clock_bias)
-	    .def("set_sv_clock_bias", &TypeSatnavSvData::set_sv_clock_bias)
-	    .def("get_sv_clock_drift", &TypeSatnavSvData::get_sv_clock_drift)
-	    .def("set_sv_clock_drift", &TypeSatnavSvData::set_sv_clock_drift)
-	    .def("get_group_delay_enum", &TypeSatnavSvData::get_group_delay_enum)
-	    .def("set_group_delay_enum", &TypeSatnavSvData::set_group_delay_enum)
-	    .def("get_group_delay_vector", &TypeSatnavSvData::get_group_delay_vector)
-	    .def("set_group_delay_vector", &TypeSatnavSvData::set_group_delay_vector);
 
 	py::native_enum<Aspn23TypeSatnavTimeTimeReference>(
 	    m, "AspnTypeSatnavTimeTimeReference", "enum.Enum")

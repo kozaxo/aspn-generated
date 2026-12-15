@@ -90,7 +90,7 @@ class TypeSatnavSvData:
 
     prn - int:
             PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-            ephemeris.
+            ephemeris. For LEO satellite systems, the NORAD catalog number.
 
     satellite_system - TypeSatnavSatelliteSystem:
             Describes the Satellite System which was used to generate the satellite information

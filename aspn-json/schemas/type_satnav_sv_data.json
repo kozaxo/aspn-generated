@@ -8,12 +8,12 @@
   "category": "type",
   "controlled": false,
   "distribution": "A",
-  "experimental": false,
+  "experimental": true,
   "description": "Satellite position, velocity and clock error at a particular time epoch",
   "type": "object",
   "properties": {
     "prn": {
-      "description": "prn: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this ephemeris.",
+      "description": "prn: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this ephemeris. For LEO satellite systems, the NORAD catalog number.",
       "type": "integer"
     },
     "satelliteSystem": {

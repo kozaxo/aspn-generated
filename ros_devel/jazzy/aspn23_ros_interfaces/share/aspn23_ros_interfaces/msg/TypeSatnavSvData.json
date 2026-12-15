@@ -6,7 +6,7 @@
         {
           "name": "prn",
           "type": {
-            "type_id": 4,
+            "type_id": 6,
             "capacity": 0,
             "string_capacity": 0,
             "nested_type_name": ""
@@ -171,7 +171,7 @@
   "type_hashes": [
     {
       "type_name": "aspn23_ros_interfaces/msg/TypeSatnavSvData",
-      "hash_string": "RIHS01_d8714b6222373349be0a2792b81758bc8296f9a1cb12a4b10e83b7a7828c710c"
+      "hash_string": "RIHS01_a1c9c7b7d04ed4ecd96153f1e9689122bcadc97e4d200a9973cb13a5a2ea6b78"
     },
     {
       "type_name": "aspn23_ros_interfaces/msg/TypeSatnavSatelliteSystem",

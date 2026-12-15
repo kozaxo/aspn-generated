@@ -144,7 +144,7 @@ bool TypeSatnavSvData::operator !=(
  * @param _prn New value for member prn
  */
 void TypeSatnavSvData::prn(
-        int16_t _prn)
+        int32_t _prn)
 {
     m_prn = _prn;
 }
@@ -153,7 +153,7 @@ void TypeSatnavSvData::prn(
  * @brief This function returns the value of member prn
  * @return Value of member prn
  */
-int16_t TypeSatnavSvData::prn() const
+int32_t TypeSatnavSvData::prn() const
 {
     return m_prn;
 }
@@ -162,7 +162,7 @@ int16_t TypeSatnavSvData::prn() const
  * @brief This function returns a reference to member prn
  * @return Reference to member prn
  */
-int16_t& TypeSatnavSvData::prn()
+int32_t& TypeSatnavSvData::prn()
 {
     return m_prn;
 }

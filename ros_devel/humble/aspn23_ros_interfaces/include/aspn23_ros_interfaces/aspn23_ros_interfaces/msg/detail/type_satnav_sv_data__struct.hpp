@@ -47,7 +47,7 @@ struct TypeSatnavSvData_
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
-      this->prn = 0;
+      this->prn = 0l;
       this->ephemeris_type = 0;
       this->coordinate_frame = 0;
       std::fill<typename std::array<double, 3>::iterator, double>(this->sv_pos.begin(), this->sv_pos.end(), 0.0);
@@ -69,7 +69,7 @@ struct TypeSatnavSvData_
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
-      this->prn = 0;
+      this->prn = 0l;
       this->ephemeris_type = 0;
       this->coordinate_frame = 0;
       std::fill<typename std::array<double, 3>::iterator, double>(this->sv_pos.begin(), this->sv_pos.end(), 0.0);
@@ -83,7 +83,7 @@ struct TypeSatnavSvData_
 
   // field types and members
   using _prn_type =
-    int16_t;
+    int32_t;
   _prn_type prn;
   using _satellite_system_type =
     aspn23_ros_interfaces::msg::TypeSatnavSatelliteSystem_<ContainerAllocator>;
@@ -118,7 +118,7 @@ struct TypeSatnavSvData_
 
   // setters for named parameter idiom
   Type & set__prn(
-    const int16_t & _arg)
+    const int32_t & _arg)
   {
     this->prn = _arg;
     return *this;

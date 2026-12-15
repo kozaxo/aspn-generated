@@ -18,7 +18,7 @@ class type_satnav_sv_data(object):
 
     __slots__ = ["icd_type_satnav_sv_data", "prn", "satellite_system", "ephemeris_type", "sv_data_time", "coordinate_frame", "sv_pos", "sv_vel", "sv_clock_bias", "sv_clock_drift", "group_delay_enum", "group_delay_vector"]
 
-    __typenames__ = ["int8_t", "int16_t", "aspn23_lcm.type_satnav_satellite_system", "int8_t", "aspn23_lcm.type_satnav_time", "int8_t", "double", "double", "double", "double", "int8_t", "float"]
+    __typenames__ = ["int8_t", "int32_t", "aspn23_lcm.type_satnav_satellite_system", "int8_t", "aspn23_lcm.type_satnav_time", "int8_t", "double", "double", "double", "double", "int8_t", "float"]
 
     __dimensions__ = [None, None, None, None, None, None, [3], [3], None, None, None, [4]]
 
@@ -57,9 +57,9 @@ class type_satnav_sv_data(object):
         self.prn = 0
         """
         Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of
-        this ephemeris.
+        this ephemeris. For LEO satellite systems, the NORAD catalog number.
         Units: none
-        LCM Type: int16_t
+        LCM Type: int32_t
         """
 
         self.satellite_system = aspn23_lcm.type_satnav_satellite_system()
@@ -145,7 +145,7 @@ class type_satnav_sv_data(object):
         return buf.getvalue()
 
     def _encode_one(self, buf):
-        buf.write(struct.pack(">bh", self.icd_type_satnav_sv_data, self.prn))
+        buf.write(struct.pack(">bi", self.icd_type_satnav_sv_data, self.prn))
         assert self.satellite_system._get_packed_fingerprint() == aspn23_lcm.type_satnav_satellite_system._get_packed_fingerprint()
         self.satellite_system._encode_one(buf)
         buf.write(struct.pack(">b", self.ephemeris_type))
@@ -170,7 +170,7 @@ class type_satnav_sv_data(object):
     @staticmethod
     def _decode_one(buf):
         self = type_satnav_sv_data()
-        self.icd_type_satnav_sv_data, self.prn = struct.unpack(">bh", buf.read(3))
+        self.icd_type_satnav_sv_data, self.prn = struct.unpack(">bi", buf.read(5))
         self.satellite_system = aspn23_lcm.type_satnav_satellite_system._decode_one(buf)
         self.ephemeris_type = struct.unpack(">b", buf.read(1))[0]
         self.sv_data_time = aspn23_lcm.type_satnav_time._decode_one(buf)
@@ -185,7 +185,7 @@ class type_satnav_sv_data(object):
     def _get_hash_recursive(parents):
         if type_satnav_sv_data in parents: return 0
         newparents = parents + [type_satnav_sv_data]
-        tmphash = (0x6e0a9f4ab23eba20+ aspn23_lcm.type_satnav_satellite_system._get_hash_recursive(newparents)+ aspn23_lcm.type_satnav_time._get_hash_recursive(newparents)) & 0xffffffffffffffff
+        tmphash = (0x753b1205a1650342+ aspn23_lcm.type_satnav_satellite_system._get_hash_recursive(newparents)+ aspn23_lcm.type_satnav_time._get_hash_recursive(newparents)) & 0xffffffffffffffff
         tmphash  = (((tmphash<<1)&0xffffffffffffffff) + (tmphash>>63)) & 0xffffffffffffffff
         return tmphash
     _packed_fingerprint = None

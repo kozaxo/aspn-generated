@@ -8,7 +8,7 @@
 
 namespace aspn23_eigen {
 
-TypeSatnavSvData::TypeSatnavSvData(int16_t prn,
+TypeSatnavSvData::TypeSatnavSvData(int32_t prn,
                                    TypeSatnavSatelliteSystem satellite_system,
                                    Aspn23TypeSatnavSvDataEphemerisType ephemeris_type,
                                    TypeSatnavTime sv_data_time,
@@ -152,12 +152,12 @@ void TypeSatnavSvData::reset_aspn_c(Aspn23TypeSatnavSvData* replacement_struct,
 	this->c_struct       = replacement_struct;
 }
 
-int16_t TypeSatnavSvData::get_prn() const {
+int32_t TypeSatnavSvData::get_prn() const {
 	nullptr_check();
 	return c_struct->prn;
 }
 
-void TypeSatnavSvData::set_prn(int16_t prn) {
+void TypeSatnavSvData::set_prn(int32_t prn) {
 	nullptr_check();
 	c_struct->prn = prn;
 }

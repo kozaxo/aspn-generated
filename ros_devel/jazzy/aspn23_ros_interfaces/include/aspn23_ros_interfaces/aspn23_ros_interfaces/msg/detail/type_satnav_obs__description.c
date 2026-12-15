@@ -11,10 +11,10 @@ aspn23_ros_interfaces__msg__TypeSatnavObs__get_type_hash(
 {
   (void)type_support;
   static rosidl_type_hash_t hash = {1, {
-      0x11, 0xee, 0x77, 0xdc, 0x84, 0x8f, 0x92, 0x34,
-      0xc7, 0x3d, 0x2a, 0x64, 0x9e, 0x43, 0x45, 0xc9,
-      0xbc, 0x7e, 0x65, 0x14, 0x78, 0xb5, 0xbf, 0x5e,
-      0x45, 0x8b, 0x8f, 0x16, 0xaa, 0x7e, 0x68, 0x50,
+      0xb8, 0x34, 0x25, 0x81, 0xdc, 0xa8, 0x28, 0xb6,
+      0x70, 0xf8, 0x84, 0x23, 0x0b, 0xdd, 0x69, 0xf9,
+      0xc9, 0x89, 0xa5, 0x13, 0x35, 0x94, 0x17, 0x04,
+      0x3d, 0x88, 0x7b, 0xe2, 0x5a, 0x7b, 0x9a, 0x12,
     }};
   return &hash;
 }
@@ -23,9 +23,9 @@ aspn23_ros_interfaces__msg__TypeSatnavObs__get_type_hash(
 #include <string.h>
 
 // Include directives for referenced types
-#include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__functions.h"
-#include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
 #include "aspn23_ros_interfaces/msg/detail/type_satnav_signal_descriptor__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_integrity__functions.h"
+#include "aspn23_ros_interfaces/msg/detail/type_satnav_satellite_system__functions.h"
 
 // Hashes for external referenced types
 #ifndef NDEBUG
@@ -99,7 +99,7 @@ static rosidl_runtime_c__type_description__Field aspn23_ros_interfaces__msg__Typ
   {
     {aspn23_ros_interfaces__msg__TypeSatnavObs__FIELD_NAME__prn, 3, 3},
     {
-      rosidl_runtime_c__type_description__FieldType__FIELD_TYPE_INT16,
+      rosidl_runtime_c__type_description__FieldType__FIELD_TYPE_INT32,
       0,
       0,
       {NULL, 0, 0},
@@ -325,9 +325,9 @@ static char toplevel_type_raw_source[] =
   "TypeSatnavSignalDescriptor signal_descriptor\n"
   "\n"
   "# Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the\n"
-  "# observables.\n"
+  "# observables. For LEO satellite systems, the NORAD catalog number.\n"
   "# Units: none\n"
-  "int16 prn\n"
+  "int32 prn\n"
   "\n"
   "# Description: Center frequency of signal. For GLONASS, this should be the center frequency of the\n"
   "# frequency-shifted signal with the k value taken into account.\n"
@@ -437,7 +437,7 @@ aspn23_ros_interfaces__msg__TypeSatnavObs__get_individual_type_description_sourc
   static const rosidl_runtime_c__type_description__TypeSource source = {
     {aspn23_ros_interfaces__msg__TypeSatnavObs__TYPE_NAME, 39, 39},
     {msg_encoding, 3, 3},
-    {toplevel_type_raw_source, 4631, 4631},
+    {toplevel_type_raw_source, 4684, 4684},
   };
   return &source;
 }

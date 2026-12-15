@@ -9,7 +9,7 @@
 Aspn23TypeSatnavObs* ASPN_NULLABLE
 aspn23_type_satnav_obs_new(Aspn23TypeSatnavSatelliteSystem* satellite_system,
                            Aspn23TypeSatnavSignalDescriptor* signal_descriptor,
-                           int16_t prn,
+                           int32_t prn,
                            double frequency,
                            double pseudorange,
                            float pseudorange_variance,

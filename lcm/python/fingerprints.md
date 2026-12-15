@@ -31,9 +31,9 @@
 | measurement_position_velocity_attitude | 18153824932345369964 |
 | measurement_range_rate_to_point | 8725615096173749472 |
 | measurement_range_to_point | 4379326992399091781 |
-| measurement_satnav | 3386758939981785580 |
+| measurement_satnav | 2327121615948483094 |
 | measurement_satnav_subframe | 575617376497061819 |
-| measurement_satnav_with_sv_data | 297849737546981610 |
+| measurement_satnav_with_sv_data | 1310372830911096220 |
 | measurement_specific_force_1d | 9300130243447291406 |
 | measurement_speed | 14052396996085172036 |
 | measurement_temperature | 5526292015255655586 |
@@ -73,9 +73,9 @@
 | type_mounting | 11669067861233368951 |
 | type_remote_point | 3504380997379472747 |
 | type_satnav_clock | 13750454652131023595 |
-| type_satnav_obs | 17828502299702589821 |
+| type_satnav_obs | 17298683637685938578 |
 | type_satnav_satellite_system | 16871547912004490245 |
 | type_satnav_signal_descriptor | 10324597142506841324 |
-| type_satnav_sv_data | 10346554269278689998 |
+| type_satnav_sv_data | 11382634477977398546 |
 | type_satnav_time | 17265892132947926850 |
 | type_timestamp | 12704154182883661057 |

@@ -67,10 +67,10 @@ struct _aspn23_lcm_type_satnav_obs
 
     /**
      * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for
-     * the observables.
+     * the observables. For LEO satellite systems, the NORAD catalog number.
      * Units: none
      */
-    int16_t    prn;
+    int32_t    prn;
 
     /**
      * Description: Center frequency of signal. For GLONASS, this should be the center frequency of the

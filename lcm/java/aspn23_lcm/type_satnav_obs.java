@@ -40,10 +40,10 @@ public final class type_satnav_obs implements lcm.lcm.LCMEncodable
 
     /**
      * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for
-     * the observables.
+     * the observables. For LEO satellite systems, the NORAD catalog number.
      * Units: none
      */
-    public short prn;
+    public int prn;
 
     /**
      * Description: Center frequency of signal. For GLONASS, this should be the center frequency of the
@@ -164,7 +164,7 @@ public final class type_satnav_obs implements lcm.lcm.LCMEncodable
     }
  
     public static final long LCM_FINGERPRINT;
-    public static final long LCM_FINGERPRINT_BASE = 0xa9ab728c73458babL;
+    public static final long LCM_FINGERPRINT_BASE = 0x25fe4cea66d583b6L;
  
     /**
      * Instantaneous Doppler at measurement time. Units = Hz Cov. Units = Hz^2
@@ -221,7 +221,7 @@ public final class type_satnav_obs implements lcm.lcm.LCMEncodable
  
         this.signal_descriptor._encodeRecursive(outs); 
  
-        outs.writeShort(this.prn); 
+        outs.writeInt(this.prn); 
  
         outs.writeDouble(this.frequency); 
  
@@ -287,7 +287,7 @@ public final class type_satnav_obs implements lcm.lcm.LCMEncodable
  
         this.signal_descriptor = aspn23_lcm.type_satnav_signal_descriptor._decodeRecursiveFactory(ins);
  
-        this.prn = ins.readShort();
+        this.prn = ins.readInt();
  
         this.frequency = ins.readDouble();
  

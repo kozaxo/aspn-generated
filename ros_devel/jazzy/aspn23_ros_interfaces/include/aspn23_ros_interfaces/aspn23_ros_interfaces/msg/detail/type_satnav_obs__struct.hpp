@@ -52,7 +52,7 @@ struct TypeSatnavObs_
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
-      this->prn = 0;
+      this->prn = 0l;
       this->frequency = 0.0;
       this->pseudorange = 0.0;
       this->pseudorange_variance = 0.0f;
@@ -78,7 +78,7 @@ struct TypeSatnavObs_
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
-      this->prn = 0;
+      this->prn = 0l;
       this->frequency = 0.0;
       this->pseudorange = 0.0;
       this->pseudorange_variance = 0.0f;
@@ -105,7 +105,7 @@ struct TypeSatnavObs_
     aspn23_ros_interfaces::msg::TypeSatnavSignalDescriptor_<ContainerAllocator>;
   _signal_descriptor_type signal_descriptor;
   using _prn_type =
-    int16_t;
+    int32_t;
   _prn_type prn;
   using _frequency_type =
     double;
@@ -170,7 +170,7 @@ struct TypeSatnavObs_
     return *this;
   }
   Type & set__prn(
-    const int16_t & _arg)
+    const int32_t & _arg)
   {
     this->prn = _arg;
     return *this;

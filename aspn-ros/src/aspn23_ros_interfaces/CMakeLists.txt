@@ -10,8 +10,10 @@ find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(aspn23_ros_interfaces
+  "msg/TypeSatnavObs.msg"
   "msg/TypeSatnavSatelliteSystem.msg"
   "msg/TypeSatnavSignalDescriptor.msg"
+  "msg/TypeSatnavSvData.msg"
   "msg/TypeDirection2DToPoint.msg"
   "msg/TypeDirection3DToPoint.msg"
   "msg/TypeHeader.msg"
@@ -22,8 +24,6 @@ rosidl_generate_interfaces(aspn23_ros_interfaces
   "msg/TypeMounting.msg"
   "msg/TypeRemotePoint.msg"
   "msg/TypeSatnavClock.msg"
-  "msg/TypeSatnavObs.msg"
-  "msg/TypeSatnavSvData.msg"
   "msg/TypeSatnavTime.msg"
   "msg/TypeTimestamp.msg"
   "msg/MetadataBeidouEphemeris.msg"

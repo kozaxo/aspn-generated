@@ -48,10 +48,10 @@ class type_satnav_obs
 
         /**
          * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for
-         * the observables.
+         * the observables. For LEO satellite systems, the NORAD catalog number.
          * Units: none
          */
-        int16_t    prn;
+        int32_t    prn;
 
         /**
          * Description: Center frequency of signal. For GLONASS, this should be the center frequency of the
@@ -306,7 +306,7 @@ int type_satnav_obs::_encodeNoHash(void *buf, int offset, int maxlen) const
     tlen = this->signal_descriptor._encodeNoHash(buf, offset + pos, maxlen - pos);
     if(tlen < 0) return tlen; else pos += tlen;
 
-    tlen = __int16_t_encode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
+    tlen = __int32_t_encode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
     tlen = __double_encode_array(buf, offset + pos, maxlen - pos, &this->frequency, 1);
@@ -375,7 +375,7 @@ int type_satnav_obs::_decodeNoHash(const void *buf, int offset, int maxlen)
     tlen = this->signal_descriptor._decodeNoHash(buf, offset + pos, maxlen - pos);
     if(tlen < 0) return tlen; else pos += tlen;
 
-    tlen = __int16_t_decode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
+    tlen = __int32_t_decode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
     tlen = __double_decode_array(buf, offset + pos, maxlen - pos, &this->frequency, 1);
@@ -442,7 +442,7 @@ int type_satnav_obs::_getEncodedSizeNoHash() const
     enc_size += __int8_t_encoded_array_size(NULL, 1);
     enc_size += this->satellite_system._getEncodedSizeNoHash();
     enc_size += this->signal_descriptor._getEncodedSizeNoHash();
-    enc_size += __int16_t_encoded_array_size(NULL, 1);
+    enc_size += __int32_t_encoded_array_size(NULL, 1);
     enc_size += __double_encoded_array_size(NULL, 1);
     enc_size += __double_encoded_array_size(NULL, 1);
     enc_size += __float_encoded_array_size(NULL, 1);
@@ -472,7 +472,7 @@ uint64_t type_satnav_obs::_computeHash(const __lcm_hash_ptr *p)
             return 0;
     const __lcm_hash_ptr cp = { p, type_satnav_obs::getHash };
 
-    uint64_t hash = 0xa9ab728c73458babLL +
+    uint64_t hash = 0x25fe4cea66d583b6LL +
          aspn23_lcm::type_satnav_satellite_system::_computeHash(&cp) +
          aspn23_lcm::type_satnav_signal_descriptor::_computeHash(&cp) +
          aspn23_lcm::type_integrity::_computeHash(&cp);

@@ -6,8 +6,10 @@
 
 #pragma once
 
+#include <aspn23/TypeSatnavObs.h>
 #include <aspn23/TypeSatnavSatelliteSystem.h>
 #include <aspn23/TypeSatnavSignalDescriptor.h>
+#include <aspn23/TypeSatnavSvData.h>
 #include <aspn23/TypeDirection2DToPoint.h>
 #include <aspn23/TypeDirection3DToPoint.h>
 #include <aspn23/TypeHeader.h>
@@ -18,8 +20,6 @@
 #include <aspn23/TypeMounting.h>
 #include <aspn23/TypeRemotePoint.h>
 #include <aspn23/TypeSatnavClock.h>
-#include <aspn23/TypeSatnavObs.h>
-#include <aspn23/TypeSatnavSvData.h>
 #include <aspn23/TypeSatnavTime.h>
 #include <aspn23/TypeTimestamp.h>
 #include <aspn23/MetadataBeidouEphemeris.h>

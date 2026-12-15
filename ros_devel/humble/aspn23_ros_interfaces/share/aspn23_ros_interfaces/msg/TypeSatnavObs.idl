@@ -42,9 +42,9 @@ module aspn23_ros_interfaces {
 
       @verbatim (language="comment", text=
         "Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the" "\n"
-        "observables." "\n"
+        "observables. For LEO satellite systems, the NORAD catalog number." "\n"
         "Units: none")
-      int16 prn;
+      int32 prn;
 
       @verbatim (language="comment", text=
         "Description: Center frequency of signal. For GLONASS, this should be the center frequency of the" "\n"

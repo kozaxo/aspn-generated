@@ -7,7 +7,7 @@
 #include "TypeSatnavSvData.h"
 
 Aspn23TypeSatnavSvData* ASPN_NULLABLE
-aspn23_type_satnav_sv_data_new(int16_t prn,
+aspn23_type_satnav_sv_data_new(int32_t prn,
                                Aspn23TypeSatnavSatelliteSystem* satellite_system,
                                enum Aspn23TypeSatnavSvDataEphemerisType ephemeris_type,
                                Aspn23TypeSatnavTime* sv_data_time,

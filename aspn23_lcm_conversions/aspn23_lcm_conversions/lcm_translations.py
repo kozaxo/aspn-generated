@@ -363,6 +363,70 @@ from aspn23_lcm.type_satnav_time import type_satnav_time as LcmTypeSatnavTime
 from aspn23_lcm.type_timestamp import type_timestamp as LcmTypeTimestamp
 
 
+def type_satnav_obs_to_lcm(old: TypeSatnavObs) -> LcmTypeSatnavObs:
+    msg = LcmTypeSatnavObs()
+    msg.satellite_system = type_satnav_satellite_system_to_lcm(old.satellite_system)
+    msg.signal_descriptor = type_satnav_signal_descriptor_to_lcm(old.signal_descriptor)
+    msg.prn = old.prn
+    msg.frequency = old.frequency
+    msg.pseudorange = old.pseudorange if old.pseudorange is not None else float()
+    msg.pseudorange_variance = (
+        old.pseudorange_variance if old.pseudorange_variance is not None else float()
+    )
+    msg.pseudorange_rate_type = old.pseudorange_rate_type.value
+    msg.pseudorange_rate = (
+        old.pseudorange_rate if old.pseudorange_rate is not None else float()
+    )
+    msg.pseudorange_rate_variance = (
+        old.pseudorange_rate_variance
+        if old.pseudorange_rate_variance is not None
+        else float()
+    )
+    msg.carrier_phase = old.carrier_phase if old.carrier_phase is not None else float()
+    msg.carrier_phase_variance = (
+        old.carrier_phase_variance
+        if old.carrier_phase_variance is not None
+        else float()
+    )
+    msg.c_n0 = old.c_n0 if old.c_n0 is not None else float()
+    msg.lock_count = old.lock_count
+    msg.iono_correction_source = old.iono_correction_source.value
+    msg.iono_correction_applied = old.iono_correction_applied
+    msg.tropo_correction_applied = old.tropo_correction_applied
+    msg.signal_bias_correction_applied = old.signal_bias_correction_applied
+    msg.num_integrity = len(old.integrity)
+    msg.integrity = [type_integrity_to_lcm(x) for x in old.integrity]
+
+    return msg
+
+
+def lcm_to_type_satnav_obs(old: LcmTypeSatnavObs) -> TypeSatnavObs:
+    return TypeSatnavObs(
+        satellite_system=lcm_to_type_satnav_satellite_system(old.satellite_system),
+        signal_descriptor=lcm_to_type_satnav_signal_descriptor(old.signal_descriptor),
+        prn=old.prn,
+        frequency=old.frequency,
+        pseudorange=old.pseudorange,
+        pseudorange_variance=old.pseudorange_variance,
+        pseudorange_rate_type=TypeSatnavObsPseudorangeRateType(
+            old.pseudorange_rate_type
+        ),
+        pseudorange_rate=old.pseudorange_rate,
+        pseudorange_rate_variance=old.pseudorange_rate_variance,
+        carrier_phase=old.carrier_phase,
+        carrier_phase_variance=old.carrier_phase_variance,
+        c_n0=old.c_n0,
+        lock_count=old.lock_count,
+        iono_correction_source=TypeSatnavObsIonoCorrectionSource(
+            old.iono_correction_source
+        ),
+        iono_correction_applied=old.iono_correction_applied,
+        tropo_correction_applied=old.tropo_correction_applied,
+        signal_bias_correction_applied=old.signal_bias_correction_applied,
+        integrity=[lcm_to_type_integrity(x) for x in old.integrity],
+    )
+
+
 def type_satnav_satellite_system_to_lcm(
     old: TypeSatnavSatelliteSystem,
 ) -> LcmTypeSatnavSatelliteSystem:
@@ -396,6 +460,39 @@ def lcm_to_type_satnav_signal_descriptor(
         signal_descriptor=TypeSatnavSignalDescriptorSignalDescriptor(
             old.signal_descriptor
         )
+    )
+
+
+def type_satnav_sv_data_to_lcm(old: TypeSatnavSvData) -> LcmTypeSatnavSvData:
+    msg = LcmTypeSatnavSvData()
+    msg.prn = old.prn
+    msg.satellite_system = type_satnav_satellite_system_to_lcm(old.satellite_system)
+    msg.ephemeris_type = old.ephemeris_type.value
+    msg.sv_data_time = type_satnav_time_to_lcm(old.sv_data_time)
+    msg.coordinate_frame = old.coordinate_frame.value
+    msg.sv_pos = old.sv_pos.tolist()
+    msg.sv_vel = old.sv_vel.tolist()
+    msg.sv_clock_bias = old.sv_clock_bias
+    msg.sv_clock_drift = old.sv_clock_drift
+    msg.group_delay_enum = old.group_delay_enum.value
+    msg.group_delay_vector = old.group_delay_vector.tolist()
+
+    return msg
+
+
+def lcm_to_type_satnav_sv_data(old: LcmTypeSatnavSvData) -> TypeSatnavSvData:
+    return TypeSatnavSvData(
+        prn=old.prn,
+        satellite_system=lcm_to_type_satnav_satellite_system(old.satellite_system),
+        ephemeris_type=TypeSatnavSvDataEphemerisType(old.ephemeris_type),
+        sv_data_time=lcm_to_type_satnav_time(old.sv_data_time),
+        coordinate_frame=TypeSatnavSvDataCoordinateFrame(old.coordinate_frame),
+        sv_pos=np.array(old.sv_pos),
+        sv_vel=np.array(old.sv_vel),
+        sv_clock_bias=old.sv_clock_bias,
+        sv_clock_drift=old.sv_clock_drift,
+        group_delay_enum=TypeSatnavSvDataGroupDelayEnum(old.group_delay_enum),
+        group_delay_vector=np.array(old.group_delay_vector),
     )
 
 
@@ -676,103 +773,6 @@ def type_satnav_clock_to_lcm(old: TypeSatnavClock) -> LcmTypeSatnavClock:
 
 def lcm_to_type_satnav_clock(old: LcmTypeSatnavClock) -> TypeSatnavClock:
     return TypeSatnavClock(t_oc=old.t_oc, af_0=old.af_0, af_1=old.af_1, af_2=old.af_2)
-
-
-def type_satnav_obs_to_lcm(old: TypeSatnavObs) -> LcmTypeSatnavObs:
-    msg = LcmTypeSatnavObs()
-    msg.satellite_system = type_satnav_satellite_system_to_lcm(old.satellite_system)
-    msg.signal_descriptor = type_satnav_signal_descriptor_to_lcm(old.signal_descriptor)
-    msg.prn = old.prn
-    msg.frequency = old.frequency
-    msg.pseudorange = old.pseudorange if old.pseudorange is not None else float()
-    msg.pseudorange_variance = (
-        old.pseudorange_variance if old.pseudorange_variance is not None else float()
-    )
-    msg.pseudorange_rate_type = old.pseudorange_rate_type.value
-    msg.pseudorange_rate = (
-        old.pseudorange_rate if old.pseudorange_rate is not None else float()
-    )
-    msg.pseudorange_rate_variance = (
-        old.pseudorange_rate_variance
-        if old.pseudorange_rate_variance is not None
-        else float()
-    )
-    msg.carrier_phase = old.carrier_phase if old.carrier_phase is not None else float()
-    msg.carrier_phase_variance = (
-        old.carrier_phase_variance
-        if old.carrier_phase_variance is not None
-        else float()
-    )
-    msg.c_n0 = old.c_n0 if old.c_n0 is not None else float()
-    msg.lock_count = old.lock_count
-    msg.iono_correction_source = old.iono_correction_source.value
-    msg.iono_correction_applied = old.iono_correction_applied
-    msg.tropo_correction_applied = old.tropo_correction_applied
-    msg.signal_bias_correction_applied = old.signal_bias_correction_applied
-    msg.num_integrity = len(old.integrity)
-    msg.integrity = [type_integrity_to_lcm(x) for x in old.integrity]
-
-    return msg
-
-
-def lcm_to_type_satnav_obs(old: LcmTypeSatnavObs) -> TypeSatnavObs:
-    return TypeSatnavObs(
-        satellite_system=lcm_to_type_satnav_satellite_system(old.satellite_system),
-        signal_descriptor=lcm_to_type_satnav_signal_descriptor(old.signal_descriptor),
-        prn=old.prn,
-        frequency=old.frequency,
-        pseudorange=old.pseudorange,
-        pseudorange_variance=old.pseudorange_variance,
-        pseudorange_rate_type=TypeSatnavObsPseudorangeRateType(
-            old.pseudorange_rate_type
-        ),
-        pseudorange_rate=old.pseudorange_rate,
-        pseudorange_rate_variance=old.pseudorange_rate_variance,
-        carrier_phase=old.carrier_phase,
-        carrier_phase_variance=old.carrier_phase_variance,
-        c_n0=old.c_n0,
-        lock_count=old.lock_count,
-        iono_correction_source=TypeSatnavObsIonoCorrectionSource(
-            old.iono_correction_source
-        ),
-        iono_correction_applied=old.iono_correction_applied,
-        tropo_correction_applied=old.tropo_correction_applied,
-        signal_bias_correction_applied=old.signal_bias_correction_applied,
-        integrity=[lcm_to_type_integrity(x) for x in old.integrity],
-    )
-
-
-def type_satnav_sv_data_to_lcm(old: TypeSatnavSvData) -> LcmTypeSatnavSvData:
-    msg = LcmTypeSatnavSvData()
-    msg.prn = old.prn
-    msg.satellite_system = type_satnav_satellite_system_to_lcm(old.satellite_system)
-    msg.ephemeris_type = old.ephemeris_type.value
-    msg.sv_data_time = type_satnav_time_to_lcm(old.sv_data_time)
-    msg.coordinate_frame = old.coordinate_frame.value
-    msg.sv_pos = old.sv_pos.tolist()
-    msg.sv_vel = old.sv_vel.tolist()
-    msg.sv_clock_bias = old.sv_clock_bias
-    msg.sv_clock_drift = old.sv_clock_drift
-    msg.group_delay_enum = old.group_delay_enum.value
-    msg.group_delay_vector = old.group_delay_vector.tolist()
-
-    return msg
-
-
-def lcm_to_type_satnav_sv_data(old: LcmTypeSatnavSvData) -> TypeSatnavSvData:
-    return TypeSatnavSvData(
-        prn=old.prn,
-        satellite_system=lcm_to_type_satnav_satellite_system(old.satellite_system),
-        ephemeris_type=TypeSatnavSvDataEphemerisType(old.ephemeris_type),
-        sv_data_time=lcm_to_type_satnav_time(old.sv_data_time),
-        coordinate_frame=TypeSatnavSvDataCoordinateFrame(old.coordinate_frame),
-        sv_pos=np.array(old.sv_pos),
-        sv_vel=np.array(old.sv_vel),
-        sv_clock_bias=old.sv_clock_bias,
-        sv_clock_drift=old.sv_clock_drift,
-        group_delay_enum=TypeSatnavSvDataGroupDelayEnum(old.group_delay_enum),
-        group_delay_vector=np.array(old.group_delay_vector),
-    )
 
 
 def type_satnav_time_to_lcm(old: TypeSatnavTime) -> LcmTypeSatnavTime:

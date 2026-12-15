@@ -31,7 +31,7 @@ public:
 	 */
 	TypeSatnavSvData(Aspn23TypeSatnavSvData* c_struct, bool take_ownership = true);
 
-	TypeSatnavSvData(int16_t prn,
+	TypeSatnavSvData(int32_t prn,
 	                 TypeSatnavSatelliteSystem satellite_system,
 	                 Aspn23TypeSatnavSvDataEphemerisType ephemeris_type,
 	                 TypeSatnavTime sv_data_time,
@@ -66,15 +66,15 @@ public:
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-	 * ephemeris.
+	 * ephemeris. For LEO satellite systems, the NORAD catalog number.
 	 */
-	int16_t get_prn() const;
+	int32_t get_prn() const;
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) of this
-	 * ephemeris.
+	 * ephemeris. For LEO satellite systems, the NORAD catalog number.
 	 */
-	void set_prn(int16_t);
+	void set_prn(int32_t);
 
 	/**
 	 * Describes the Satellite System which was used to generate the satellite information provided

@@ -36,7 +36,7 @@ public:
 
 	TypeSatnavObs(TypeSatnavSatelliteSystem satellite_system,
 	              TypeSatnavSignalDescriptor signal_descriptor,
-	              int16_t prn,
+	              int32_t prn,
 	              double frequency,
 	              double pseudorange,
 	              float pseudorange_variance,
@@ -96,15 +96,15 @@ public:
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-	 * observables.
+	 * observables. For LEO satellite systems, the NORAD catalog number.
 	 */
-	int16_t get_prn() const;
+	int32_t get_prn() const;
 
 	/**
 	 * PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-	 * observables.
+	 * observables. For LEO satellite systems, the NORAD catalog number.
 	 */
-	void set_prn(int16_t);
+	void set_prn(int32_t);
 
 	/**
 	 * Center frequency of signal. For GLONASS, this should be the center frequency of the

@@ -24,7 +24,7 @@ module aspn23_dds {
     struct TypeSatnavObs {
         aspn23_dds::TypeSatnavSatelliteSystem satellite_system;
         aspn23_dds::TypeSatnavSignalDescriptor signal_descriptor;
-        int16 prn;
+        int32 prn;
         double frequency;
         @optional double pseudorange;
         @optional float pseudorange_variance;

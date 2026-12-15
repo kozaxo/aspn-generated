@@ -30,10 +30,10 @@ class type_satnav_sv_data
 
         /**
          * Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of
-         * this ephemeris.
+         * this ephemeris. For LEO satellite systems, the NORAD catalog number.
          * Units: none
          */
-        int16_t    prn;
+        int32_t    prn;
 
         /**
          * Description: Describes the Satellite System which was used to generate the satellite information
@@ -264,7 +264,7 @@ int type_satnav_sv_data::_encodeNoHash(void *buf, int offset, int maxlen) const
     tlen = __int8_t_encode_array(buf, offset + pos, maxlen - pos, &this->icd_type_satnav_sv_data, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
-    tlen = __int16_t_encode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
+    tlen = __int32_t_encode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
     tlen = this->satellite_system._encodeNoHash(buf, offset + pos, maxlen - pos);
@@ -307,7 +307,7 @@ int type_satnav_sv_data::_decodeNoHash(const void *buf, int offset, int maxlen)
     tlen = __int8_t_decode_array(buf, offset + pos, maxlen - pos, &this->icd_type_satnav_sv_data, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
-    tlen = __int16_t_decode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
+    tlen = __int32_t_decode_array(buf, offset + pos, maxlen - pos, &this->prn, 1);
     if(tlen < 0) return tlen; else pos += tlen;
 
     tlen = this->satellite_system._decodeNoHash(buf, offset + pos, maxlen - pos);
@@ -347,7 +347,7 @@ int type_satnav_sv_data::_getEncodedSizeNoHash() const
 {
     int enc_size = 0;
     enc_size += __int8_t_encoded_array_size(NULL, 1);
-    enc_size += __int16_t_encoded_array_size(NULL, 1);
+    enc_size += __int32_t_encoded_array_size(NULL, 1);
     enc_size += this->satellite_system._getEncodedSizeNoHash();
     enc_size += __int8_t_encoded_array_size(NULL, 1);
     enc_size += this->sv_data_time._getEncodedSizeNoHash();
@@ -369,7 +369,7 @@ uint64_t type_satnav_sv_data::_computeHash(const __lcm_hash_ptr *p)
             return 0;
     const __lcm_hash_ptr cp = { p, type_satnav_sv_data::getHash };
 
-    uint64_t hash = 0x6e0a9f4ab23eba20LL +
+    uint64_t hash = 0x753b1205a1650342LL +
          aspn23_lcm::type_satnav_satellite_system::_computeHash(&cp) +
          aspn23_lcm::type_satnav_time::_computeHash(&cp);
 

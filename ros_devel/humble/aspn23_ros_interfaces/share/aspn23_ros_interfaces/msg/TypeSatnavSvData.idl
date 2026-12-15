@@ -44,9 +44,9 @@ module aspn23_ros_interfaces {
         "DO NOT hand edit code.  Make any changes required using the firehose repo instead" "\n"
         "Satellite position, velocity and clock error at a particular time epoch" "\n"
         "Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of this" "\n"
-        "ephemeris." "\n"
+        "ephemeris. For LEO satellite systems, the NORAD catalog number." "\n"
         "Units: none")
-      int16 prn;
+      int32 prn;
 
       @verbatim (language="comment", text=
         "Description: Describes the Satellite System which was used to generate the satellite information" "\n"

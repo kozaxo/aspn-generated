@@ -8,7 +8,7 @@
   "category": "type",
   "controlled": false,
   "distribution": "A",
-  "experimental": false,
+  "experimental": true,
   "description": "Defines measurements that come from a satnav receiver tracking a single signal from a single satellite.",
   "type": "object",
   "properties": {
@@ -21,7 +21,7 @@
       "$ref": "type_satnav_signal_descriptor.json"
     },
     "prn": {
-      "description": "prn: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the observables.",
+      "description": "prn: PRN code which identifies satellite (or slot number, in the case of GLONASS) for the observables. For LEO satellite systems, the NORAD catalog number.",
       "type": "integer"
     },
     "frequency": {

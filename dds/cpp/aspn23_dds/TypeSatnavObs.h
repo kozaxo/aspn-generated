@@ -215,19 +215,19 @@ public:
      * @param _prn New value for member prn
      */
     eProsima_user_DllExport void prn(
-            int16_t _prn);
+            int32_t _prn);
 
     /*!
      * @brief This function returns the value of member prn
      * @return Value of member prn
      */
-    eProsima_user_DllExport int16_t prn() const;
+    eProsima_user_DllExport int32_t prn() const;
 
     /*!
      * @brief This function returns a reference to member prn
      * @return Reference to member prn
      */
-    eProsima_user_DllExport int16_t& prn();
+    eProsima_user_DllExport int32_t& prn();
 
 
     /*!
@@ -609,7 +609,7 @@ private:
 
     aspn23_dds::TypeSatnavSatelliteSystem m_satellite_system;
     aspn23_dds::TypeSatnavSignalDescriptor m_signal_descriptor;
-    int16_t m_prn{0};
+    int32_t m_prn{0};
     double m_frequency{0.0};
     eprosima::fastcdr::optional<double> m_pseudorange;
     eprosima::fastcdr::optional<float> m_pseudorange_variance;

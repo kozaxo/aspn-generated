@@ -26,9 +26,9 @@ uint64_t __aspn23_lcm_type_satnav_sv_data_hash_recursive(const __lcm_hash_ptr *p
     cp.v = __aspn23_lcm_type_satnav_sv_data_get_hash;
     (void) cp;
 
-    uint64_t hash = (uint64_t)0x6e0a9f4ab23eba20LL
+    uint64_t hash = (uint64_t)0x753b1205a1650342LL
          + __int8_t_hash_recursive(&cp)
-         + __int16_t_hash_recursive(&cp)
+         + __int32_t_hash_recursive(&cp)
          + __aspn23_lcm_type_satnav_satellite_system_hash_recursive(&cp)
          + __int8_t_hash_recursive(&cp)
          + __aspn23_lcm_type_satnav_time_hash_recursive(&cp)
@@ -64,7 +64,7 @@ int __aspn23_lcm_type_satnav_sv_data_encode_array(void *buf, int offset, int max
         thislen = __int8_t_encode_array(buf, offset + pos, maxlen - pos, &(p[element].icd_type_satnav_sv_data), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
-        thislen = __int16_t_encode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
+        thislen = __int32_t_encode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
         thislen = __aspn23_lcm_type_satnav_satellite_system_encode_array(buf, offset + pos, maxlen - pos, &(p[element].satellite_system), 1);
@@ -122,7 +122,7 @@ int __aspn23_lcm_type_satnav_sv_data_encoded_array_size(const aspn23_lcm_type_sa
 
         size += __int8_t_encoded_array_size(&(p[element].icd_type_satnav_sv_data), 1);
 
-        size += __int16_t_encoded_array_size(&(p[element].prn), 1);
+        size += __int32_t_encoded_array_size(&(p[element].prn), 1);
 
         size += __aspn23_lcm_type_satnav_satellite_system_encoded_array_size(&(p[element].satellite_system), 1);
 
@@ -162,7 +162,7 @@ int __aspn23_lcm_type_satnav_sv_data_decode_array(const void *buf, int offset, i
         thislen = __int8_t_decode_array(buf, offset + pos, maxlen - pos, &(p[element].icd_type_satnav_sv_data), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
-        thislen = __int16_t_decode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
+        thislen = __int32_t_decode_array(buf, offset + pos, maxlen - pos, &(p[element].prn), 1);
         if (thislen < 0) return thislen; else pos += thislen;
 
         thislen = __aspn23_lcm_type_satnav_satellite_system_decode_array(buf, offset + pos, maxlen - pos, &(p[element].satellite_system), 1);
@@ -207,7 +207,7 @@ int __aspn23_lcm_type_satnav_sv_data_decode_array_cleanup(aspn23_lcm_type_satnav
 
         __int8_t_decode_array_cleanup(&(p[element].icd_type_satnav_sv_data), 1);
 
-        __int16_t_decode_array_cleanup(&(p[element].prn), 1);
+        __int32_t_decode_array_cleanup(&(p[element].prn), 1);
 
         __aspn23_lcm_type_satnav_satellite_system_decode_array_cleanup(&(p[element].satellite_system), 1);
 
@@ -261,7 +261,7 @@ int __aspn23_lcm_type_satnav_sv_data_clone_array(const aspn23_lcm_type_satnav_sv
 
         __int8_t_clone_array(&(p[element].icd_type_satnav_sv_data), &(q[element].icd_type_satnav_sv_data), 1);
 
-        __int16_t_clone_array(&(p[element].prn), &(q[element].prn), 1);
+        __int32_t_clone_array(&(p[element].prn), &(q[element].prn), 1);
 
         __aspn23_lcm_type_satnav_satellite_system_clone_array(&(p[element].satellite_system), &(q[element].satellite_system), 1);
 

@@ -69,7 +69,7 @@ class TypeSatnavObs:
 
     prn - int:
             PRN code which identifies satellite (or slot number, in the case of GLONASS) for the
-            observables.
+            observables. For LEO satellite systems, the NORAD catalog number.
 
     frequency - float:
             Center frequency of signal. For GLONASS, this should be the center frequency of the
