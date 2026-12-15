@@ -5,7 +5,7 @@
 # Which ASPN ICD gets generated, and the package versions, are set by that firehose commit
 # (its pyproject.toml `aspn` dependency and its staging/ directory).
 #
-# Output: this repository's root, replacing everything except .git and this script. Commit it
+# Output: this repository's root, replacing everything except .git, this script and EXPERIMENTAL.md. Commit it
 # the way firehose CI does: "Firehose commit <FIREHOSE_REF> code generation".
 # Requires: docker, git
 set -euo pipefail
@@ -54,7 +54,7 @@ done
 
 # Snapshot the output before building it, as firehose CI commits it: the meson build below adds a
 # build tree and downloaded subprojects that do not belong in aspn-generated.
-rsync -a --delete --exclude=/.git --exclude=/regenerate.sh "$WORK/output/" "$ROOT/"
+rsync -a --delete --exclude=/.git --exclude=/regenerate.sh --exclude=/EXPERIMENTAL.md "$WORK/output/" "$ROOT/"
 
 docker exec --workdir /firehose/output/aspn-py "$container" mypy . --strict
 docker exec --workdir /firehose/output "$container" meson setup build -Dwerror=true
