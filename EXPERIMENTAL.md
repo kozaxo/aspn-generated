@@ -1,15 +1,23 @@
 # experimental/leo_satnav
 
-ASPN 2023 bindings with satellite systems and signal bands for LEO constellations added. The
-only change from upstream is new enum values, so every LCM fingerprint, message type and field
-matches core ASPN 2023. Consumers built on the PyPI `aspn23*` packages decode these messages
-unchanged.
+ASPN 2023 bindings with two changes for LEO constellations:
+
+- **New enum values:** satellite systems and signal bands. These keep every value's meaning and
+  wire layout.
+- **`prn` widened from int16 to int32** in `type_satnav_obs` and `type_satnav_sv_data`, so a LEO
+  satellite's PRN can be its NORAD catalog number (past 100000 since 2026-07-11). This matches
+  the `int32` prn that `measurement_satnav_subframe` and the ephemeris metadata already use.
+
+The `prn` change alters the binary layout, and so the LCM fingerprint, of `measurement_satnav`
+and `measurement_satnav_with_sv_data`. Those two messages are **not wire compatible** with core
+ASPN 2023: a decoder on the PyPI `aspn23*` packages rejects them with a fingerprint error, and
+this branch rejects them from stock producers. Every other message matches core ASPN 2023.
 
 Four repositories produce these bindings, and each pins an exact commit of the one before it:
 
 | Repository | Branch | What it holds |
 |---|---|---|
-| [kozaxo/ASPN-ICD](https://github.com/kozaxo/ASPN-ICD/tree/experimental/leo_satnav) | `experimental/leo_satnav` | The YAML data model, with the added enum values |
+| [kozaxo/ASPN-ICD](https://github.com/kozaxo/ASPN-ICD/tree/experimental/leo_satnav) | `experimental/leo_satnav` | The YAML data model, with the added enum values and int32 satnav `prn` |
 | [kozaxo/firehose](https://github.com/kozaxo/firehose/tree/experimental/leo_satnav) | `experimental/leo_satnav` | The generator, pinned to that ICD commit, with `+leo` package versions |
 | kozaxo/aspn-generated (this repository) | `experimental/leo_satnav` | The generated output, plus `regenerate.sh` |
 | consumers (navsuite, Cobra) | | Install the Python packages from this branch |
@@ -106,7 +114,7 @@ override-dependencies = [
 Then run `uv lock && uv sync`. `aspn23-xtensor` builds from source (meson, a C++ compiler,
 about 2 minutes), and the other three are pure Python.
 
-You only need the override if Cobra has to turn the new values into Python or C++ objects.
-Without it, Cobra's LCM transport still decodes these messages, because the fingerprints match.
-But the PyPI `aspn23` enums raise `ValueError` on values they don't know, so converting a
-message that contains, say, `SYS_STARLINK` fails.
+Cobra needs the override to read satnav messages from this branch: their fingerprints differ
+from core ASPN 2023, so the PyPI packages reject them. With the override, Cobra in turn rejects
+`measurement_satnav` and `measurement_satnav_with_sv_data` from producers on core ASPN 2023.
+All other messages work either way.

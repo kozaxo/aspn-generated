@@ -11,9 +11,9 @@
 set -euo pipefail
 
 # kozaxo/firehose experimental/leo_satnav: is4s/firehose 254e69f with the ICD pointed at
-# kozaxo/ASPN-ICD experimental/leo_satnav and +leo package versions.
+# kozaxo/ASPN-ICD experimental/leo_satnav (LEO enums, int32 satnav prn) and +leo package versions.
 FIREHOSE_URL=${FIREHOSE_URL:-https://github.com/kozaxo/firehose}
-FIREHOSE_REF=${FIREHOSE_REF:-e48fe22eb7da79b62fbbf4fa711f1ee0dfa7196a}
+FIREHOSE_REF=${FIREHOSE_REF:-adaafb822e1a34f10a08a0e8f1b0c375e906a3bb}
 
 # aspn-generated ships ros_devel/ built for amd64; build it for that platform even on arm64 hosts
 # (needs qemu binfmt emulation there).
